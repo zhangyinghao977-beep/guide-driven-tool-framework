@@ -1,0 +1,13 @@
+{
+  "scene_id": "carton",
+  "aliases": [
+    "纸箱数量换算"
+  ],
+  "capability": "carton.convert",
+  "catalog": "carton_knowledge.json",
+  "release": "carton-example-v1",
+  "guide": "guide.carton.count",
+  "context": {
+    "conversion": "conversion.carton"
+  }
+}

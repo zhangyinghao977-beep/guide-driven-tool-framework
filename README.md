@@ -277,3 +277,47 @@ python3 -m unittest test_query_extensions test_cross_tool_extensions test_graph_
 ```
 
 本阶段新增 23 项测试，与既有 58 项一起运行。当前合成原型的验证共 81 项。独立相似性模型、实际 OCR、真实 MCP 服务、并发及生产安全性均未验证，跨工具复用的证据仅限这个共享运行时、引用机制及这些独立的业务适配器。
+
+## 10. Automatic scenario integration / 新场景自动接入
+
+与新增 Python 示例不同，本阶段的验收要求是：**保持运行中的 Host、调度器及现有工具实现不变，仅加入一份已经发布的场景登记，即可让原本无法识别的场景进入既有查询流程。**
+
+- [scenario_registry.py](prototype/scenario_registry.py)：发现已发布场景文件，构建完整候选知识图、更新索引、核对 Guide 与已登记工具绑定，再一次性替换进程内工作快照。无效登记不会影响上一个有效快照。
+- [published_scenes/00_monthly.json](prototype/published_scenes/00_monthly.json)：基础场景，引用原有月度查询知识。
+- [published_scenes/10_north_returns.json](prototype/published_scenes/10_north_returns.json)：新增“北馆归还核对”场景，仅声明已有指标、维度、Guide 及独立的 North 分馆条件，复用已有查询能力。
+- [test_scene_registry.py](prototype/test_scene_registry.py)：17 项自动接入、隔离与执行边界测试。
+
+```mermaid
+flowchart TD
+    A[Published scenario declaration / 已发布场景] --> B[Discover and validate / 发现与检查]
+    B --> C[Candidate knowledge graph / 候选知识图]
+    C --> D[Validate Guide and registered Tool bindings / 核验引用]
+    D -->|Valid / 通过| E[Activate snapshot and symbolic index / 生效]
+    D -->|Invalid / 拒绝| F[Keep previous working snapshot / 保留上一版本]
+    E --> G[Resolve authorized scenario / 定位授权场景]
+    G --> H[Existing tool runtime / 既有运行时]
+    H --> I[Independent execution check / 独立执行检查]
+```
+
+### 同一进程中的实测
+
+```bash
+cd prototype
+python3 scenario_registry.py
+python3 -m unittest test_scene_registry test_query_extensions test_cross_tool_extensions test_graph_query test_data_query test_framework
+```
+
+在一个临时的已发布目录中，先运行只有基础场景的 Host，再复制新增的 JSON 文件进去，不重启 Host、不重写已有 Tool 实现、不手动改路由表。Host 下次接到查询时自动发现有效登记。
+
+| 时间 | 请求 | 实际输出 |
+| --- | --- | --- |
+| 新场景登记前 | 月度借阅查询 / 归还笔数 | CONFIRMED，3 |
+| 新场景登记前 | 北馆归还核对 / 归还笔数 | NOT_AVAILABLE |
+| 加入一份场景 JSON 后 | 北馆归还核对 / 归还笔数 | CONFIRMED，1 |
+| 加入后 | 相同的原月度查询 | CONFIRMED，3 |
+
+新登记不能覆盖原有知识对象或重写其既有关系，允许从新增对象引用原来的知识；场景索引有歧义时不擅自决定；未登记的执行能力不得自动运行。场景发现并不意味着新授权：独立于场景声明的能力授权、字段及行范围权限仍然生效。即使新增 Guide 跳过前置检查，查询执行入口也必须独立验证计划和授权；没有真实结果不得回报成功。
+
+本例仅测试**已存在能力内的声明式扩展**。真正新增一种操作能力，仍须先登记、实现并验收对应 Tool。注册器本身现在只接入已有的图书查询能力；另外两类业务在第 9 节分别演示同源运行时，尚未统一到此自动场景注册器。示例使用受信任目录中的 JSON，不实现真实审批、签名、并发发布、身份认证或 RAG。每次 dispatch 扫描目录、内容未变时复用快照；版本指纹当前覆盖整个目录，旧工单可能因全局版本切换要求重验。后续可研究增量更新、局部版本依赖和真实发布授权。
+
+本阶段 17 项测试与既有 81 项共同运行，共 98 项通过；自声明的生产级能力不在此验收结论之内。

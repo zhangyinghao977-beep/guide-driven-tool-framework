@@ -8,6 +8,8 @@ A model-independent tool architecture that describes normal operations, their in
 
 > Status / 状态：初始架构设计稿。已包含可运行的最小原型（见第 7 节），已登记合成与公开数据诊断，尚无生产验证、生产性能基准或安全认证。
 
+**English review:** [Technical checklist, evidence and roadmap](docs/ENGLISH_CHECKLIST.md).
+
 ## 1. Architecture / 架构
 
 | Component | Responsibility / 职责 |

@@ -1,0 +1,144 @@
+"""Domain-neutral capability registration, publication and execution entry point.
+
+JSON does not import or execute Python. A trusted application must explicitly
+register an implementation and its tool IDs, separately from a scenario's
+publication and the caller's authorization.
+"""
+from dataclasses import dataclass, field
+import hashlib
+import json
+from pathlib import Path
+from typing import Callable
+from framework import MainGuide
+from graph_query import Graph
+
+@dataclass(frozen=True)
+class Session:
+    request: dict
+    bindings: dict
+    finish: Callable
+    exceptions: dict = field(default_factory=dict)
+
+@dataclass(frozen=True)
+class Capability:
+    tool_ids: frozenset
+    open_session: Callable
+    validate_scene: Callable
+    relation_types: dict = field(default_factory=dict)
+    exceptions: dict = field(default_factory=dict)
+
+class RuntimeRegistry:
+    def __init__(self):
+        self._capabilities = {}
+        self.revision = 0
+
+    def register(self, capability_id, capability):
+        if capability_id in self._capabilities or not capability.tool_ids:
+            raise ValueError("duplicate capability or no tools")
+        # Keep immutable registration IDs. One implementation can serve many scenes.
+        self._capabilities[capability_id] = capability
+        self.revision += 1
+
+    def get(self, capability_id):
+        return self._capabilities[capability_id]
+
+REQUIRED = {"scene_id","aliases","capability","catalog","release","guide","context"}
+
+class Publications:
+    def __init__(self, published_dir, catalog_dir, runtime):
+        self.published_dir = Path(published_dir)
+        self.catalog_dir = Path(catalog_dir).resolve()
+        self.runtime = runtime
+        self.active = None
+        self.fingerprint = None
+        self.last_error = None
+        self.refresh()
+
+    def _catalog(self, name):
+        if not isinstance(name, str) or Path(name).name != name or not name.endswith(".json"):
+            raise ValueError("catalog must be a local JSON basename")
+        path = (self.catalog_dir / name).resolve()
+        if path.parent != self.catalog_dir:
+            raise ValueError("catalog outside publication root")
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def refresh(self):
+        try:
+            manifests = [json.loads(p.read_text(encoding="utf-8"))
+                         for p in sorted(self.published_dir.glob("*.json"))]
+            materials = []
+            for m in manifests:
+                if set(m) != REQUIRED:
+                    raise ValueError("invalid publication shape")
+                materials.append((m,self._catalog(m["catalog"])))
+            fingerprint = hashlib.sha256(json.dumps([self.runtime.revision,materials],
+                         sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+            if fingerprint == self.fingerprint:
+                self.last_error = None
+                return True
+            active = {}
+            graphs = {}
+            for m, raw in materials:
+                scene_id = m["scene_id"]
+                if (not isinstance(scene_id,str) or not scene_id or scene_id in active
+                        or not isinstance(m["aliases"],list) or not m["aliases"]
+                        or any(not isinstance(a,str) or not a for a in m["aliases"])
+                        or len(set(m["aliases"])) != len(m["aliases"])
+                        or not isinstance(m["context"],dict) or raw["release"] != m["release"]):
+                    raise ValueError("invalid scene identity, aliases or release")
+                cap = self.runtime.get(m["capability"])
+                key = (m["capability"],m["catalog"])
+                if key not in graphs:
+                    graphs[key] = Graph(raw, relation_types=cap.relation_types)
+                graph = graphs[key]
+                # Validate the registered graph against the separately installed runtime.
+                dummy = {id_: (lambda c: None) for id_ in cap.tool_ids}
+                graph.build_guide(m["guide"],dummy,exception_bindings=cap.exceptions)
+                cap.validate_scene(m,graph)
+                active[scene_id] = (m,graph)
+            self.active,self.fingerprint,self.last_error = active,fingerprint,None
+            return True
+        except (OSError,KeyError,TypeError,ValueError,AttributeError) as exc:
+            self.last_error = f"{type(exc).__name__}: {exc}"
+            if self.active is None:
+                raise ValueError("invalid initial publications") from exc
+            return False
+
+class UnifiedHost:
+    def __init__(self, runtime, publications, capability_grants):
+        if publications.runtime is not runtime:
+            raise ValueError("different runtime registry")
+        self.runtime,self.publications,self.capability_grants = runtime,publications,capability_grants
+        self.audit = []
+
+    def dispatch(self, question_id, actor, scene_term, request):
+        self.publications.refresh()
+        granted = self.capability_grants.get(actor,frozenset())
+        matches = [(m,g) for m,g in self.publications.active.values()
+                   if scene_term in m["aliases"] and m["capability"] in granted]
+        def simple(status, action=None):
+            return {"question_id":question_id,"status":status,"next_action":action}
+        if not matches:
+            return simple("NOT_AVAILABLE")
+        if len(matches) != 1:
+            return simple("NEEDS_CLARIFICATION","confirm_scene")
+        scene,graph = matches[0]
+        cap = self.runtime.get(scene["capability"])
+        recorded_trace = ()
+        domain_audit = {}
+        try:
+            session = cap.open_session(question_id,actor,request,scene,graph)
+            if not set(session.bindings) <= cap.tool_ids or session.exceptions != cap.exceptions:
+                raise ValueError("session differs from approved binding contract")
+            guide = graph.build_guide(scene["guide"],session.bindings,exception_bindings=session.exceptions)
+            receipt = MainGuide(guide).run(question_id,session.request)
+            recorded_trace = receipt.trace
+            reply,domain_audit = session.finish(receipt)
+            if reply.get("question_id") != question_id or "status" not in reply:
+                raise ValueError("invalid receipt")
+        except (ValueError,TypeError,KeyError,AttributeError,PermissionError):
+            reply = simple("GUIDE_EXCEPTION","manual_review")
+        self.audit.append({"question_id":question_id,"scene_id":scene["scene_id"],
+                           "capability":scene["capability"],"knowledge_release":graph.release,
+                           "status":reply["status"],"trace":recorded_trace,"domain":domain_audit})
+        return reply

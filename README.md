@@ -77,19 +77,62 @@ MainGuide、SubGuide 与业务定义、关系等共同登记在知识库；运�
 
 知识库与个体的记忆库可以共享原文登记和索引机制，但职责不同：记忆记录经历，知识表达在特定条件下由经验归纳出的关系或规则。两者的详细共享接口、检索融合、发布与版本管理仍需单独设计。
 
-## 4. Example / 虚构示例
+## 4. Primary example / 主案例：虚构图书借阅数据查询
 
-设备预约（仅为设计示例，不涉及真实数据或实际预约）。
+数据查询具有天然可检查的表、字段、关联与业务口径，适合作为框架的第一个完整演示场景。
 
-| MainGuide 节点 | SubGuide 的场景规则 |
+### 表结构与关系
+
+```mermaid
+erDiagram
+    BOOKS ||--o{ LOANS : "borrowed as"
+    BOOKS {
+        integer book_id PK
+        text title
+        text category
+    }
+    LOANS {
+        integer loan_id PK
+        integer book_id FK
+        text branch
+        text month
+        text member_id
+    }
+```
+
+- `loans` 是借阅事件表；`books` 是图书目录。按类别汇总时需要已登记的多对一关联 `loans.book_id → books.book_id`。
+- “借阅笔数”和“不同图书数”是不同口径；“借阅”本身有歧义，不允许仅按候选顺序选择。
+- 月份是查询的必要条件。分馆访问范围由服务端授权决定；会员标识不对查询计划开放。
+
+### 知识、运行时与数据的分离
+
+| 层 | 本示例中的实际承载 |
 | --- | --- |
-| Prepare | 提供授权范围内的设备、时段与预约条件。 |
-| Logic | 提出一个符合需求的设备和时段。 |
-| Inspect | 核验资格、时段与冲突规则。 |
-| Execute | 由预约服务执行已获准的操作。 |
-| Receipt | 核验预约状态；无回执时登记异常并进入后续处理。 |
+| 知识库 | [query_knowledge.json](prototype/query_knowledge.json)：表字段、关系与基数、指标、维度、符号索引、MainGuide、SubGuide 与发布版本。 |
+| Prepare / Inspect | 客户端与服务端共用的符号定位、工单确认和版本核验函数。 |
+| 服务端权限 | 基础字段范围、分馆行范围、场景允许的指标及维度、禁止与必须条件；逻辑提案不能扩大权限。 |
+| 逻辑与执行 | 提案是结构化计划，服务端独立重验，再由封闭的编译器生成带参数的 SQL。 |
+| 运行时 | 读取知识库中的 MainGuide 节点及转移关系，绑定运行组件，并记录真实执行状态。 |
+| 数据库与审计 | SQLite 内存库执行查询；内部审计记录 question ID、定义版本、决策及 SQL 模板，不保留结果行。 |
 
-如果新增请求已发起，却没有取得有效业务回执，不直接推断预约一定失败，也不盲目重复新增。按指南进行核验或人工处理。
+### 按已登记口径执行查询
+
+例如：查询 2026 年 1 月按类别分组的借阅笔数。
+
+```text
+原始请求 → 符号定位 → 确认工单及知识版本
+→ 服务端重验工单 → 独立验权 → 受约束的计划提案
+→ 核验计划和关联 → 编译并执行 SQL → 交付结果与内部审计
+```
+
+| 虚构身份与需求 | 结果 |
+| --- | --- |
+| Analyst，按类别统计借阅笔数 | Fiction: 3、Science: 2 |
+| North reader，按分馆统计借阅笔数 | North: 3（权限范围内） |
+| North reader，按类别统计 | DENIED（不返回数据结果） |
+| Analyst，仅指定含糊的“借阅”指标 | NEEDS_CLARIFICATION（不执行） |
+
+另有 [设备预约对照](prototype/reservation.py) 作为不同类型操作的最小演示；它不代替数据查询主案例。
 
 ## 5. Generality and validation / 通用性与验证
 
@@ -115,16 +158,20 @@ Python 3.10+，仅使用标准库。在仓库根目录运行：
 
 ```bash
 cd prototype
+python3 data_query.py
 python3 reservation.py
-python3 -m unittest -v test_framework
+python3 -m unittest -v test_data_query test_framework
 ```
 
 | File | Role |
 | --- | --- |
+| [prototype/query_knowledge.json](prototype/query_knowledge.json) | 数据查询的独立知识登记样例，含表结构、关系、符号索引和两类 Guide。 |
+| [prototype/data_query.py](prototype/data_query.py) | 数据查询客户端／服务端、共享 Prepare/Inspect、执行与内部审计。 |
+| [prototype/test_data_query.py](prototype/test_data_query.py) | 21 项数据查询测试。 |
 | [prototype/framework.py](prototype/framework.py) | 通用 MainGuide 调度器：节点、结果到后继节点的映射、异常类型到结果的映射、finally 收尾、终端回执与有界运行；另提供可复用的五节点 MainGuide 模板。 |
 | [prototype/reservation.py](prototype/reservation.py) | 虚构设备预约 SubGuide：同一不可变规则供 Prepare / Inspect 使用，模拟逻辑提出方案，SQLite 内存数据库真实执行新增、冲突检查与回执查询。 |
 | [prototype/test_framework.py](prototype/test_framework.py) | 16 项自动测试，含同一 MainGuide 模板的只读目录对照与独立流程。 |
 
 预约演示会输出正常确认、拒绝、冲突、调度异常四组结构化回执。测试还包括缺少必要输入、错误的模型提案（脚本模拟）、同操作号重复请求、操作号关联不同需求、模拟超时发生在写入前或写入后、无回执后的单独核验、finally 执行、未定义结果及步数上限。
 
-初次测试记录：16 项全部通过。SQLite 使用内存库，无真实预约、外部 API、网络连接或模型调用。超时测试为人工注入异常，不是 TCP 实测。原型仅验证这些具体分支；传入身份为测试数据，尚不具备生产身份认证、访问隔离、跨进程持久化、并发验收或实际 MCP 集成。示例输出的节点轨迹为调试信息，实际交付时需要按权限裁剪，不能直接当作所有调用者可见的回执。知识库暂用固定规则对象，指南也仍由 Python 代码中的模板与处理函数组成，尚未实现知识库内独立登记的 MainGuide/SubGuide 的读取、解析和运行时绑定。这是流程执行器的机制原型，不是完整工具架构的实现。双路检索与版本发布尚未实现。
+预约及通用执行器原型：16 项全部通过。SQLite 使用内存库，无真实预约、外部 API、网络连接或模型调用。超时测试为人工注入异常，不是 TCP 实测。原型仅验证这些具体分支；传入身份为测试数据，尚不具备生产身份认证、访问隔离、跨进程持久化、并发验收或实际 MCP 集成。示例输出的节点轨迹为调试信息，实际交付时需要按权限裁剪，不能直接当作所有调用者可见的回执。预约原型的知识仍以固定规则对象与 Python 模板表示；数据查询原型则已演示从独立 JSON 知识登记中读取 MainGuide、绑定运行时组件，并读取 SubGuide、符号索引、表和关系定义。数据查询的 21 项测试全部通过，包括关联汇总、去重口径区别、歧义澄清、基础与场景权限、冲突规则、版本校验、篡改计划拒绝、无默认汇总限行及零结果与拒绝的区分。两个案例均仅使用虚构资料。数据查询使用封闭的结构化 SQL 计划和参数化编译器，并非任意 SQL 的 AST 解析器；权限身份由测试夹具提供，并未实际接入用户认证。双路检索、跨部门知识版本发布、完整 SQL AST 审查及生产 MCP 接入仍未实现。

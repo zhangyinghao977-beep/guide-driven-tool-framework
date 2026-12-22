@@ -1,0 +1,11 @@
+{
+  "scene_id": "reservation",
+  "aliases": [
+    "设备预约"
+  ],
+  "capability": "device.reservation",
+  "catalog": "reservation_guide.json",
+  "release": "synthetic-reservation-guide-v1",
+  "guide": "guide.reservation.main",
+  "context": {}
+}

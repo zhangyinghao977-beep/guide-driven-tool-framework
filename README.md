@@ -12,9 +12,10 @@ A model-independent tool architecture that describes normal operations, their in
 
 | Component | Responsibility / 职责 |
 | --- | --- |
-| MainGuide（主指南） | 定义通用的操作节点、输入输出、节点之间的转换以及异常处理路径。 |
-| SubGuide（子指南） | 定义业务场景的具体语义、条件、约束、校验与处理路径，并说明哪些结果可交付。 |
-| Knowledge repository（知识库） | 提供经登记的业务定义及其适用条件、来源和版本。Prepare 与 Inspect 读取相同的权威定义。 |
+| Knowledge repository（知识库） | 登记业务定义、词条、关系、适用条件、来源、版本及流程知识，其中包括 MainGuide 和 SubGuide。 |
+| MainGuide（主指南，知识库中的流程知识） | 登记通用操作节点、预期输入输出、节点间的转换及异常处理路径。不是运行时执行器。 |
+| SubGuide（子指南，知识库中的场景知识） | 登记场景专属语义、条件、约束、校验及处理路径。不是业务实现本身。 |
+| Runtime / dispatcher（运行时调度器） | 读取、解释并执行已登记的指南，调用获准的操作组件，依据结果选择下一节点。 |
 | Prepare | 按当前请求、业务场景与授权范围组织逻辑所需的材料，必要时返回待确认事项。 |
 | Logic（逻辑） | 理解需求、选择或提出操作方案；不自行授予权限，也不替代执行验证。 |
 | Inspect | 独立检查方案、必要条件、业务约束和权限；拒绝不满足条件的方案。 |
@@ -22,20 +23,31 @@ A model-independent tool architecture that describes normal operations, their in
 
 ```mermaid
 flowchart TD
-    R[Request / 请求] --> M[MainGuide]
-    M --> P[Prepare]
-    S[SubGuide] --> P
-    S --> I[Inspect]
-    K[Knowledge repository] --> P
-    K --> I
+    subgraph K[Knowledge repository / 知识库]
+        M[MainGuide / 主指南]
+        S[SubGuide / 子指南]
+        B[Definitions and relations / 业务定义与关系]
+    end
+    R[Request / 请求] --> D[Runtime dispatcher / 运行时调度器]
+    M --> D
+    S --> D
+    B --> P[Prepare]
+    M --> P
+    S --> P
+    B --> I[Inspect]
+    M --> I
+    S --> I
+    D --> P
     P --> L[Logic / 逻辑]
     L --> I
-    I -->|Accepted / 通过| E[Execution / 执行]
+    I -->|Accepted / 通过| A[Independent access check / 独立权限检查]
+    A -->|Authorized / 获准| E[Execution / 执行]
     I -->|Needs clarification / 待确认| C[Clarify or review / 确认或复核]
+    A -->|Denied / 拒绝| H[Exception or denial path / 异常或拒绝]
     E -->|Verified outcome / 已核验| O[Receipt / 回执]
-    E -->|Exception or unknown / 异常或未知| H[Exception path / 异常处理]
-    C --> M
-    H --> D[Defined follow-up or human handoff / 后续处理或人工接管]
+    E -->|Exception or unknown / 异常或未知| H
+    C --> D
+    H --> F[Defined follow-up or human handoff / 后续处理或人工接管]
 ```
 
 以上是流程结构示意。具体操作可以有其他节点、分支或循环，不要求所有业务都经过完全相同的步骤。
@@ -56,7 +68,7 @@ flowchart TD
 
 ## 3. Knowledge and retrieval / 知识与检索
 
-建议将知识的登记与检索实现分离：
+MainGuide、SubGuide 与业务定义、关系等共同登记在知识库；运行时读取这些知识并组织操作。建议将知识的登记与检索实现分离：
 
 - 知识定义、来源、适用条件和版本是权威记录。
 - 符号索引与相似性检索是访问权威记录的不同途径。索引候选并不自动成为已经验证的事实或规则。
@@ -115,4 +127,4 @@ python3 -m unittest -v test_framework
 
 预约演示会输出正常确认、拒绝、冲突、调度异常四组结构化回执。测试还包括缺少必要输入、错误的模型提案（脚本模拟）、同操作号重复请求、操作号关联不同需求、模拟超时发生在写入前或写入后、无回执后的单独核验、finally 执行、未定义结果及步数上限。
 
-初次测试记录：16 项全部通过。SQLite 使用内存库，无真实预约、外部 API、网络连接或模型调用。超时测试为人工注入异常，不是 TCP 实测。原型仅验证这些具体分支；传入身份为测试数据，尚不具备生产身份认证、访问隔离、跨进程持久化、并发验收或实际 MCP 集成。示例输出的节点轨迹为调试信息，实际交付时需要按权限裁剪，不能直接当作所有调用者可见的回执。知识库暂用固定规则对象，双路检索与版本发布尚未实现。
+初次测试记录：16 项全部通过。SQLite 使用内存库，无真实预约、外部 API、网络连接或模型调用。超时测试为人工注入异常，不是 TCP 实测。原型仅验证这些具体分支；传入身份为测试数据，尚不具备生产身份认证、访问隔离、跨进程持久化、并发验收或实际 MCP 集成。示例输出的节点轨迹为调试信息，实际交付时需要按权限裁剪，不能直接当作所有调用者可见的回执。知识库暂用固定规则对象，指南也仍由 Python 代码中的模板与处理函数组成，尚未实现知识库内独立登记的 MainGuide/SubGuide 的读取、解析和运行时绑定。这是流程执行器的机制原型，不是完整工具架构的实现。双路检索与版本发布尚未实现。

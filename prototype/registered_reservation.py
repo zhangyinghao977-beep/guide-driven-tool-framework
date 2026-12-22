@@ -9,18 +9,22 @@ from reservation import ReservationSubGuide, Rules, DispatchTimeout
 def load_reservation_graph():
     return Graph(json.loads(Path(__file__).with_name("reservation_guide.json").read_text(encoding="utf-8")))
 
-def run_registered(sub, graph, operation_id, request):
+def reservation_bindings(sub):
     def cleanup(c):
         sub.cleanup(c)
         return Step("done")
-    return MainGuide(graph.build_guide("guide.reservation.main", {
+    return {
         "tool.reservation.prepare": sub.prepare,
         "tool.reservation.propose": sub.propose,
         "tool.reservation.inspect": sub.inspect,
         "tool.reservation.execute": sub.execute,
         "tool.reservation.receipt": sub.check_receipt,
         "tool.reservation.cleanup": cleanup,
-    }, exception_bindings={"DispatchTimeout": DispatchTimeout})).run(operation_id, request)
+    }
+
+def run_registered(sub, graph, operation_id, request):
+    return MainGuide(graph.build_guide("guide.reservation.main", reservation_bindings(sub),
+        exception_bindings={"DispatchTimeout": DispatchTimeout})).run(operation_id, request)
 
 if __name__ == "__main__":
     graph = load_reservation_graph()

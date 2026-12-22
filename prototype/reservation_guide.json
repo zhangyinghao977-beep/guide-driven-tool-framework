@@ -119,7 +119,8 @@
           },
           "on_error": {
             "DispatchTimeout": "timeout"
-          }
+          },
+          "finally_tool": "tool.reservation.cleanup"
         },
         "receipt": {
           "tool": "tool.reservation.receipt",
@@ -142,6 +143,16 @@
           "DISPATCH_ABNORMAL",
           "reconcile_or_handoff"
         ]
+      }
+    },
+    "tool.reservation.cleanup": {
+      "kind": "tool",
+      "inputs": [
+        "request",
+        "operation_id"
+      ],
+      "outputs": {
+        "done": []
       }
     }
   },

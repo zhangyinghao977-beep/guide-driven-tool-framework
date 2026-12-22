@@ -1,6 +1,6 @@
 import sqlite3
 import unittest
-from framework import Guide, MainGuide, Node, Step
+from framework import Guide, MainGuide, Node, Step, standard_tool_guide
 from reservation import ReservationSubGuide, Rules
 
 class ReservationTests(unittest.TestCase):
@@ -93,6 +93,19 @@ class CoreTests(unittest.TestCase):
         g = Guide("x", {"x": Node(lambda c: Step("again"), {"again": "x"})}, {})
         r = MainGuide(g, max_steps=3).run("id", {})
         self.assertEqual((r.status, len(r.trace)), ("STEP_BUDGET_EXHAUSTED", 3))
+
+    def test_standard_template_with_catalog(self):
+        titles = {"Paper Boat"}
+        guide = standard_tool_guide(
+            prepare=lambda c: Step("ready" if isinstance(c["request"].get("title"), str) else "clarify"),
+            propose=lambda c: Step("proposed", {"title": c["request"]["title"]}),
+            inspect=lambda c: Step("accepted" if c["title"] in titles else "deny"),
+            execute=lambda c: Step("executed", {"matched": c["title"]}),
+            check_receipt=lambda c: Step("confirmed" if c["matched"] in titles else "unconfirmed"),
+        )
+        self.assertEqual(MainGuide(guide).run("r1", {"title": "Paper Boat"}).status, "CONFIRMED")
+        self.assertEqual(MainGuide(guide).run("r2", {"title": "Unknown"}).status, "DENIED")
+        self.assertEqual(MainGuide(guide).run("r3", {}).status, "NEEDS_CLARIFICATION")
 
     def test_read_only_adapter(self):
         # An independent two-node fictional library operation uses the same runner.

@@ -1,7 +1,7 @@
 """Synthetic device reservation, not connected to any external system."""
 import sqlite3
 from dataclasses import dataclass
-from framework import Guide, MainGuide, Node, Step
+from framework import MainGuide, Step, standard_tool_guide
 
 class DispatchTimeout(Exception):
     pass
@@ -57,14 +57,14 @@ class ReservationSubGuide:
                 row = self.db.execute("SELECT actor, slot FROM reservations WHERE operation_id=?",
                                       (op,)).fetchone()
                 if row:
-                    return Step("written" if row == (r["actor"], r["slot"]) else "conflict")
+                    return Step("executed" if row == (r["actor"], r["slot"]) else "conflict")
                 self.db.execute("INSERT INTO reservations VALUES (?,?,?)",
                                 (op, r["actor"], r["slot"]))
         except sqlite3.IntegrityError:
             return Step("conflict")
         if self.fault == "after_commit":
             raise DispatchTimeout("synthetic lost response after insert")
-        return Step("written")
+        return Step("executed")
 
     def check_receipt(self, c):
         row = self.db.execute("SELECT actor, slot FROM reservations WHERE operation_id=?",
@@ -77,21 +77,11 @@ class ReservationSubGuide:
         self.cleaned += 1
 
     def guide(self):
-        return Guide("prepare", {
-            "prepare": Node(self.prepare, {"ready": "propose", "clarify": "clarify", "deny": "denied"}),
-            "propose": Node(self.propose, {"proposed": "inspect"}),
-            "inspect": Node(self.inspect, {"accepted": "execute", "deny": "denied"}),
-            "execute": Node(self.execute, {"written": "receipt", "conflict": "conflict",
-                                          "timeout": "dispatch_exception"},
-                            on_error={DispatchTimeout: "timeout"}, finally_run=self.cleanup),
-            "receipt": Node(self.check_receipt, {"confirmed": "confirmed", "unconfirmed": "dispatch_exception"})
-        }, {
-            "clarify": ("NEEDS_CLARIFICATION", "confirm_request"),
-            "denied": ("DENIED", None),
-            "conflict": ("CONFLICT", "review_request"),
-            "confirmed": ("CONFIRMED", None),
-            "dispatch_exception": ("DISPATCH_ABNORMAL", "reconcile_or_handoff"),
-        })
+        return standard_tool_guide(prepare=self.prepare, propose=self.propose,
+                                   inspect=self.inspect, execute=self.execute,
+                                   check_receipt=self.check_receipt,
+                                   execution_errors={DispatchTimeout: "timeout"},
+                                   cleanup=self.cleanup)
 
     def readback(self, operation_id, actor, slot):
         # Separate, authorized reconciliation: absence is not failure.

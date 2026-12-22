@@ -34,6 +34,11 @@ class RoutingService:
         self.graph = graph
         self.proposer = proposer or (lambda confirmed: confirmed)
     def route(self, question_id, lines):
+        bindings, finish = self.bind_route(question_id)
+        receipt = MainGuide(self.graph.build_guide("guide.routing.main", bindings)).run(question_id, {"lines": lines})
+        return finish(receipt)
+
+    def bind_route(self, question_id):
         # Inputs in this demonstration are fixture text only.
         confirmed_category = {}
         def prepare(c):
@@ -56,11 +61,16 @@ class RoutingService:
             return Step("confirmed")
         bindings = {"tool.routing.prepare": prepare, "tool.routing.inspect": inspect,
                     "tool.routing.propose": propose, "tool.routing.verify": verify}
-        receipt = MainGuide(self.graph.build_guide("guide.routing.main", bindings)).run(question_id, {"lines": lines})
-        out = {"question_id": question_id, "status": receipt.status, "next_action": receipt.next_action}
-        if receipt.status == "SUGGESTED":
-            out.update(confirmed_category)
-        return out
+        def finish(receipt):
+            status = receipt.status
+            next_action = receipt.next_action
+            if status == "SUGGESTED" and not confirmed_category:
+                status, next_action = "GUIDE_EXCEPTION", "manual_review"
+            out = {"question_id": question_id, "status": status, "next_action": next_action}
+            if status == "SUGGESTED":
+                out.update(confirmed_category)
+            return out
+        return bindings, finish
 
 if __name__ == "__main__":
     graph = load_routing_graph()

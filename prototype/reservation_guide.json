@@ -1,0 +1,149 @@
+{
+  "release": "synthetic-reservation-guide-v1",
+  "objects": {
+    "tool.reservation.prepare": {
+      "kind": "tool",
+      "inputs": [
+        "request"
+      ],
+      "outputs": {
+        "ready": [
+          "materials"
+        ],
+        "clarify": [],
+        "deny": []
+      }
+    },
+    "tool.reservation.propose": {
+      "kind": "tool",
+      "inputs": [
+        "materials"
+      ],
+      "outputs": {
+        "proposed": [
+          "proposal"
+        ]
+      }
+    },
+    "tool.reservation.inspect": {
+      "kind": "tool",
+      "inputs": [
+        "request",
+        "proposal",
+        "materials"
+      ],
+      "outputs": {
+        "accepted": [],
+        "deny": []
+      }
+    },
+    "tool.reservation.execute": {
+      "kind": "tool",
+      "inputs": [
+        "request",
+        "operation_id"
+      ],
+      "outputs": {
+        "executed": [],
+        "conflict": [],
+        "timeout": []
+      },
+      "exceptions": [
+        "DispatchTimeout"
+      ]
+    },
+    "tool.reservation.receipt": {
+      "kind": "tool",
+      "inputs": [
+        "request",
+        "operation_id"
+      ],
+      "outputs": {
+        "confirmed": [],
+        "unconfirmed": []
+      }
+    },
+    "guide.reservation.main": {
+      "kind": "guide",
+      "guide_type": "main",
+      "entry": "prepare",
+      "includes": [
+        "guide.reservation.execute"
+      ],
+      "nodes": {
+        "prepare": {
+          "tool": "tool.reservation.prepare",
+          "next": {
+            "ready": "propose",
+            "clarify": "clarify",
+            "deny": "denied"
+          }
+        },
+        "propose": {
+          "tool": "tool.reservation.propose",
+          "next": {
+            "proposed": "inspect"
+          }
+        },
+        "inspect": {
+          "tool": "tool.reservation.inspect",
+          "next": {
+            "accepted": "execute",
+            "deny": "denied"
+          }
+        }
+      },
+      "terminals": {
+        "clarify": [
+          "NEEDS_CLARIFICATION",
+          "confirm_request"
+        ],
+        "denied": [
+          "DENIED",
+          null
+        ]
+      }
+    },
+    "guide.reservation.execute": {
+      "kind": "guide",
+      "guide_type": "sub",
+      "entry": "execute",
+      "includes": [],
+      "nodes": {
+        "execute": {
+          "tool": "tool.reservation.execute",
+          "next": {
+            "executed": "receipt",
+            "conflict": "conflict",
+            "timeout": "dispatch_exception"
+          },
+          "on_error": {
+            "DispatchTimeout": "timeout"
+          }
+        },
+        "receipt": {
+          "tool": "tool.reservation.receipt",
+          "next": {
+            "confirmed": "confirmed",
+            "unconfirmed": "dispatch_exception"
+          }
+        }
+      },
+      "terminals": {
+        "conflict": [
+          "CONFLICT",
+          "review_request"
+        ],
+        "confirmed": [
+          "CONFIRMED",
+          null
+        ],
+        "dispatch_exception": [
+          "DISPATCH_ABNORMAL",
+          "reconcile_or_handoff"
+        ]
+      }
+    }
+  },
+  "edges": []
+}

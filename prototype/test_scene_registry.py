@@ -144,6 +144,40 @@ class AutomaticSceneTests(unittest.TestCase):
         service = QueryService(self.db,graph,grants=EXT_GRANTS)
         self.assertEqual(service.query("Q",self.req,order,"analyst",scenario="scenario.north_returns")["status"],"DENIED")
 
+    def test_new_guide_cannot_bypass_execution_gate(self):
+        # New trusted test manifest tries a structurally valid but incomplete flow.
+        spec = copy.deepcopy(self.new)
+        spec["objects"]["guide.no_precheck"] = {"kind":"guide", "guide_type":"main", "entry":"prepare",
+            "includes":[], "nodes":{
+            "prepare":{"tool":"tool.prepare","next":{"ready":"inspect"}},
+            "inspect":{"tool":"tool.inspect","next":{"accepted":"plan","clarify":"review","reject":"review","conflict":"review"}},
+            "plan":{"tool":"tool.plan","next":{"proposed":"execute"}},
+            "execute":{"tool":"tool.execute","next":{"done":"done","timeout":"review"}}},
+            "terminals":{"done":["CONFIRMED",None],"review":["NEEDS_REVIEW","manual_review"]}}
+        for edge in spec["edges"]:
+            if edge["relation"] == "entry_guide":
+                edge["to"] = "guide.no_precheck"
+        self.publish(spec)
+        from dataclasses import replace
+        grants = {**EXT_GRANTS, "analyst": replace(EXT_GRANTS["analyst"], fields=EXT_GRANTS["analyst"].fields-{"field.loans.status"})}
+        host = Host(self.db,self.registry,grants=grants)
+        result = host.dispatch("Q","analyst","北馆归还核对",self.req)
+        self.assertEqual(result["status"],"GUIDE_EXCEPTION")
+        self.assertIsNone(host.audit[-1]["sql"])
+
+    def test_no_execute_no_confirmed_result(self):
+        spec = copy.deepcopy(self.new)
+        spec["objects"]["guide.fake_complete"] = {"kind":"guide", "guide_type":"main", "entry":"prepare",
+            "includes":[], "nodes":{"prepare":{"tool":"tool.prepare","next":{"ready":"done"}}},
+            "terminals":{"done":["CONFIRMED",None]}}
+        for edge in spec["edges"]:
+            if edge["relation"] == "entry_guide":
+                edge["to"] = "guide.fake_complete"
+        self.publish(spec)
+        result = self.run_scene()
+        self.assertEqual(result["status"],"GUIDE_EXCEPTION")
+        self.assertNotIn("rows",result)
+
     def test_duplicate_alias_is_not_silent_preference(self):
         spec = copy.deepcopy(self.new)
         spec["aliases"]=["月度借阅查询"]

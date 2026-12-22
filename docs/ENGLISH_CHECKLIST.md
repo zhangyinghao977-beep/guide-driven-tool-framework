@@ -67,37 +67,37 @@ Key reports:
 - [Cross-tool receiving review](RECEIVING_COMPOSITION.md)
 - [DLC governance design](DLC_GOVERNANCE.md)
 
-## 3. Recommended next extension: interchangeable logic actors
+## 3. Recommended next extension: configurable cross-individual continuation
 
-The most useful next experiment is not another larger homogeneous schema.
-It is to expose the same Tool/Guide interface to different reasoning actors
-while keeping the authoritative knowledge, verification and permissions fixed.
+Different logic actors (people or models) can use the same Tool/Guide contract.
+This is a property of the interface, not a separate architectural performance
+claim. Comparing how actors notice missing information or ask for clarification
+is a useful optional test of reasoning quality, not evidence that the tool
+architecture itself supports interchangeable callers.
 
-- [ ] Define a small reasoning-actor contract: original request, scoped
-  knowledge references, proposal, requested clarification, and evidence
-  identifiers. The actor cannot redefine the tool's output contract.
-- [ ] Create one human-authored structured proposal adapter and one
-  model-driven adapter. A deterministic scripted adapter may test plumbing,
-  but must not be called a real LLM run.
-- [ ] Use the same read-only receiving or data-query scenario, same scope,
-  same registered rules, same expected result sets and same negative cases.
-- [ ] Check whether both actors can produce accepted proposals, whether the
-  service rejects unsupported or unauthorized proposals, and whether it
-  distinguishes an unknown result from a failed or confirmed operation.
-- [ ] Record candidate coverage, ambiguity/abstention, verification outcomes,
-  proposal/validation time, model overhead, and any incorrect accepted
-  operations. Run the exact same verifier for both actors.
-- [ ] Add an independently confirmed new field alias or relationship,
-  then replay the old cases against the previous and new release. Do not
-  mistake suggestions for learned or verified knowledge.
-
-### Subsequent extensions
+The current priority is recoverable collaboration across individuals:
+preserve an operation's verified state so an authorized successor can continue
+without copying the previous individual's private reasoning or starting over.
+Recovery choices are registered in knowledge rather than hard-coded as a
+universal behavior.
 
 - [x] Isolated configurable continuation experiment: different authorized
   individuals share a persistent question checkpoint; unknown receipts do not
   automatically authorize retry. [Six tests](CROSS_INDIVIDUAL_RECOVERY.md).
+- [ ] Keep historical completion evidence and permission to continue separate.
+  Explore configurable handling for a late original receipt after manual
+  escalation, while retaining the unresolved review state when appropriate.
 - [ ] Integrate durable checkpoints into the generic runtime, with real receipt
-  authentication, operation-attempt identities and independent grants.
+  authentication, operation/node/attempt identities and independent grants.
+- [ ] Test interruption at individual workflow boundaries, including normal
+  handoff, separately authorized exceptional takeover, conflicting reference
+  releases and uncertain external effects. No blind universal retry.
+
+### Subsequent extensions
+
+- [ ] Optional comparable logic-actor experiment: use the same registered
+  knowledge, contracts and independent verifier to compare clarification and
+  proposal quality. Clearly distinguish scripted plumbing from real actor runs.
 - [ ] More diverse independent templates, missing knowledge and conflicting
   field/metric definitions in the schema and tool layer.
 - [ ] Git-style DLC branch/commit/merge lifecycle, scoped approval, whole
@@ -132,5 +132,6 @@ all three retrieval representations recovered 28/28. The same verification
 gate prevented unsupported approval. This supports a division of labor,
 not a universal ranking of methods.
 
-The key design claim to test next is whether logic can change while the tool
-contracts, authoritative knowledge, and safety boundary remain invariant.
+The next unresolved design question is how a registered workflow can safely
+continue across individual handoff and interrupted execution, while allowing
+recovery choices to vary by the released policy and verified evidence.

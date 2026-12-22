@@ -158,9 +158,10 @@ Python 3.10+，仅使用标准库。在仓库根目录运行：
 
 ```bash
 cd prototype
+python3 graph_query.py
 python3 data_query.py
 python3 reservation.py
-python3 -m unittest -v test_data_query test_framework
+python3 -m unittest -v test_graph_query test_data_query test_framework
 ```
 
 | File | Role |
@@ -175,3 +176,53 @@ python3 -m unittest -v test_data_query test_framework
 预约演示会输出正常确认、拒绝、冲突、调度异常四组结构化回执。测试还包括缺少必要输入、错误的模型提案（脚本模拟）、同操作号重复请求、操作号关联不同需求、模拟超时发生在写入前或写入后、无回执后的单独核验、finally 执行、未定义结果及步数上限。
 
 预约及通用执行器原型：16 项全部通过。SQLite 使用内存库，无真实预约、外部 API、网络连接或模型调用。超时测试为人工注入异常，不是 TCP 实测。原型仅验证这些具体分支；传入身份为测试数据，尚不具备生产身份认证、访问隔离、跨进程持久化、并发验收或实际 MCP 集成。示例输出的节点轨迹为调试信息，实际交付时需要按权限裁剪，不能直接当作所有调用者可见的回执。预约原型的知识仍以固定规则对象与 Python 模板表示；数据查询原型则已演示从独立 JSON 知识登记中读取 MainGuide、绑定运行时组件，并读取 SubGuide、符号索引、表和关系定义。数据查询的 21 项测试全部通过，包括关联汇总、去重口径区别、歧义澄清、基础与场景权限、冲突规则、版本校验、篡改计划拒绝、无默认汇总限行及零结果与拒绝的区分。两个案例均仅使用虚构资料。数据查询使用封闭的结构化 SQL 计划和参数化编译器，并非任意 SQL 的 AST 解析器；权限身份由测试夹具提供，并未实际接入用户认证。双路检索、跨部门知识版本发布、完整 SQL AST 审查及生产 MCP 接入仍未实现。
+
+## 8. Knowledge index graph / 知识索引图（v2）
+
+本阶段将数据查询的知识进一步拆成独立、可引用的对象。v1 平面知识登记仍保留作为阶段基线，v2 使用新的独立知识快照。
+
+- [query_graph_v2.json](prototype/query_graph_v2.json)：表、字段、指标、维度、谓词、JOIN、场景、Guide 与 Tool 的对象登记，以及具有类型和方向的关联。
+- [graph_query.py](prototype/graph_query.py)：构建正反向索引，按明确的关系类型展开必要依赖，读取 Guide 后绑定 Tool，并执行受约束的查询。
+- [test_graph_query.py](prototype/test_graph_query.py)：21 项独立用例，包含字段规则消融、JOIN 的 ON 条件、权限、冲突、版本和 Guide/Tool 合同。
+
+### 字段用法与 JOIN 是知识，不是 Guide 的内部指令
+
+```mermaid
+flowchart TD
+    T[metric.returned_count] -->|uses_field| F[field.loans.returned_at]
+    F -->|belongs_to| L[table.loans]
+    F -->|requires_rule| R[rule.returned_status]
+    R -->|predicate_field| S[field.loans.status]
+    C[dimension.category] -->|requires_join| J[join.loan_book]
+    J -->|join_left| LK[field.loans.book_id]
+    J -->|join_right| BK[field.books.book_id]
+    J -->|requires_rule| O[rule.active_book]
+    O -->|predicate_field| BF[field.books.active]
+```
+
+实例：用户请求“归还笔数”时，并未说出 `status`，但沿指标 → 字段 → 必要规则 → 相关字段的路径，会得到 `status = 'returned'`。纯符号依赖展开形成工单需要的材料；编译器从这些引用生成参数化 WHERE 条件。选择类别维度时则沿关联找到两表 JOIN 键和独立的 ON 规则。
+
+实际合成数据对照：六条借阅记录中，2026 年 1 月内有三笔已归还；一笔已取消的记录仍有归还时间。归还条件有效时计数 3；测试中单独移除字段到该规则的关系后计数 4。修改 JOIN 的 ON 条件同样影响结果。这里的移除或修改仅存在于隔离测试快照，不修改已登记知识原文。
+
+过滤规则所依赖的字段同样进入权限核查。不能只看用户点名的输出字段，也不能让提案随意省略必须的规则。
+
+### Guide / Tool 双向挂钩
+
+```mermaid
+flowchart LR
+    M[guide.query.main] -->|includes| S[guide.query.execute]
+    M -->|calls| P[tool.prepare]
+    M -->|calls| I[tool.inspect]
+    S -->|calls| A[tool.access]
+    S -->|calls| V[tool.verify]
+    I -.->|reverse index| M
+    A -.->|reverse index| S
+```
+
+Guide 独立登记流程节点、调用的工具引用、正常和异常后继；Tool 独立登记输入键、允许的输出状态及其字段和异常类型。从同一个调用引用派生反向索引，可查询工具被哪些指南直接引用，不需要分别维护两份关系。运行时验证引用、输入、输出合同，再调用实现；不匹配不得视为成功。MainGuide 包含一个可单独登记的执行 SubGuide。
+
+### 验证边界
+
+v2 仍是虚构目录的单进程演示，不具备生产身份认证、真正的多部门知识发布与撤权、任意 SQL AST 审查或真实 RAG。图谱、规则与工具绑定由可信发布方登记；原型不提供任意编辑接口、签名验证、原文版本底账或自动抽象学习。这些仍是后续独立研究问题。对外回执与内部审计分别处理，演示中的目录信息仅是公开虚构样本。
+
+v2 新增 21 项通过的测试；与既有 37 项一起验证该阶段原型，不代表真实企业环境的全面验收。

@@ -321,3 +321,56 @@ python3 -m unittest test_scene_registry test_query_extensions test_cross_tool_ex
 本例仅测试**已存在能力内的声明式扩展**。真正新增一种操作能力，仍须先登记、实现并验收对应 Tool。注册器本身现在只接入已有的图书查询能力；另外两类业务在第 9 节分别演示同源运行时，尚未统一到此自动场景注册器。示例使用受信任目录中的 JSON，不实现真实审批、签名、并发发布、身份认证或 RAG。每次 dispatch 扫描目录、内容未变时复用快照；版本指纹当前覆盖整个目录，旧工单可能因全局版本切换要求重验。后续可研究增量更新、局部版本依赖和真实发布授权。
 
 本阶段 17 项测试与既有 81 项共同运行，共 98 项通过；自声明的生产级能力不在此验收结论之内。
+
+## 11. Minimal cross-capability loop / 跨 Tool 能力最小闭环
+
+第 10 节已验证同一种能力内的场景登记。此阶段再推进一步：**Host 不需要认识数据查询、文字路由、预约或新工具的业务概念；它只认识统一的能力登记、知识目录、Guide/Tool 合同、授权、运行会话及回执。**
+
+```mermaid
+flowchart LR
+    A[Trusted tool binding / 可信工具登记] --> V[Validate bindings and contracts / 核验引用]
+    B[Published scene and knowledge / 场景和知识发布] --> V
+    V --> P[Activate snapshot / 生效并登记回执]
+    P --> I[Authorized scene lookup / 授权场景定位]
+    I --> S[Session / 运行会话]
+    S --> G[Common MainGuide runtime / 公共调度器]
+    G --> R[Public receipt / 对外回执]
+    G --> U[Internal audit / 内部记录]
+```
+
+### 通用接口与已有适配器
+
+| 文件 | 职责 |
+| --- | --- |
+| [unified_host.py](prototype/unified_host.py) | RuntimeRegistry 登记独立能力及工具绑定合同；Publications 自动读取可信场景及目录、检查合同后激活快照；UnifiedHost 从授权场景定位到运行会话，使用公共 Guide 调度器执行并交付回执。 |
+| [capability_adapters.py](prototype/capability_adapters.py) | 分别提供查询、单据文本路由、预约三种业务的工具绑定及结果核验，复用原有实现。 |
+| [unified_scenes/](prototype/unified_scenes/) | 已发布场景声明，引用独立知识目录、Guide 与能力标识，不包含可执行 Python。 |
+| [carton_tool.py](prototype/carton_tool.py) | 新增纸箱数量换算能力，独立实现和登记。 |
+| [carton_knowledge.json](prototype/carton_knowledge.json) | 独立的换算知识、Tool 合同与 Guide。 |
+| [demo_unified.py](prototype/demo_unified.py) / [test_unified_host.py](prototype/test_unified_host.py) | 同一 Host 跨能力运行及第四种能力热接入的可复跑演示与 14 项独立验收。 |
+
+验收步骤：
+
+```bash
+cd prototype
+python3 demo_unified.py
+python3 -m unittest test_unified_host test_scene_registry test_query_extensions test_cross_tool_extensions test_graph_query test_data_query test_framework
+```
+
+同一 Host 进程实测：
+
+| 请求或变化 | 实际结果 |
+| --- | --- |
+| 月度借阅查询 | CONFIRMED，3 笔 |
+| 单据类别建议（已提取的虚构文字） | SUGGESTED，匹配到类别及证据位置 |
+| 虚构设备预约 | CONFIRMED |
+| 未登记的第四种能力 | NOT_AVAILABLE |
+| 仅发布纸箱换算场景，未登记 Tool | NOT_AVAILABLE；上一有效快照保留 |
+| 独立登记纸箱换算 Tool 后（同一 Host） | CONFIRMED，3 箱 = 36 件 |
+| 再查询原月度借阅场景 | CONFIRMED，3 笔 |
+
+新的可执行能力通过可信注册接口注入其实现，不需要修改 Host 或 MainGuide 调度器；场景声明本身不会加载任意 Python、不会创建工具权限。可信能力登记、场景发布及调用者授权是三条独立的条件。内部保留能力注册、快照生效／拒绝、工作流执行的回执；不把失败诊断直接暴露给调用者，也不将真实业务结果写入公共审计。
+
+本版本是运行闭环的最小合成原型：登记已实现的 Tool、发布场景、自动发现与绑定、按知识及 Guide 执行、确认与交付、留存记录。它不是自动生成任意新代码或自行授权的系统。当前适配器与知识目录来自本项目公开的虚构样例，注册和发布在单进程受信任环境模拟；未接真实 MCP、OCR、RAG、身份认证、并发/分布式发布或经验自动抽象。登记回执当前保存在内存，尚未接入不可变长期记忆底账。
+
+在既有 98 项基础上新增 14 项测试，共 112 项通过。

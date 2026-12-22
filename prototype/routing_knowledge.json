@@ -1,0 +1,184 @@
+{
+  "release": "fictional-routing-v1",
+  "objects": {
+    "category.power": {
+      "kind": "category",
+      "label": "充电电源配件"
+    },
+    "category.book_repair": {
+      "kind": "category",
+      "label": "纸本书修复"
+    },
+    "category.device_repair": {
+      "kind": "category",
+      "label": "设备维修"
+    },
+    "phrase.laptop_charger": {
+      "kind": "phrase",
+      "aliases": [
+        "laptop charger"
+      ],
+      "allowed_fields": [
+        "item_name",
+        "description"
+      ],
+      "match": "whole_phrase_within_one_field"
+    },
+    "phrase.power_adapter": {
+      "kind": "phrase",
+      "aliases": [
+        "power adapter"
+      ],
+      "allowed_fields": [
+        "item_name",
+        "description"
+      ],
+      "match": "whole_phrase_within_one_field"
+    },
+    "phrase.book_repair": {
+      "kind": "phrase",
+      "aliases": [
+        "book repair"
+      ],
+      "allowed_fields": [
+        "item_name",
+        "description"
+      ],
+      "match": "whole_phrase_within_one_field"
+    },
+    "phrase.device_repair": {
+      "kind": "phrase",
+      "aliases": [
+        "device repair"
+      ],
+      "allowed_fields": [
+        "item_name",
+        "description"
+      ],
+      "match": "whole_phrase_within_one_field"
+    },
+    "tool.routing.prepare": {
+      "kind": "tool",
+      "inputs": [
+        "request"
+      ],
+      "outputs": {
+        "ready": [
+          "candidates"
+        ]
+      }
+    },
+    "tool.routing.inspect": {
+      "kind": "tool",
+      "inputs": [
+        "candidates"
+      ],
+      "outputs": {
+        "unique": [
+          "confirmed"
+        ],
+        "review": []
+      }
+    },
+    "tool.routing.propose": {
+      "kind": "tool",
+      "inputs": [
+        "confirmed"
+      ],
+      "outputs": {
+        "proposed": [
+          "proposal"
+        ]
+      }
+    },
+    "tool.routing.verify": {
+      "kind": "tool",
+      "inputs": [
+        "confirmed",
+        "proposal"
+      ],
+      "outputs": {
+        "confirmed": [],
+        "review": []
+      }
+    },
+    "guide.routing.main": {
+      "kind": "guide",
+      "guide_type": "main",
+      "entry": "prepare",
+      "includes": [
+        "guide.routing.verify"
+      ],
+      "nodes": {
+        "prepare": {
+          "tool": "tool.routing.prepare",
+          "next": {
+            "ready": "inspect"
+          }
+        },
+        "inspect": {
+          "tool": "tool.routing.inspect",
+          "next": {
+            "unique": "propose",
+            "review": "review"
+          }
+        }
+      },
+      "terminals": {
+        "review": [
+          "NEEDS_REVIEW",
+          "review_original"
+        ]
+      }
+    },
+    "guide.routing.verify": {
+      "kind": "guide",
+      "guide_type": "sub",
+      "entry": "propose",
+      "includes": [],
+      "nodes": {
+        "propose": {
+          "tool": "tool.routing.propose",
+          "next": {
+            "proposed": "verify"
+          }
+        },
+        "verify": {
+          "tool": "tool.routing.verify",
+          "next": {
+            "confirmed": "suggested",
+            "review": "review"
+          }
+        }
+      },
+      "terminals": {
+        "suggested": [
+          "SUGGESTED",
+          null
+        ]
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "phrase.laptop_charger",
+      "relation": "supports_category",
+      "to": "category.power"
+    },
+    {
+      "from": "phrase.power_adapter",
+      "relation": "supports_category",
+      "to": "category.power"
+    },
+    {
+      "from": "phrase.book_repair",
+      "relation": "supports_category",
+      "to": "category.book_repair"
+    },
+    {
+      "from": "phrase.device_repair",
+      "relation": "supports_category",
+      "to": "category.device_repair"
+    }
+  ]
+}

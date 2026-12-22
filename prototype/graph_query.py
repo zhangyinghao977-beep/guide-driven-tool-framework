@@ -400,6 +400,10 @@ class QueryService:
             return Step("verified" if c["plan"] == plan_for(c["order"]) and
                         check_access(c["order"], graph, grant) else "denied")
         def execute(c):
+            # Guide selection cannot delegate away the final execution boundary.
+            # The same gate runs even if a newly registered sequence omits prior checks.
+            if c["plan"] != plan_for(c["order"]) or not check_access(c["order"], graph, grant):
+                raise ValueError("execution boundary rejected plan")
             sql, params = compiler(c["plan"], graph, grant)
             result["sql"] = sql
             cursor = self.db.execute(sql, params)
@@ -410,10 +414,13 @@ class QueryService:
                             [prep, insp, access, plan, verify, execute]))
         guide = graph.build_guide(graph.one(scenario, "entry_guide"), bindings)
         receipt = MainGuide(guide).run(qid, request)
-        self.audit.append({"question_id": qid, "version": graph.release, "status": receipt.status,
+        status, next_action = receipt.status, receipt.next_action
+        if status == "CONFIRMED" and "rows" not in result:
+            status, next_action = "GUIDE_EXCEPTION", "manual_review"
+        self.audit.append({"question_id": qid, "version": graph.release, "status": status,
                            "sql": result.get("sql"), "trace": receipt.trace})
-        reply = {"question_id": qid, "status": receipt.status, "next_action": receipt.next_action}
-        if receipt.status == "CONFIRMED":
+        reply = {"question_id": qid, "status": status, "next_action": next_action}
+        if status == "CONFIRMED":
             reply["rows"] = result["rows"]
         return reply
 

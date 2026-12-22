@@ -1,0 +1,86 @@
+"""Trusted, independently registered adapters for the existing synthetic domains."""
+import sqlite3
+from unified_host import Capability, Session
+from graph_query import QueryService, client_order
+from query_extensions import EXT_GRANTS, fixture
+from routing_example import RoutingService
+from registered_reservation import reservation_bindings
+from reservation import ReservationSubGuide, Rules, DispatchTimeout
+
+QUERY_IDS = frozenset({"tool.prepare","tool.inspect","tool.access","tool.plan","tool.verify","tool.execute"})
+ROUTING_IDS = frozenset({"tool.routing.prepare","tool.routing.inspect","tool.routing.propose","tool.routing.verify"})
+RESERVATION_IDS = frozenset({"tool.reservation.prepare","tool.reservation.propose","tool.reservation.inspect",
+                             "tool.reservation.execute","tool.reservation.receipt","tool.reservation.cleanup"})
+
+class DemoAdapters:
+    def __init__(self, runtime):
+        self.query_db = fixture()
+        self.reservation_db = sqlite3.connect(":memory:")
+        self.reservation_rules = Rules("v1",frozenset({"alice"}),frozenset({"09:00","10:00"}))
+        def validate_query(scene, graph):
+            scenario = scene["context"]["scenario"]
+            graph.node(scenario,"scenario")
+            if graph.one(scenario,"entry_guide") != scene["guide"]:
+                raise ValueError("query guide differs from registered scenario")
+            for metric in graph.related(scenario,"allows_metric"):
+                for dimension in graph.related(scenario,"allows_dimension"):
+                    graph.requirements(metric,dimension,scenario=scenario)
+
+        def open_query(qid, actor, request, scene, graph):
+            scenario = scene["context"]["scenario"]
+            if actor not in EXT_GRANTS:
+                raise PermissionError("actor not authorized")
+            order = client_order(qid,request,graph,scenario)
+            service = QueryService(self.query_db,graph,grants=EXT_GRANTS,allowed_scenarios={scenario})
+            bindings, finish = service.bind_query(qid,order,actor,scenario)
+            def wrap(receipt):
+                reply = finish(receipt)
+                return reply,service.audit[-1]
+            return Session(dict(request),bindings,wrap)
+
+        def validate_routing(scene, graph):
+            if scene["guide"] != "guide.routing.main" or scene["context"]:
+                raise ValueError("unsupported routing contract")
+
+        def open_routing(qid, actor, request, scene, graph):
+            service = RoutingService(graph)
+            bindings,finish = service.bind_route(qid)
+            return Session({"lines":request["lines"]},bindings,lambda receipt:(finish(receipt),{}))
+
+        def validate_reservation(scene, graph):
+            if scene["guide"] != "guide.reservation.main" or scene["context"]:
+                raise ValueError("unsupported reservation contract")
+
+        def open_reservation(qid, actor, request, scene, graph):
+            # Authenticated actor in this toy is supplied independently of the proposal.
+            req = {"actor":actor,"slot":request.get("slot")}
+            sub = ReservationSubGuide(self.reservation_rules,self.reservation_db)
+            bindings = reservation_bindings(sub)
+            execute,check = bindings["tool.reservation.execute"],bindings["tool.reservation.receipt"]
+            observed = {"confirmed":False}
+            def guarded_execute(c):
+                if sub.inspect(c).outcome != "accepted":
+                    raise PermissionError("execution boundary rejected proposal")
+                return execute(c)
+            def guarded_check(c):
+                reply = check(c)
+                observed["confirmed"] = reply.outcome=="confirmed"
+                return reply
+            bindings["tool.reservation.execute"] = guarded_execute
+            bindings["tool.reservation.receipt"] = guarded_check
+            def finish(receipt):
+                status,action = receipt.status,receipt.next_action
+                if status == "CONFIRMED" and not observed["confirmed"]:
+                    status,action = "GUIDE_EXCEPTION","manual_review"
+                return {"question_id":qid,"status":status,"next_action":action},{"cleanup_count":sub.cleaned}
+            return Session(req,bindings,finish,{"DispatchTimeout":DispatchTimeout})
+
+        runtime.register("library.query",Capability(QUERY_IDS,open_query,validate_query))
+        runtime.register("document.routing",Capability(ROUTING_IDS,open_routing,validate_routing,
+                         relation_types={"supports_category":("phrase","category")}))
+        runtime.register("device.reservation",Capability(RESERVATION_IDS,open_reservation,validate_reservation,
+                         exceptions={"DispatchTimeout":DispatchTimeout}))
+
+    def close(self):
+        self.query_db.close()
+        self.reservation_db.close()

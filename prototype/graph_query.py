@@ -18,7 +18,7 @@ RELATIONS = {
     "requires_rule": (("field", "join", "scenario"), "predicate"),
     "join_left": ("join", "field"), "join_right": ("join", "field"),
     "uses_field": (("metric", "dimension"), "field"),
-    "requires_join": ("dimension", "join"),
+    "requires_join": (("dimension", "metric"), "join"),
     "allows_metric": ("scenario", "metric"),
     "allows_dimension": ("scenario", "dimension"),
     "entry_guide": ("scenario", "guide"),
@@ -31,7 +31,8 @@ class Conflict(ValueError):
     pass
 
 class Graph:
-    def __init__(self, data):
+    def __init__(self, data, relation_types=None):
+        self.relation_types = {**RELATIONS, **(relation_types or {})}
         self.release = data["release"]
         self.objects = copy.deepcopy(data["objects"])
         self.out, self.back = defaultdict(list), defaultdict(list)
@@ -44,6 +45,8 @@ class Graph:
                     self.add_edge(id_, "includes", included)
                 for step in node["nodes"].values():
                     self.add_edge(id_, "calls", step["tool"])
+                    if step.get("finally_tool"):
+                        self.add_edge(id_, "calls", step["finally_tool"])
         for edge in data["edges"]:
             self.add_edge(edge["from"], edge["relation"], edge["to"])
 
@@ -58,7 +61,7 @@ class Graph:
         return node
 
     def add_edge(self, source, relation, target):
-        left, right = RELATIONS[relation]
+        left, right = self.relation_types[relation]
         actual_left = self.node(source)["kind"]
         if actual_left not in ((left,) if isinstance(left, str) else left) or self.node(target)["kind"] != right:
             raise ValueError("invalid edge types")
@@ -116,7 +119,7 @@ class Graph:
                 equality[key] = rule["value"]
         return result
 
-    def build_guide(self, root, bindings):
+    def build_guide(self, root, bindings, exception_bindings=None):
         """Resolve registered guide -> tool and tool -> guide from the same reference."""
         visited, nodes, terminals = set(), {}, {}
         def collect(id_):
@@ -140,7 +143,7 @@ class Graph:
                 mapping = step.get("on_error", {})
                 if set(mapping) - set(contract.get("exceptions", [])):
                     raise ValueError("unregistered exception")
-                exception_types = {"OperationalError": sqlite3.OperationalError}
+                exception_types = {"OperationalError": sqlite3.OperationalError, **(exception_bindings or {})}
                 def invoke(c, tool_id=tool_id, contract=contract):
                     if not set(contract["inputs"]) <= c.keys():
                         raise ValueError("tool input missing")
@@ -149,7 +152,20 @@ class Graph:
                             set(result.updates) != set(contract["outputs"][result.outcome])):
                         raise ValueError("tool output contract mismatch")
                     return result
-                nodes[name] = Node(invoke, step["next"], {exception_types[k]: v for k, v in mapping.items()})
+                cleanup_id = step.get("finally_tool")
+                finally_run = None
+                if cleanup_id:
+                    cleanup_contract = self.node(cleanup_id, "tool")
+                    if id_ not in self.tool_guides(cleanup_id) or cleanup_contract["outputs"] != {"done": []}:
+                        raise ValueError("invalid registered finally contract")
+                    def finally_run(c, cleanup_id=cleanup_id, contract=cleanup_contract):
+                        if not set(contract["inputs"]) <= c.keys():
+                            raise ValueError("finally input missing")
+                        result = bindings[cleanup_id](c)
+                        if not isinstance(result, Step) or result.outcome != "done" or result.updates:
+                            raise ValueError("finally output contract mismatch")
+                nodes[name] = Node(invoke, step["next"], {exception_types[k]: v for k, v in mapping.items()},
+                                   finally_run=finally_run)
             terminals.update({key: tuple(value) for key, value in spec["terminals"].items()})
         collect(root)
         return Guide(self.node(root, "guide")["entry"], nodes, terminals)
@@ -255,12 +271,35 @@ def compiler(plan, graph, grant):
     base = graph.node("table.loans", "table")
     sql = f"SELECT {projection} FROM {identifier(base['physical'])} {identifier(base['alias'])}"
     params, join_predicates, tables = [], set(), {"table.loans"}
+    existence_tables, existence_filters = set(), []
     for id_ in requirements["join"]:
         j = graph.node(id_, "join")
         left, right = graph.one(id_, "join_left"), graph.one(id_, "join_right")
         left_table, right_table = graph.one(left, "belongs_to"), graph.one(right, "belongs_to")
+        if j["join_type"] == "exists":
+            if (j["cardinality"] != "one_to_many" or j["operator"] != "eq" or
+                    left_table not in tables or right_table in tables or right_table in existence_tables):
+                raise ValueError("unsupported existence relationship")
+            # Child rows serve as evidence of existence, not rows at the parent grain.
+            table = graph.node(right_table, "table")
+            expr = (f"EXISTS (SELECT 1 FROM {identifier(table['physical'])} {identifier(table['alias'])}"
+                    f" WHERE {sql_field(left)} = {sql_field(right)}")
+            existence_tables.add(right_table)
+            values = []
+            for rule in graph.related(id_, "requires_rule"):
+                if graph.node(rule)["placement"] != "exists":
+                    raise ValueError("unbound existence predicate")
+                rule_table = graph.one(graph.one(rule, "predicate_field"), "belongs_to")
+                if rule_table not in {left_table, right_table}:
+                    raise ValueError("existence predicate references unrelated table")
+                clause, bound = predicate(rule)
+                expr += " AND " + clause
+                values.extend(bound)
+                join_predicates.add(rule)
+            existence_filters.append((expr + ")", values))
+            continue
         if (j["cardinality"] != "many_to_one" or j["join_type"] != "inner" or j["operator"] != "eq" or
-                left_table not in tables or right_table in tables):
+                left_table not in tables or right_table in tables or right_table in existence_tables):
             raise ValueError("unsupported join shape")
         table = graph.node(right_table, "table")
         sql += f" JOIN {identifier(table['physical'])} {identifier(table['alias'])} ON {sql_field(left)} = {sql_field(right)}"
@@ -271,16 +310,25 @@ def compiler(plan, graph, grant):
                 sql += " AND " + expr
                 params.extend(values)
                 join_predicates.add(rule)
-    if set(requirements["table"]) - tables:
+    if set(requirements["table"]) - (tables | existence_tables):
         raise ValueError("required table lacks join")
+    # An existence-only child is not a legal source of projected/grouping fields.
+    projected = [graph.one(plan["metric"], "uses_field"), *dims]
+    if any(graph.one(f, "belongs_to") not in tables for f in projected):
+        raise ValueError("existence-only field cannot be projected")
     where = []
     for rule in requirements["predicate"]:
         if graph.node(rule)["placement"] == "where":
+            if graph.one(graph.one(rule, "predicate_field"), "belongs_to") not in tables:
+                raise ValueError("where predicate lacks a visible table")
             expr, values = predicate(rule)
             where.append(expr)
             params.extend(values)
         elif rule not in join_predicates:
-            raise ValueError("unbound ON predicate")
+            raise ValueError("unbound join predicate")
+    for expr, values in existence_filters:
+        where.append(expr)
+        params.extend(values)
     if not where:
         raise ValueError("missing filters")
     sql += " WHERE " + " AND ".join(where)

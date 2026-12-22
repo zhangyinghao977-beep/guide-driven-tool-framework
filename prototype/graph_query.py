@@ -101,8 +101,8 @@ class Graph:
             todo.extend(t for rel, t in self.out[id_] if rel in DEPENDENCIES)
         return tuple(sorted(ret))
 
-    def requirements(self, metric, dimension):
-        scenario = "scenario.monthly"
+    def requirements(self, metric, dimension, scenario="scenario.monthly"):
+        self.node(scenario, "scenario")
         if metric not in self.related(scenario, "allows_metric") or dimension not in self.related(scenario, "allows_dimension"):
             raise ValueError("selection outside scenario")
         seeds = [metric, dimension, *self.related(scenario, "requires_rule")]
@@ -134,6 +134,8 @@ class Graph:
             for name, step in spec["nodes"].items():
                 tool_id = step["tool"]
                 contract = self.node(tool_id, "tool")
+                if tool_id not in bindings:
+                    raise ValueError("tool has no registered runtime binding")
                 if id_ not in self.tool_guides(tool_id):
                     raise ValueError("missing reverse tool reference")
                 if set(step["next"]) - set(contract["outputs"]):
@@ -156,6 +158,8 @@ class Graph:
                 finally_run = None
                 if cleanup_id:
                     cleanup_contract = self.node(cleanup_id, "tool")
+                    if cleanup_id not in bindings:
+                        raise ValueError("finally tool has no registered runtime binding")
                     if id_ not in self.tool_guides(cleanup_id) or cleanup_contract["outputs"] != {"done": []}:
                         raise ValueError("invalid registered finally contract")
                     def finally_run(c, cleanup_id=cleanup_id, contract=cleanup_contract):
@@ -170,10 +174,12 @@ class Graph:
         collect(root)
         return Guide(self.node(root, "guide")["entry"], nodes, terminals)
 
-def prepare(req, graph):
-    return {k: graph.lookup(k, req.get(k + "_term")) for k in ("metric", "dimension")}
+def prepare(req, graph, scenario="scenario.monthly"):
+    return {k: tuple(id_ for id_ in graph.lookup(k, req.get(k + "_term"))
+                     if id_ in graph.related(scenario, "allows_" + k))
+            for k in ("metric", "dimension")}
 
-def inspect(req, candidates, graph):
+def inspect(req, candidates, graph, scenario="scenario.monthly"):
     chosen = {}
     for k, values in candidates.items():
         sel = req.get(k + "_choice")
@@ -188,12 +194,16 @@ def inspect(req, candidates, graph):
             return None
     except (ValueError, TypeError):
         return None
-    return {"version": graph.release, "guide": graph.one("scenario.monthly", "entry_guide"),
-            **chosen, "month": month, "requirements": graph.requirements(**chosen)}
+    if (chosen["metric"] not in graph.related(scenario, "allows_metric") or
+            chosen["dimension"] not in graph.related(scenario, "allows_dimension")):
+        return None
+    return {"version": graph.release, "guide": graph.one(scenario, "entry_guide"),
+            "scenario": scenario, **chosen, "month": month,
+            "requirements": graph.requirements(**chosen, scenario=scenario)}
 
-def client_order(qid, request, graph):
+def client_order(qid, request, graph, scenario="scenario.monthly"):
     try:
-        order = inspect(request, prepare(request, graph), graph)
+        order = inspect(request, prepare(request, graph, scenario), graph, scenario)
     except Conflict:
         return None
     return {"question_id": qid, **order} if order is not None else None
@@ -217,12 +227,12 @@ GRANTS = {
 }
 
 def plan_for(order):
-    return copy.deepcopy({key: order[key] for key in ("metric", "dimension", "month", "requirements")})
+    return copy.deepcopy({key: order[key] for key in ("scenario", "metric", "dimension", "month", "requirements")})
 
 def check_access(order, graph, grant):
     if grant is None or not grant.branches:
         return False
-    expected = graph.requirements(order["metric"], order["dimension"])
+    expected = graph.requirements(order["metric"], order["dimension"], scenario=order["scenario"])
     # The caller cannot remove the authoritative scope predicate via the proposal.
     if (order["requirements"] != expected or order["metric"] not in grant.metrics or
             order["dimension"] not in grant.dimensions or "rule.branch_scope" not in expected["predicate"] or
@@ -239,7 +249,7 @@ def identifier(s):
     return '"' + s + '"'
 
 def compiler(plan, graph, grant):
-    if plan["requirements"] != graph.requirements(plan["metric"], plan["dimension"]):
+    if plan["requirements"] != graph.requirements(plan["metric"], plan["dimension"], scenario=plan["scenario"]):
         raise ValueError("incomplete plan requirements")
     requirements = plan["requirements"]
     def sql_field(id_):
@@ -356,21 +366,25 @@ def fixture():
     return db
 
 class QueryService:
-    def __init__(self, db, graph, grants=None, planner=None):
+    def __init__(self, db, graph, grants=None, planner=None, allowed_scenarios=None):
         self.db, self.graph = db, graph
         self.grants = GRANTS if grants is None else grants
         self.planner = plan_for if planner is None else planner
         self.audit = []
+        self.allowed_scenarios = {"scenario.monthly"} if allowed_scenarios is None else set(allowed_scenarios)
 
-    def query(self, qid, request, order, actor):
+    def query(self, qid, request, order, actor, scenario="scenario.monthly"):
+        if scenario not in self.allowed_scenarios:
+            self.audit.append({"question_id": qid, "version": self.graph.release, "status": "DENIED", "sql": None, "trace": ()})
+            return {"question_id": qid, "status": "DENIED", "next_action": None}
         graph = self.graph
         grant = self.grants.get(actor)
         result = {}
         def prep(c):
-            return Step("ready", {"candidates": prepare(c["request"], graph)})
+            return Step("ready", {"candidates": prepare(c["request"], graph, scenario)})
         def insp(c):
             try:
-                rebuilt = inspect(c["request"], c["candidates"], graph)
+                rebuilt = inspect(c["request"], c["candidates"], graph, scenario)
             except Conflict:
                 return Step("conflict")
             if rebuilt is None:
@@ -394,7 +408,7 @@ class QueryService:
             return Step("done")
         bindings = dict(zip(["tool.prepare", "tool.inspect", "tool.access", "tool.plan", "tool.verify", "tool.execute"],
                             [prep, insp, access, plan, verify, execute]))
-        guide = graph.build_guide(graph.one("scenario.monthly", "entry_guide"), bindings)
+        guide = graph.build_guide(graph.one(scenario, "entry_guide"), bindings)
         receipt = MainGuide(guide).run(qid, request)
         self.audit.append({"question_id": qid, "version": graph.release, "status": receipt.status,
                            "sql": result.get("sql"), "trace": receipt.trace})

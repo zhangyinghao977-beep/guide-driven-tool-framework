@@ -1,0 +1,13 @@
+{
+  "scene_id": "query",
+  "aliases": [
+    "月度借阅查询"
+  ],
+  "capability": "library.query",
+  "catalog": "query_graph_v3.json",
+  "release": "library-graph-v3",
+  "guide": "guide.query.main",
+  "context": {
+    "scenario": "scenario.monthly"
+  }
+}

@@ -77,3 +77,25 @@ class MainGuide:
                 status, action = self.guide.terminals[current]
                 return Receipt(operation_id, status, action, tuple(trace))
         return Receipt(operation_id, "STEP_BUDGET_EXHAUSTED", "manual_review", tuple(trace))
+
+def standard_tool_guide(*, prepare, propose, inspect, execute, check_receipt,
+                        execution_errors=None, cleanup=None):
+    """One reusable MainGuide template; SubGuide supplies business handlers and hooks.
+
+    This is a sample flow, not a requirement that every tool use these five nodes.
+    """
+    return Guide("prepare", {
+        "prepare": Node(prepare, {"ready": "propose", "clarify": "clarify", "deny": "denied"}),
+        "propose": Node(propose, {"proposed": "inspect"}),
+        "inspect": Node(inspect, {"accepted": "execute", "deny": "denied"}),
+        "execute": Node(execute, {"executed": "receipt", "conflict": "conflict",
+                                  "timeout": "dispatch_exception"},
+                        on_error=execution_errors or {}, finally_run=cleanup),
+        "receipt": Node(check_receipt, {"confirmed": "confirmed", "unconfirmed": "dispatch_exception"}),
+    }, {
+        "clarify": ("NEEDS_CLARIFICATION", "confirm_request"),
+        "denied": ("DENIED", None),
+        "conflict": ("CONFLICT", "review_request"),
+        "confirmed": ("CONFIRMED", None),
+        "dispatch_exception": ("DISPATCH_ABNORMAL", "reconcile_or_handoff"),
+    })

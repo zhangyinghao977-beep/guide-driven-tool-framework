@@ -31,13 +31,20 @@ class RuntimeRegistry:
     def __init__(self):
         self._capabilities = {}
         self.revision = 0
+        self.registration_receipts = []
 
     def register(self, capability_id, capability):
         if capability_id in self._capabilities or not capability.tool_ids:
+            self.registration_receipts.append({"capability":capability_id,"status":"REJECTED",
+                                               "revision":self.revision})
             raise ValueError("duplicate capability or no tools")
         # Keep immutable registration IDs. One implementation can serve many scenes.
         self._capabilities[capability_id] = capability
         self.revision += 1
+        receipt = {"capability":capability_id,"status":"REGISTERED","revision":self.revision,
+                   "tool_ids":tuple(sorted(capability.tool_ids))}
+        self.registration_receipts.append(receipt)
+        return dict(receipt)
 
     def get(self, capability_id):
         return self._capabilities[capability_id]
@@ -52,6 +59,7 @@ class Publications:
         self.active = None
         self.fingerprint = None
         self.last_error = None
+        self.publication_receipts = []
         self.refresh()
 
     def _catalog(self, name):
@@ -97,9 +105,15 @@ class Publications:
                 cap.validate_scene(m,graph)
                 active[scene_id] = (m,graph)
             self.active,self.fingerprint,self.last_error = active,fingerprint,None
+            self.publication_receipts.append({"status":"ACTIVATED","snapshot":fingerprint,
+                                               "scene_ids":tuple(sorted(active))})
             return True
         except (OSError,KeyError,TypeError,ValueError,AttributeError) as exc:
-            self.last_error = f"{type(exc).__name__}: {exc}"
+            reason = f"{type(exc).__name__}: {exc}"
+            if reason != self.last_error:
+                self.publication_receipts.append({"status":"REJECTED","retained_snapshot":self.fingerprint,
+                                                   "reason_type":type(exc).__name__})
+            self.last_error = reason
             if self.active is None:
                 raise ValueError("invalid initial publications") from exc
             return False
@@ -119,8 +133,10 @@ class UnifiedHost:
         def simple(status, action=None):
             return {"question_id":question_id,"status":status,"next_action":action}
         if not matches:
+            self.audit.append({"question_id":question_id,"status":"NOT_AVAILABLE"})
             return simple("NOT_AVAILABLE")
         if len(matches) != 1:
+            self.audit.append({"question_id":question_id,"status":"NEEDS_CLARIFICATION"})
             return simple("NEEDS_CLARIFICATION","confirm_scene")
         scene,graph = matches[0]
         cap = self.runtime.get(scene["capability"])

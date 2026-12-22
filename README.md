@@ -6,7 +6,7 @@ A model-independent tool architecture that describes normal operations, their in
 
 本项目研究一种通用工具架构：通过主指南与子指南组织业务流程，使不确定的逻辑或模型可以参与业务判断，但不能自行改变操作权限、业务规则或验证结果。
 
-> Status / 状态：初始架构设计稿。已包含可运行的最小原型（见第 7 节），尚未提供生产验证、性能基准或安全认证。
+> Status / 状态：初始架构设计稿。已包含可运行的最小原型（见第 7 节），已登记合成与公开数据诊断，尚无生产验证、生产性能基准或安全认证。
 
 ## 1. Architecture / 架构
 
@@ -374,3 +374,19 @@ python3 -m unittest test_unified_host test_scene_registry test_query_extensions 
 本版本是运行闭环的最小合成原型：登记已实现的 Tool、发布场景、自动发现与绑定、按知识及 Guide 执行、确认与交付、留存记录。它不是自动生成任意新代码或自行授权的系统。当前适配器与知识目录来自本项目公开的虚构样例，注册和发布在单进程受信任环境模拟；未接真实 MCP、OCR、RAG、身份认证、并发/分布式发布或经验自动抽象。登记回执当前保存在内存，尚未接入不可变长期记忆底账。
 
 在既有 98 项基础上新增 14 项测试，共 112 项通过。
+
+
+## 12. Symbolic table-candidate index graphs / 最小最全
+
+See [semantic bitmap implementation and validation](benchmarks/reference_frames/TABLE_CONSTRAINTS.md).
+The authoritative registered field symbols, table ownership, scenario scope and
+JOIN rules remain in the knowledge graph. Derived bitmap posting graphs
+represent sets of registered objects; AND / OR / scoped NOT compute compatible
+table candidates without ranking cutoff. Prepare uses the indexed scenario and
+meaning intersections; an optional structured `table_constraints` expression
+constrains the metric-owning table role. Inspect independently rebuilds the
+candidates and the selected plan's field, predicate, JOIN and table closure.
+The existing independent access and execution gates are unchanged. A candidate
+table is not a grant, and a table filter never discards mandatory related tables.
+
+索引定位索引图，索引图相互约束得到最小最全候选。最小最全是相对于已登记、已知且适用的条件而言；未知条件必须澄清，多个合法口径不能以 Top-K 截断掩盖歧义。

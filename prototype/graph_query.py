@@ -11,6 +11,7 @@ from datetime import date
 from pathlib import Path
 import sqlite3
 from framework import Guide, MainGuide, Node, Step
+from bitmap_graph import BitmapGraph, UnknownConstraint
 
 RELATIONS = {
     "belongs_to": ("field", "table"),
@@ -37,6 +38,7 @@ class Graph:
         self.objects = copy.deepcopy(data["objects"])
         self.out, self.back = defaultdict(list), defaultdict(list)
         self.aliases = defaultdict(set)
+        self._bitmap = None
         for id_, node in self.objects.items():
             for word in node.get("aliases", []):
                 self.aliases[(node["kind"], word)].add(id_)
@@ -68,6 +70,7 @@ class Graph:
         if (relation, target) not in self.out[source]:
             self.out[source].append((relation, target))
             self.back[target].append((relation, source))
+            self._bitmap = None
 
     def related(self, id_, relation):
         return tuple(sorted(t for rel, t in self.out[id_] if rel == relation))
@@ -80,6 +83,12 @@ class Graph:
 
     def lookup(self, kind, word):
         return tuple(sorted(self.aliases.get((kind, word), ())))
+
+    @property
+    def bitmap(self):
+        if self._bitmap is None:
+            self._bitmap = BitmapGraph(self)
+        return self._bitmap
 
     def tool_guides(self, tool_id):
         self.node(tool_id, "tool")
@@ -109,6 +118,12 @@ class Graph:
         dep = self.dependency_closure(seeds)
         result = {kind: [id_ for id_ in dep if self.node(id_)["kind"] == kind]
                   for kind in ("field", "predicate", "join", "table")}
+        # Keep all dependency tables; intersecting fields across different join
+        # roles would incorrectly discard required tables.
+        owners = self.bitmap.decode(self.bitmap.owners(result["field"]))
+        if owners != tuple(result["table"]):
+            raise ValueError("field-owner projection differs from dependency closure")
+        result["table"] = list(owners)
         equality = {}
         for id_ in result["predicate"]:
             rule = self.node(id_, "predicate")
@@ -174,12 +189,35 @@ class Graph:
         collect(root)
         return Guide(self.node(root, "guide")["entry"], nodes, terminals)
 
+def prepare_table_candidates(req, graph, scenario="scenario.monthly"):
+    """Internal measure-owner candidates, before JOIN closure, never an access grant.
+
+    An optional structured table constraint applies to the metric-owning table
+    role only. Other required tables remain in the selected plan's closure.
+    """
+    idx = graph.bitmap
+    options = idx.decode(idx.match("metric", req.get("metric_term"), scenario))
+    metric_tables = {m: idx.owners((graph.one(m,"uses_field"),)) for m in options}
+    scope = 0
+    for mask in metric_tables.values():
+        scope |= mask
+    try:
+        selected = idx.table_mask(req["table_constraints"], scope) if "table_constraints" in req else scope
+    except UnknownConstraint:
+        # Unknown, including NOT unknown, must trigger clarification, not broaden.
+        return (), ()
+    remaining = tuple(m for m in options if metric_tables[m] & selected)
+    return remaining, idx.decode(selected)
+
 def prepare(req, graph, scenario="scenario.monthly"):
-    return {k: tuple(id_ for id_ in graph.lookup(k, req.get(k + "_term"))
-                     if id_ in graph.related(scenario, "allows_" + k))
-            for k in ("metric", "dimension")}
+    metrics, _ = prepare_table_candidates(req, graph, scenario)
+    return {"metric":metrics,
+            "dimension":graph.bitmap.decode(graph.bitmap.match("dimension",req.get("dimension_term"),scenario))}
 
 def inspect(req, candidates, graph, scenario="scenario.monthly"):
+    # A proposed candidate list cannot bypass the reference-scope constraints.
+    if candidates != prepare(req, graph, scenario):
+        return None
     chosen = {}
     for k, values in candidates.items():
         sel = req.get(k + "_choice")
@@ -453,3 +491,4 @@ if __name__ == "__main__":
         print("guide -> declared tools:", graph.guide_tools("guide.query.main"))
     finally:
         db.close()
+

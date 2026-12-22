@@ -1,0 +1,98 @@
+# Guide-Driven Tool Framework
+
+**指南驱动工具框架 · Architecture draft**
+
+A model-independent tool architecture that describes normal operations, their inputs and outputs, validation rules, exception handling, and escalation paths through a MainGuide and domain-specific SubGuides.
+
+本项目研究一种通用工具架构：通过主指南与子指南组织业务流程，使不确定的逻辑或模型可以参与业务判断，但不能自行改变操作权限、业务规则或验证结果。
+
+> Status / 状态：初始架构设计稿。此仓库尚未提供可运行实现、生产验证、性能基准或安全认证。
+
+## 1. Architecture / 架构
+
+| Component | Responsibility / 职责 |
+| --- | --- |
+| MainGuide（主指南） | 定义通用的操作节点、输入输出、节点之间的转换以及异常处理路径。 |
+| SubGuide（子指南） | 定义业务场景的具体语义、条件、约束、校验与处理路径，并说明哪些结果可交付。 |
+| Knowledge repository（知识库） | 提供经登记的业务定义及其适用条件、来源和版本。Prepare 与 Inspect 读取相同的权威定义。 |
+| Prepare | 按当前请求、业务场景与授权范围组织逻辑所需的材料，必要时返回待确认事项。 |
+| Logic（逻辑） | 理解需求、选择或提出操作方案；不自行授予权限，也不替代执行验证。 |
+| Inspect | 独立检查方案、必要条件、业务约束和权限；拒绝不满足条件的方案。 |
+| Execution and receipt（执行与回执） | 在规定条件下执行获准操作，返回有明确含义的执行状态或异常回执。 |
+
+```mermaid
+flowchart TD
+    R[Request / 请求] --> M[MainGuide]
+    M --> P[Prepare]
+    S[SubGuide] --> P
+    S --> I[Inspect]
+    K[Knowledge repository] --> P
+    K --> I
+    P --> L[Logic / 逻辑]
+    L --> I
+    I -->|Accepted / 通过| E[Execution / 执行]
+    I -->|Needs clarification / 待确认| C[Clarify or review / 确认或复核]
+    E -->|Verified outcome / 已核验| O[Receipt / 回执]
+    E -->|Exception or unknown / 异常或未知| H[Exception path / 异常处理]
+    C --> M
+    H --> D[Defined follow-up or human handoff / 后续处理或人工接管]
+```
+
+以上是流程结构示意。具体操作可以有其他节点、分支或循环，不要求所有业务都经过完全相同的步骤。
+
+## 2. Operation nodes / 操作节点
+
+每个操作节点应当明确：
+
+- 输入及其必要条件；
+- 正常输出及其含义；
+- 业务失败与异常状态对应的处理路径（类似 `catch/except`）；
+- 无论正常或异常都需要完成的收尾工作（类似 `finally`）；
+- 进入后继节点、等待复核或交接给负责角色的条件。
+
+异常处理也是流程的一部分。工具可以无法完成某项业务，但不应该将未知结果伪装成成功或失败。在外部操作没有取得业务回执时，记录调度异常，按指南进行核验、交接或终止本次自动调度；只有具有足够证据时，才确认实际业务结果。
+
+线下处理同样能登记为后续节点，包括责任角色、必要证据与恢复条件。未知问题并不意味着已经存在自动解决方案。
+
+## 3. Knowledge and retrieval / 知识与检索
+
+建议将知识的登记与检索实现分离：
+
+- 知识定义、来源、适用条件和版本是权威记录。
+- 符号索引与相似性检索是访问权威记录的不同途径。索引候选并不自动成为已经验证的事实或规则。
+- Prepare 与 Inspect 能引用同一版本的业务语义，同时各自执行自己的职责。
+- 索引、检索结果、诊断以及回执只向具有相应权限的主体提供，不因检索命中就获得新的数据权限。
+
+知识库与个体的记忆库可以共享原文登记和索引机制，但职责不同：记忆记录经历，知识表达在特定条件下由经验归纳出的关系或规则。两者的详细共享接口、检索融合、发布与版本管理仍需单独设计。
+
+## 4. Example / 虚构示例
+
+设备预约（仅为设计示例，不涉及真实数据或实际预约）。
+
+| MainGuide 节点 | SubGuide 的场景规则 |
+| --- | --- |
+| Prepare | 提供授权范围内的设备、时段与预约条件。 |
+| Logic | 提出一个符合需求的设备和时段。 |
+| Inspect | 核验资格、时段与冲突规则。 |
+| Execute | 由预约服务执行已获准的操作。 |
+| Receipt | 核验预约状态；无回执时登记异常并进入后续处理。 |
+
+如果新增请求已发起，却没有取得有效业务回执，不直接推断预约一定失败，也不盲目重复新增。按指南进行核验或人工处理。
+
+## 5. Generality and validation / 通用性与验证
+
+框架的通用性需要通过不同业务场景验证，而不只是流程图相似。建议测试：
+
+- 在保持 MainGuide 合同不变时，通过替换 SubGuide 和实际操作实现接入新业务。
+- 不符合权限或业务条件的方案不能因为模型建议而执行。
+- 同一知识定义可供 Prepare 与 Inspect 独立引用与验证。
+- 正常、异常、待确认及未核验的执行结果具有明确的处理路径。
+- 不同业务的检索、执行、回执和交接过程可分别验收。
+
+上述为待验证设计目标，不是已完成的实验结论。
+
+## 6. Project scope / 项目范围
+
+This repository focuses on the tool side, not the architecture of the individual agent. A tool defines how a business operation is performed and constrained; the individual agent decides when and how to use it within the applicable conditions.
+
+本仓库只讨论通用设计与虚构示例，不包含实际企业业务数据、专有实现或内部规则。具体实现、知识库详细架构及测试案例将在明确边界后逐步补充。

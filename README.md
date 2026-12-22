@@ -6,7 +6,7 @@ A model-independent tool architecture that describes normal operations, their in
 
 本项目研究一种通用工具架构：通过主指南与子指南组织业务流程，使不确定的逻辑或模型可以参与业务判断，但不能自行改变操作权限、业务规则或验证结果。
 
-> Status / 状态：初始架构设计稿。此仓库尚未提供可运行实现、生产验证、性能基准或安全认证。
+> Status / 状态：初始架构设计稿。已包含可运行的最小原型（见第 7 节），尚未提供生产验证、性能基准或安全认证。
 
 ## 1. Architecture / 架构
 
@@ -95,4 +95,24 @@ flowchart TD
 
 This repository focuses on the tool side, not the architecture of the individual agent. A tool defines how a business operation is performed and constrained; the individual agent decides when and how to use it within the applicable conditions.
 
-本仓库只讨论通用设计与虚构示例，不包含实际企业业务数据、专有实现或内部规则。具体实现、知识库详细架构及测试案例将在明确边界后逐步补充。
+本仓库只讨论通用设计与虚构示例，不包含实际企业业务数据、专有实现或内部规则。知识库详细架构及更完整的实现和测试案例将在明确边界后逐步补充。
+
+## 7. Runnable prototype / 可运行原型
+
+Python 3.10+，仅使用标准库。在仓库根目录运行：
+
+```bash
+cd prototype
+python3 reservation.py
+python3 -m unittest -v test_framework
+```
+
+| File | Role |
+| --- | --- |
+| [prototype/framework.py](prototype/framework.py) | 通用 MainGuide 调度器：节点、结果到后继节点的映射、异常类型到结果的映射、finally 收尾、终端回执与有界运行；另提供可复用的五节点 MainGuide 模板。 |
+| [prototype/reservation.py](prototype/reservation.py) | 虚构设备预约 SubGuide：同一不可变规则供 Prepare / Inspect 使用，模拟逻辑提出方案，SQLite 内存数据库真实执行新增、冲突检查与回执查询。 |
+| [prototype/test_framework.py](prototype/test_framework.py) | 16 项自动测试，含同一 MainGuide 模板的只读目录对照与独立流程。 |
+
+预约演示会输出正常确认、拒绝、冲突、调度异常四组结构化回执。测试还包括缺少必要输入、错误的模型提案（脚本模拟）、同操作号重复请求、操作号关联不同需求、模拟超时发生在写入前或写入后、无回执后的单独核验、finally 执行、未定义结果及步数上限。
+
+初次测试记录：16 项全部通过。SQLite 使用内存库，无真实预约、外部 API、网络连接或模型调用。超时测试为人工注入异常，不是 TCP 实测。原型仅验证这些具体分支；传入身份为测试数据，尚不具备生产身份认证、访问隔离、跨进程持久化、并发验收或实际 MCP 集成。示例输出的节点轨迹为调试信息，实际交付时需要按权限裁剪，不能直接当作所有调用者可见的回执。知识库暂用固定规则对象，双路检索与版本发布尚未实现。

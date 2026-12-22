@@ -139,6 +139,28 @@ class UnifiedHost:
             self.audit.append({"question_id":question_id,"status":"NEEDS_CLARIFICATION"})
             return simple("NEEDS_CLARIFICATION","confirm_scene")
         scene,graph = matches[0]
+        return self._dispatch_selected(question_id,actor,request,scene,graph)
+
+    def dispatch_pinned(self, question_id, actor, scene_id, expected_capability, snapshot, request):
+        """Trusted composite adapter: exact published child address, same grants.
+        If publication changes, stop before invoking another child. Prototype is
+        single process; this is not a distributed snapshot transaction.
+        """
+        self.publications.refresh()
+        if self.publications.fingerprint != snapshot:
+            status,action="NEEDS_REVIEW","refresh_knowledge"
+        else:
+            selected=self.publications.active.get(scene_id)
+            granted=self.capability_grants.get(actor,frozenset())
+            if selected is not None:
+                scene,graph=selected
+                if scene["capability"]==expected_capability and expected_capability in granted:
+                    return self._dispatch_selected(question_id,actor,request,scene,graph)
+            status,action="NOT_AVAILABLE",None
+        self.audit.append({"question_id":question_id,"status":status})
+        return {"question_id":question_id,"status":status,"next_action":action}
+
+    def _dispatch_selected(self, question_id, actor, request, scene, graph):
         cap = self.runtime.get(scene["capability"])
         recorded_trace = ()
         domain_audit = {}
@@ -158,3 +180,4 @@ class UnifiedHost:
                            "capability":scene["capability"],"knowledge_release":graph.release,
                            "status":reply["status"],"trace":recorded_trace,"domain":domain_audit})
         return reply
+

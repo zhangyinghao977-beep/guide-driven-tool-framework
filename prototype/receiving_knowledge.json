@@ -1,0 +1,133 @@
+{
+  "release": "fictional-receiving-v1",
+  "objects": {
+    "tool.receiving.prepare": {
+      "kind": "tool",
+      "inputs": [
+        "request"
+      ],
+      "outputs": {
+        "ready": [],
+        "clarify": []
+      }
+    },
+    "tool.receiving.classify": {
+      "kind": "tool",
+      "inputs": [
+        "request"
+      ],
+      "outputs": {
+        "classified": [
+          "category"
+        ],
+        "review": [],
+        "stale": []
+      }
+    },
+    "tool.receiving.count": {
+      "kind": "tool",
+      "inputs": [
+        "request"
+      ],
+      "outputs": {
+        "counted": [
+          "computed_items"
+        ],
+        "review": [],
+        "stale": []
+      }
+    },
+    "tool.receiving.inspect": {
+      "kind": "tool",
+      "inputs": [
+        "request",
+        "category",
+        "computed_items"
+      ],
+      "outputs": {
+        "ready": [],
+        "mismatch": [],
+        "stale": []
+      }
+    },
+    "guide.receiving.main": {
+      "kind": "guide",
+      "guide_type": "main",
+      "entry": "prepare",
+      "includes": [
+        "guide.receiving.reconcile"
+      ],
+      "nodes": {
+        "prepare": {
+          "tool": "tool.receiving.prepare",
+          "next": {
+            "ready": "classify",
+            "clarify": "clarify"
+          }
+        },
+        "classify": {
+          "tool": "tool.receiving.classify",
+          "next": {
+            "classified": "count",
+            "review": "review_category",
+            "stale": "stale"
+          }
+        }
+      },
+      "terminals": {
+        "clarify": [
+          "NEEDS_CLARIFICATION",
+          "confirm_receiving_input"
+        ],
+        "review_category": [
+          "NEEDS_REVIEW",
+          "review_classification"
+        ],
+        "stale": [
+          "NEEDS_REVIEW",
+          "refresh_knowledge"
+        ]
+      }
+    },
+    "guide.receiving.reconcile": {
+      "kind": "guide",
+      "guide_type": "sub",
+      "entry": "count",
+      "includes": [],
+      "nodes": {
+        "count": {
+          "tool": "tool.receiving.count",
+          "next": {
+            "counted": "inspect",
+            "review": "review_count",
+            "stale": "stale"
+          }
+        },
+        "inspect": {
+          "tool": "tool.receiving.inspect",
+          "next": {
+            "ready": "ready",
+            "mismatch": "mismatch",
+            "stale": "stale"
+          }
+        }
+      },
+      "terminals": {
+        "review_count": [
+          "NEEDS_REVIEW",
+          "review_conversion"
+        ],
+        "mismatch": [
+          "NEEDS_REVIEW",
+          "reconcile_quantities"
+        ],
+        "ready": [
+          "READY_FOR_RECEIVING_REVIEW",
+          "human_receiving_confirmation"
+        ]
+      }
+    }
+  },
+  "edges": []
+}
+

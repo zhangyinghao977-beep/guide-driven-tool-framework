@@ -390,3 +390,15 @@ The existing independent access and execution gates are unchanged. A candidate
 table is not a grant, and a table filter never discards mandatory related tables.
 
 索引定位索引图，索引图相互约束得到最小最全候选。最小最全是相对于已登记、已知且适用的条件而言；未知条件必须澄清，多个合法口径不能以 Top-K 截断掩盖歧义。
+
+
+## 13. DLC governance and cross-tool composition
+
+- [DLC / Git-style knowledge governance](docs/DLC_GOVERNANCE.md):
+  logic-driven scoped branches, proposed commits, independent checks,
+  review and protected publication (design contract, not a completed
+  branch manager).
+- [Cross-tool receiving review](docs/RECEIVING_COMPOSITION.md):
+  a new Guide reuses the existing category and carton capabilities by
+  exact registered scene reference, with separate grants and a pinned
+  snapshot. It prepares a human review, never claims actual inventory entry.

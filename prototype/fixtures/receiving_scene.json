@@ -1,0 +1,15 @@
+{
+  "scene_id": "receiving",
+  "aliases": [
+    "入库资料核对"
+  ],
+  "capability": "receiving.review",
+  "catalog": "receiving_knowledge.json",
+  "release": "fictional-receiving-v1",
+  "guide": "guide.receiving.main",
+  "context": {
+    "routing_scene": "routing",
+    "carton_scene": "carton"
+  }
+}
+

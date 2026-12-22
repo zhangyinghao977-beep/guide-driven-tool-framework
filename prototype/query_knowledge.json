@@ -1,0 +1,175 @@
+{
+  "release": "library-demo-v1",
+  "schema": {
+    "loans": {
+      "primary_key": "loan_id",
+      "fields": {
+        "loan_id": "integer",
+        "book_id": "integer",
+        "branch": "text",
+        "month": "text",
+        "member_id": "text (restricted)"
+      }
+    },
+    "books": {
+      "primary_key": "book_id",
+      "fields": {
+        "book_id": "integer",
+        "category": "text",
+        "title": "text"
+      }
+    }
+  },
+  "relationships": {
+    "loan_book": {
+      "from": "loans.book_id",
+      "to": "books.book_id",
+      "cardinality": "many-to-one",
+      "join": "inner",
+      "condition": "book_id equality"
+    }
+  },
+  "metrics": {
+    "loan_count": {
+      "label": "借阅笔数",
+      "required_fields": [
+        "loans.loan_id"
+      ],
+      "aggregate": "count_rows"
+    },
+    "distinct_books": {
+      "label": "不同图书数",
+      "required_fields": [
+        "loans.book_id"
+      ],
+      "aggregate": "count_distinct_books"
+    }
+  },
+  "dimensions": {
+    "branch": {
+      "label": "分馆",
+      "required_fields": [
+        "loans.branch"
+      ],
+      "relationship": null
+    },
+    "category": {
+      "label": "类别",
+      "required_fields": [
+        "loans.book_id",
+        "books.book_id",
+        "books.category"
+      ],
+      "relationship": "loan_book"
+    },
+    "total": {
+      "label": "总计",
+      "required_fields": [],
+      "relationship": null
+    }
+  },
+  "symbol_index": {
+    "metric": {
+      "借阅": [
+        "loan_count",
+        "distinct_books"
+      ],
+      "借阅笔数": [
+        "loan_count"
+      ],
+      "不同图书数": [
+        "distinct_books"
+      ]
+    },
+    "dimension": {
+      "分馆": [
+        "branch"
+      ],
+      "类别": [
+        "category"
+      ],
+      "总计": [
+        "total"
+      ]
+    }
+  },
+  "main_guide": {
+    "start": "prepare",
+    "nodes": {
+      "prepare": {
+        "ready": "inspect"
+      },
+      "inspect": {
+        "accepted": "check_access",
+        "clarify": "clarify",
+        "reject": "reject"
+      },
+      "check_access": {
+        "allowed": "plan",
+        "denied": "denied"
+      },
+      "plan": {
+        "proposed": "verify_plan"
+      },
+      "verify_plan": {
+        "verified": "execute",
+        "denied": "denied"
+      },
+      "execute": {
+        "done": "confirmed",
+        "timeout": "abnormal"
+      }
+    },
+    "exceptions": {
+      "execute": {
+        "OperationalError": "timeout"
+      }
+    },
+    "terminals": {
+      "clarify": [
+        "NEEDS_CLARIFICATION",
+        "confirm_request"
+      ],
+      "reject": [
+        "WORK_ORDER_REJECTED",
+        "prepare_again"
+      ],
+      "denied": [
+        "DENIED",
+        null
+      ],
+      "confirmed": [
+        "CONFIRMED",
+        null
+      ],
+      "abnormal": [
+        "DISPATCH_ABNORMAL",
+        "manual_review"
+      ]
+    }
+  },
+  "sub_guide": {
+    "id": "fictional-library-monthly-query",
+    "scope": "monthly_aggregates",
+    "required_parameters": [
+      "month"
+    ],
+    "required_filters": [
+      "loans.month",
+      "loans.branch"
+    ],
+    "allowed_metrics": [
+      "loan_count",
+      "distinct_books"
+    ],
+    "allowed_dimensions": [
+      "branch",
+      "category",
+      "total"
+    ],
+    "allowed_relationships": [
+      "loan_book"
+    ],
+    "delivery": "all_groups_no_default_limit"
+  }
+}

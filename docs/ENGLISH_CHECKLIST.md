@@ -41,7 +41,7 @@ cd prototype
 python -m unittest discover -s . -p 'test_*.py' -q
 ```
 
-**Current verified result: 132/132 tests passed.** The neural benchmark has
+**Current verified result: 138/138 tests passed.** The neural benchmark has
 separate optional dependencies and public model files.
 
 | Demonstration | Evidence and scope |
@@ -93,8 +93,11 @@ while keeping the authoritative knowledge, verification and permissions fixed.
 
 ### Subsequent extensions
 
-- [ ] Durable receipt and resume: interruption between tool invocations,
-  persistent question ID/receipt journal, reconciliation before retrying.
+- [x] Isolated configurable continuation experiment: different authorized
+  individuals share a persistent question checkpoint; unknown receipts do not
+  automatically authorize retry. [Six tests](CROSS_INDIVIDUAL_RECOVERY.md).
+- [ ] Integrate durable checkpoints into the generic runtime, with real receipt
+  authentication, operation-attempt identities and independent grants.
 - [ ] More diverse independent templates, missing knowledge and conflicting
   field/metric definitions in the schema and tool layer.
 - [ ] Git-style DLC branch/commit/merge lifecycle, scoped approval, whole

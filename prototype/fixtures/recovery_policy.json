@@ -1,0 +1,67 @@
+{
+  "release": "fictional-recovery-v1",
+  "initial": "reading",
+  "states": {
+    "reading": {
+      "repeat_read": {
+        "evidence": "read_unknown",
+        "next": "reading",
+        "same_reference": true
+      },
+      "accept_read": {
+        "evidence": "read_confirmed",
+        "next": "ready",
+        "same_reference": true
+      }
+    },
+    "ready": {
+      "dispatch_intent": {
+        "evidence": "access_checked",
+        "next": "pending",
+        "same_reference": true
+      },
+      "review": {
+        "evidence": "reference_changed",
+        "next": "review",
+        "same_reference": false
+      }
+    },
+    "pending": {
+      "record_receipt": {
+        "evidence": "authoritative_present",
+        "next": "completed",
+        "same_reference": false
+      },
+      "record_definitely_not_sent": {
+        "evidence": "definitely_not_sent",
+        "next": "ready",
+        "same_reference": false
+      },
+      "wait": {
+        "evidence": "unknown",
+        "next": "pending",
+        "same_reference": false
+      },
+      "escalate": {
+        "evidence": "unknown",
+        "next": "review",
+        "same_reference": false
+      }
+    },
+    "completed": {
+      "finish": {
+        "evidence": "next_step_verified",
+        "next": "done",
+        "same_reference": true
+      },
+      "review": {
+        "evidence": "reference_changed",
+        "next": "review",
+        "same_reference": false
+      }
+    },
+    "review": {},
+    "done": {}
+  }
+}
+

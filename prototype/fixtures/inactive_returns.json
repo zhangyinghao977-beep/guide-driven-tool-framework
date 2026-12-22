@@ -1,0 +1,91 @@
+{
+  "base_release": "library-graph-v3",
+  "scene_id": "inactive_returns",
+  "aliases": [
+    "停用书目归还核对"
+  ],
+  "scenario": "scenario.inactive_returns",
+  "capability": "library.query.read",
+  "objects": {
+    "scenario.inactive_returns": {
+      "kind": "scenario"
+    },
+    "metric.inactive_returned": {
+      "kind": "metric",
+      "operation": "count",
+      "aliases": [
+        "归还笔数"
+      ]
+    },
+    "join.loan_inactive_book": {
+      "kind": "join",
+      "operator": "eq",
+      "cardinality": "many_to_one",
+      "join_type": "inner"
+    },
+    "rule.inactive_book": {
+      "kind": "predicate",
+      "operator": "eq",
+      "value": 0,
+      "placement": "on"
+    }
+  },
+  "edges": [
+    {
+      "from": "scenario.inactive_returns",
+      "relation": "allows_metric",
+      "to": "metric.inactive_returned"
+    },
+    {
+      "from": "scenario.inactive_returns",
+      "relation": "allows_dimension",
+      "to": "dimension.total"
+    },
+    {
+      "from": "scenario.inactive_returns",
+      "relation": "requires_rule",
+      "to": "rule.month"
+    },
+    {
+      "from": "scenario.inactive_returns",
+      "relation": "requires_rule",
+      "to": "rule.branch_scope"
+    },
+    {
+      "from": "scenario.inactive_returns",
+      "relation": "entry_guide",
+      "to": "guide.query.main"
+    },
+    {
+      "from": "metric.inactive_returned",
+      "relation": "uses_field",
+      "to": "field.loans.returned_at"
+    },
+    {
+      "from": "metric.inactive_returned",
+      "relation": "requires_join",
+      "to": "join.loan_inactive_book"
+    },
+    {
+      "from": "join.loan_inactive_book",
+      "relation": "join_left",
+      "to": "field.loans.book_id"
+    },
+    {
+      "from": "join.loan_inactive_book",
+      "relation": "join_right",
+      "to": "field.books.book_id"
+    },
+    {
+      "from": "join.loan_inactive_book",
+      "relation": "requires_rule",
+      "to": "rule.inactive_book"
+    },
+    {
+      "from": "rule.inactive_book",
+      "relation": "predicate_field",
+      "to": "field.books.active"
+    }
+  ]
+}
+

@@ -105,6 +105,22 @@ class LoopTests(unittest.TestCase):
         row = self.adapters.reservation_db.execute("SELECT actor FROM reservations WHERE operation_id='R'").fetchone()
         self.assertEqual(row,("alice",))
 
+    def test_internal_registration_and_publication_receipts(self):
+        self.assertEqual(self.runtime.registration_receipts[-1]["status"],"REGISTERED")
+        before=self.publications.fingerprint
+        self.add("03_carton.json")
+        self.assertEqual(self.convert()["status"],"NOT_AVAILABLE")
+        self.assertEqual(self.publications.publication_receipts[-1]["status"],"REJECTED")
+        self.assertEqual(self.publications.publication_receipts[-1]["retained_snapshot"],before)
+        register_carton(self.runtime)
+        self.assertEqual(self.convert()["items"],36)
+        self.assertEqual(self.runtime.registration_receipts[-1]["capability"],"carton.convert")
+        self.assertEqual(self.publications.publication_receipts[-1]["status"],"ACTIVATED")
+
+    def test_unavailable_audit_does_not_reveal_hidden_scene(self):
+        self.convert()
+        self.assertEqual(self.host.audit[-1],{"question_id":"C","status":"NOT_AVAILABLE"})
+
     def test_routing_review_and_query_guard(self):
         result = self.host.dispatch("D","analyst","单据类别建议",
           {"lines":[{"field":"description","text":"Book repair"},{"field":"item_name","text":"Device repair"}]})

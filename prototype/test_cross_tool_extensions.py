@@ -68,5 +68,9 @@ class RegisteredReservationTests(unittest.TestCase):
     def test_back_reference(self):
         self.assertIn("guide.reservation.execute",self.graph.tool_guides("tool.reservation.execute"))
 
+    def test_registered_finally_reverse_reference(self):
+        self.assertIn("guide.reservation.execute",self.graph.tool_guides("tool.reservation.cleanup"))
+        self.assertIn("tool.reservation.cleanup",self.graph.guide_tools("guide.reservation.execute"))
+
 if __name__ == "__main__":
     unittest.main()

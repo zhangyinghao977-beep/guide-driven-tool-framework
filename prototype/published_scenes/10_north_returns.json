@@ -1,0 +1,67 @@
+{
+  "base_release": "library-graph-v3",
+  "scene_id": "north_returns",
+  "aliases": [
+    "北馆归还核对"
+  ],
+  "scenario": "scenario.north_returns",
+  "capability": "library.query.read",
+  "objects": {
+    "scenario.north_returns": {
+      "kind": "scenario"
+    },
+    "rule.north_only": {
+      "kind": "predicate",
+      "operator": "eq",
+      "value": "North",
+      "placement": "where"
+    }
+  },
+  "edges": [
+    {
+      "from": "scenario.north_returns",
+      "relation": "allows_metric",
+      "to": "metric.returned_count"
+    },
+    {
+      "from": "scenario.north_returns",
+      "relation": "allows_metric",
+      "to": "metric.reminded_returned_count"
+    },
+    {
+      "from": "scenario.north_returns",
+      "relation": "allows_dimension",
+      "to": "dimension.total"
+    },
+    {
+      "from": "scenario.north_returns",
+      "relation": "allows_dimension",
+      "to": "dimension.branch"
+    },
+    {
+      "from": "scenario.north_returns",
+      "relation": "requires_rule",
+      "to": "rule.month"
+    },
+    {
+      "from": "scenario.north_returns",
+      "relation": "requires_rule",
+      "to": "rule.branch_scope"
+    },
+    {
+      "from": "scenario.north_returns",
+      "relation": "requires_rule",
+      "to": "rule.north_only"
+    },
+    {
+      "from": "scenario.north_returns",
+      "relation": "entry_guide",
+      "to": "guide.query.main"
+    },
+    {
+      "from": "rule.north_only",
+      "relation": "predicate_field",
+      "to": "field.loans.branch"
+    }
+  ]
+}

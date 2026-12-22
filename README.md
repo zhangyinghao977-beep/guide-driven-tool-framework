@@ -226,3 +226,54 @@ Guide 独立登记流程节点、调用的工具引用、正常和异常后继�
 v2 仍是虚构目录的单进程演示，不具备生产身份认证、真正的多部门知识发布与撤权、任意 SQL AST 审查或真实 RAG。图谱、规则与工具绑定由可信发布方登记；原型不提供任意编辑接口、签名验证、原文版本底账或自动抽象学习。这些仍是后续独立研究问题。对外回执与内部审计分别处理，演示中的目录信息仅是公开虚构样本。
 
 v2 新增 21 项通过的测试；与既有 37 项一起验证该阶段原型，不代表真实企业环境的全面验收。
+
+## 9. Extended scenarios / 拓展场景
+
+v3 保留 v1/v2 查询知识快照和测试基线，增加一个三表查询场景，同时把单据文字路由与预约接入相同的知识图、Guide/Tool 合同和运行时。三个场景的业务规则与具体处理函数保持独立。
+
+### 9.1 三表关联与组合条件
+
+新增 `loan_notes`（借阅附属记录）：一笔借阅可能有多条催还记录。要统计“曾催还的借阅笔数”，子表只提供存在性证据，而不是扩展借阅记录的汇总粒度。
+
+- [query_graph_v3.json](prototype/query_graph_v3.json)：登记第三张表、催还状态谓词、一对多存在性关联及新增指标。
+- [query_extensions.py](prototype/query_extensions.py)：通过已有的 QueryService 和已登记 Guide 运行新的业务场景。
+- [test_query_extensions.py](prototype/test_query_extensions.py)：11 项用例，包含一对多、复合 WHERE / ON / EXISTS、必要字段被禁止、跨表权限和错误关联策略拒绝。
+
+虚构样本的实际结果：
+
+| 查询 | 结果 |
+| --- | --- |
+| 曾催还的借阅笔数 | 3（普通直接 JOIN 会得到 5） |
+| 曾催还且归还的借阅笔数 | 2（同时使用字段状态规则和存在性关联） |
+| 上一指标按有效图书类别分组 | Fiction: 1（同时应用三张表的规则） |
+| 仅 North 分馆、可访问催还证据 | 2 |
+| 分馆读者无催还表权限 | DENIED |
+
+选择 EXISTS 仅表示此情景的特定语义，并不等于禁止所有一对多 JOIN。不支持或无法证明符合粒度的关联必须停止执行。新增附属记录不会自动获得新的权限，也不会重复统计父记录。
+
+### 9.2 单据文本 → Category
+
+[routing_knowledge.json](prototype/routing_knowledge.json) 独立登记类别、证据短语、适用字段、映射关系以及两类 Guide。[routing_example.py](prototype/routing_example.py) 的输入是虚构的、已经提取出的文字行，不运行 OCR 或模型。
+
+- ItemName 中的 “Laptop charger” 与 Description 中的 “Power adapter” 通过已登记关系指向同一类别。
+- “Book repair” 与 “Device repair” 映射为不同类别，即使表面文字极其相似。
+- 两个不同字段中的 “Laptop” 与 “charger” 不拼接为完整证据；缺证据、类别冲突或提案不符时转入复核。
+- 输出止于带原文范围指针的类别建议，不记账、不派发真实业务。
+
+### 9.3 预约的 Guide / Tool 复用
+
+[reservation_guide.json](prototype/reservation_guide.json) 登记预约流程及工具合同；[registered_reservation.py](prototype/registered_reservation.py) 把既有预约业务处理函数挂到登记的工具引用。正常、异常和 finally 清理工具均有明确引用，可从工具反查使用它的 Guide。
+
+实际合成预约成功、模拟提交后回执丢失、拒绝路径复用原有数据库处理逻辑。执行及异常状态不等于业务已经成功或失败，另外提供核验入口。
+
+### 9.4 试跑与证据范围
+
+```bash
+cd prototype
+python3 query_extensions.py
+python3 routing_example.py
+python3 registered_reservation.py
+python3 -m unittest test_query_extensions test_cross_tool_extensions test_graph_query test_data_query test_framework
+```
+
+本阶段新增 23 项测试，与既有 58 项一起运行。当前合成原型的验证共 81 项。独立相似性模型、实际 OCR、真实 MCP 服务、并发及生产安全性均未验证，跨工具复用的证据仅限这个共享运行时、引用机制及这些独立的业务适配器。

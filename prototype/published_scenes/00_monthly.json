@@ -1,0 +1,11 @@
+{
+  "base_release": "library-graph-v3",
+  "scene_id": "monthly",
+  "aliases": [
+    "月度借阅查询"
+  ],
+  "scenario": "scenario.monthly",
+  "capability": "library.query.read",
+  "objects": {},
+  "edges": []
+}

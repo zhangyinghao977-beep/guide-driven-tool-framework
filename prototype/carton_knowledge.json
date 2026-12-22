@@ -1,0 +1,45 @@
+{
+  "release": "carton-example-v1",
+  "objects": {
+    "conversion.carton": {
+      "kind": "conversion",
+      "items_per_carton": 12
+    },
+    "tool.carton.convert": {
+      "kind": "tool",
+      "inputs": [
+        "request"
+      ],
+      "outputs": {
+        "done": [],
+        "invalid": []
+      }
+    },
+    "guide.carton.count": {
+      "kind": "guide",
+      "guide_type": "main",
+      "entry": "convert",
+      "includes": [],
+      "nodes": {
+        "convert": {
+          "tool": "tool.carton.convert",
+          "next": {
+            "done": "confirmed",
+            "invalid": "clarify"
+          }
+        }
+      },
+      "terminals": {
+        "confirmed": [
+          "CONFIRMED",
+          null
+        ],
+        "clarify": [
+          "NEEDS_CLARIFICATION",
+          "confirm_carton_count"
+        ]
+      }
+    }
+  },
+  "edges": []
+}

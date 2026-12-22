@@ -1,0 +1,11 @@
+{
+  "scene_id": "routing",
+  "aliases": [
+    "单据类别建议"
+  ],
+  "capability": "document.routing",
+  "catalog": "routing_knowledge.json",
+  "release": "fictional-routing-v1",
+  "guide": "guide.routing.main",
+  "context": {}
+}

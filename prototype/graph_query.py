@@ -377,6 +377,13 @@ class QueryService:
         if scenario not in self.allowed_scenarios:
             self.audit.append({"question_id": qid, "version": self.graph.release, "status": "DENIED", "sql": None, "trace": ()})
             return {"question_id": qid, "status": "DENIED", "next_action": None}
+        bindings, finish = self.bind_query(qid, order, actor, scenario)
+        guide = self.graph.build_guide(self.graph.one(scenario, "entry_guide"), bindings)
+        return finish(MainGuide(guide).run(qid, request))
+
+    def bind_query(self, qid, order, actor, scenario):
+        if scenario not in self.allowed_scenarios:
+            raise PermissionError("scene not authorized")
         graph = self.graph
         grant = self.grants.get(actor)
         result = {}
@@ -412,17 +419,18 @@ class QueryService:
             return Step("done")
         bindings = dict(zip(["tool.prepare", "tool.inspect", "tool.access", "tool.plan", "tool.verify", "tool.execute"],
                             [prep, insp, access, plan, verify, execute]))
-        guide = graph.build_guide(graph.one(scenario, "entry_guide"), bindings)
-        receipt = MainGuide(guide).run(qid, request)
-        status, next_action = receipt.status, receipt.next_action
-        if status == "CONFIRMED" and "rows" not in result:
-            status, next_action = "GUIDE_EXCEPTION", "manual_review"
-        self.audit.append({"question_id": qid, "version": graph.release, "status": status,
-                           "sql": result.get("sql"), "trace": receipt.trace})
-        reply = {"question_id": qid, "status": status, "next_action": next_action}
-        if status == "CONFIRMED":
-            reply["rows"] = result["rows"]
-        return reply
+        def finish(receipt):
+            status, next_action = receipt.status, receipt.next_action
+            if status == "CONFIRMED" and "rows" not in result:
+                status, next_action = "GUIDE_EXCEPTION", "manual_review"
+            self.audit.append({"question_id": qid, "version": graph.release, "status": status,
+                               "sql": result.get("sql"), "trace": receipt.trace})
+            reply = {"question_id": qid, "status": status, "next_action": next_action}
+            if status == "CONFIRMED":
+                reply["rows"] = result["rows"]
+            return reply
+        return bindings, finish
+
 
 if __name__ == "__main__":
     graph = Graph.load()

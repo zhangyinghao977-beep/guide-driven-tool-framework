@@ -105,6 +105,13 @@ path filtering from minimum subset selection under a declared fault domain.
 Public-data replay uses two identical source-file copies, with shared upstream
 and SQLite dependencies explicitly retained.
 
+## Separate candidate-intent retrieval diagnostic
+
+[Candidate enumeration versus data delivery](CANDIDATE_INTENT.md) compares
+real MiniLM retrieval against exact symbolic candidate sets under the same
+scopes, with separate count and data-query outcomes. Uses only this round's
+183 scoped inputs, not cumulative historical tests.
+
 ## Attribution
 
 - Catherine Finegan-Dollak et al. (2018), [Improving Text-to-SQL Evaluation Methodology](https://aclanthology.org/P18-1033/).

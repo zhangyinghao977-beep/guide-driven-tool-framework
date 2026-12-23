@@ -56,6 +56,7 @@ separate optional dependencies and public model files.
 | [Layer fault isolation](../benchmarks/geoquery/LAYER_FACTORIAL.md) | Original 279 questions replayed under eight controlled conditions; separate 153-case state-table cohort; identical final outcomes can hide different faults |
 | [Registered path recovery](../benchmarks/geoquery/PATH_RECOVERY.md) | 153 derived requests per arm; correct recovery only when an authorized compatible alternate exists; shared-source failure and silent wrong values evaluated separately |
 | [Dependency-cover diagnostic](../benchmarks/geoquery/DEPENDENCY_COVER.md) | Exact small-topology cover, 5,967 repeated read-only requests, independent 4,096-path synthetic candidate filtering; no general large-scale optimality claim |
+| [Candidate intent](../benchmarks/geoquery/CANDIDATE_INTENT.md) | 183 distinct scoped inputs with two task contracts; actual MiniLM and symbolic retrieval, exact candidate identity and clarification checked separately |
 | Index maintenance | 279/279 complete rankings identical after incremental changes versus full reconstruction |
 | Physical schema scale | 9,000 synthetic SQLite tables, 54,000 fields, 1,200 correctly verified SQL queries |
 | Heterogeneous schema and relation reuse | Seven distinct synthetic layouts; 190 executed queries/replays match the fixture oracle; conflict rejection preserves old scenes |

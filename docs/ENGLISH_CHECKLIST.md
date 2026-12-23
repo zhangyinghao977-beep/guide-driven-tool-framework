@@ -41,7 +41,7 @@ cd prototype
 python -m unittest discover -s . -p 'test_*.py' -q
 ```
 
-**Current verified result: 138/138 tests passed.** The neural benchmark has
+**Current verified result: 148/148 tests passed.** The neural benchmark has
 separate optional dependencies and public model files.
 
 | Demonstration | Evidence and scope |
@@ -50,6 +50,7 @@ separate optional dependencies and public model files.
 | Document category suggestion | Synthetic extracted text, field-aware evidence, ambiguity sent for review |
 | Reservation | Registered business flow, timeout/unknown receipt and exception handoff |
 | Carton conversion | A separately registered capability, available without changing the generic dispatcher |
+| [Item receipt reuse](ITEM_RECEIPT_REUSE.md) | Ten fictional checks across two actors; eight reused, two continued, local recheck on changed dependencies |
 | Receiving review | Combines category and conversion tools; verifies quantity; human review, not stock entry |
 | [GeoQuery public test set](../benchmarks/geoquery/README.md#first-pass-result) | 279 test questions: 56 confirmed, 55 result matches, 223 abstentions. All 55 matches were on query patterns represented in training; zero matches on held-out query patterns (0/109). Not a leaderboard score. |
 | Index maintenance | 279/279 complete rankings identical after incremental changes versus full reconstruction |
@@ -66,6 +67,7 @@ Key reports:
 - [Time and space cost](../benchmarks/reference_frames/SPACE_COST.md)
 - [Cross-tool receiving review](RECEIVING_COMPOSITION.md)
 - [DLC governance design](DLC_GOVERNANCE.md)
+- [Item receipt reuse and dependency-scoped rechecking](ITEM_RECEIPT_REUSE.md)
 
 ## 3. Recommended next extension: configurable cross-individual continuation
 
@@ -84,6 +86,9 @@ universal behavior.
 - [x] Isolated configurable continuation experiment: different authorized
   individuals share a persistent question checkpoint; unknown receipts do not
   automatically authorize retry. [Six tests](CROSS_INDIVIDUAL_RECOVERY.md).
+- [x] Isolated item-level receipt reuse: preserve independently verified items,
+  recheck only changed dependencies, keep authorization separate.
+  [Ten tests](ITEM_RECEIPT_REUSE.md).
 - [ ] Keep historical completion evidence and permission to continue separate.
   Explore configurable handling for a late original receipt after manual
   escalation, while retaining the unresolved review state when appropriate.

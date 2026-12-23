@@ -1,0 +1,12 @@
+{
+  "document_identity": {"required": true, "depends": ["source"], "source": "identity-check"},
+  "category": {"required": true, "depends": ["source", "category_rule"], "source": "category-check"},
+  "unit": {"required": true, "depends": ["source", "unit_rule"], "source": "unit-check"},
+  "quantity": {"required": true, "depends": ["source", "unit_rule"], "source": "quantity-check"},
+  "reference": {"required": true, "depends": ["source"], "source": "reference-check"},
+  "location": {"required": true, "depends": ["source", "location_rule"], "source": "location-check"},
+  "currency": {"required": true, "depends": ["source"], "source": "currency-check"},
+  "timestamp": {"required": true, "depends": ["source", "time_rule"], "source": "timestamp-check"},
+  "amount": {"required": true, "depends": ["source", "amount_rule"], "source": "amount-check"},
+  "note": {"required": false, "depends": ["source"], "source": "note-check"}
+}

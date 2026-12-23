@@ -1,0 +1,532 @@
+{
+  "fixed_topology": {
+    "single": {
+      "minimum_count": 2,
+      "minima": [
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "examined_subsets": 7,
+      "recoverable_scenarios": 5,
+      "unrecoverable_scenarios": 2
+    },
+    "compound": {
+      "minimum_count": 3,
+      "minima": [
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "examined_subsets": 8,
+      "recoverable_scenarios": 8,
+      "unrecoverable_scenarios": 5
+    },
+    "omitted_shared_dependency": {
+      "predicted": [
+        "A",
+        "B",
+        "C"
+      ],
+      "independent_expected": []
+    },
+    "scenario_survivors": [
+      {
+        "failures": [],
+        "eligible": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "failures": [
+          "db.alpha"
+        ],
+        "eligible": [
+          "C"
+        ]
+      },
+      {
+        "failures": [
+          "db.beta"
+        ],
+        "eligible": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "failures": [
+          "tool.sql"
+        ],
+        "eligible": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "failures": [
+          "tool.python"
+        ],
+        "eligible": [
+          "A"
+        ]
+      },
+      {
+        "failures": [
+          "snapshot"
+        ],
+        "eligible": []
+      },
+      {
+        "failures": [
+          "sqlite.engine"
+        ],
+        "eligible": []
+      },
+      {
+        "failures": [
+          "tool.sql",
+          "db.beta"
+        ],
+        "eligible": [
+          "B"
+        ]
+      },
+      {
+        "failures": [
+          "tool.python",
+          "db.alpha"
+        ],
+        "eligible": []
+      },
+      {
+        "failures": [
+          "db.alpha",
+          "db.beta"
+        ],
+        "eligible": []
+      },
+      {
+        "failures": [
+          "tool.sql",
+          "tool.python"
+        ],
+        "eligible": []
+      },
+      {
+        "failures": [
+          "db.alpha",
+          "tool.sql"
+        ],
+        "eligible": [
+          "C"
+        ]
+      },
+      {
+        "failures": [
+          "db.beta",
+          "tool.python"
+        ],
+        "eligible": [
+          "A"
+        ]
+      }
+    ]
+  },
+  "greedy_control": {
+    "exact": {
+      "minimum_count": 2,
+      "minima": [
+        [
+          "Y",
+          "Z"
+        ]
+      ],
+      "examined_subsets": 7,
+      "recoverable_scenarios": 6,
+      "unrecoverable_scenarios": 0
+    },
+    "greedy": [
+      "X",
+      "Y",
+      "Z"
+    ]
+  },
+  "database_replay": {
+    "case_count": 153,
+    "arms": [
+      {
+        "selected": [
+          "A",
+          "B"
+        ],
+        "counts": {
+          "requests": 1989,
+          "correct": 918,
+          "actual_reads": 918,
+          "stopped_no_path": 1071
+        },
+        "scenario_results": [
+          {
+            "failures": [],
+            "chosen_path": "A",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "db.alpha"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "db.beta"
+            ],
+            "chosen_path": "A",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "tool.sql"
+            ],
+            "chosen_path": "B",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "tool.python"
+            ],
+            "chosen_path": "A",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "snapshot"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "sqlite.engine"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "tool.sql",
+              "db.beta"
+            ],
+            "chosen_path": "B",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "tool.python",
+              "db.alpha"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "db.alpha",
+              "db.beta"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "tool.sql",
+              "tool.python"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "db.alpha",
+              "tool.sql"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "db.beta",
+              "tool.python"
+            ],
+            "chosen_path": "A",
+            "correct": 153
+          }
+        ]
+      },
+      {
+        "selected": [
+          "A",
+          "C"
+        ],
+        "counts": {
+          "requests": 1989,
+          "correct": 1071,
+          "actual_reads": 1071,
+          "stopped_no_path": 918
+        },
+        "scenario_results": [
+          {
+            "failures": [],
+            "chosen_path": "A",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "db.alpha"
+            ],
+            "chosen_path": "C",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "db.beta"
+            ],
+            "chosen_path": "A",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "tool.sql"
+            ],
+            "chosen_path": "C",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "tool.python"
+            ],
+            "chosen_path": "A",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "snapshot"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "sqlite.engine"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "tool.sql",
+              "db.beta"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "tool.python",
+              "db.alpha"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "db.alpha",
+              "db.beta"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "tool.sql",
+              "tool.python"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "db.alpha",
+              "tool.sql"
+            ],
+            "chosen_path": "C",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "db.beta",
+              "tool.python"
+            ],
+            "chosen_path": "A",
+            "correct": 153
+          }
+        ]
+      },
+      {
+        "selected": [
+          "A",
+          "B",
+          "C"
+        ],
+        "counts": {
+          "requests": 1989,
+          "correct": 1224,
+          "actual_reads": 1224,
+          "stopped_no_path": 765
+        },
+        "scenario_results": [
+          {
+            "failures": [],
+            "chosen_path": "A",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "db.alpha"
+            ],
+            "chosen_path": "C",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "db.beta"
+            ],
+            "chosen_path": "A",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "tool.sql"
+            ],
+            "chosen_path": "B",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "tool.python"
+            ],
+            "chosen_path": "A",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "snapshot"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "sqlite.engine"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "tool.sql",
+              "db.beta"
+            ],
+            "chosen_path": "B",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "tool.python",
+              "db.alpha"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "db.alpha",
+              "db.beta"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "tool.sql",
+              "tool.python"
+            ],
+            "chosen_path": null,
+            "correct": 0
+          },
+          {
+            "failures": [
+              "db.alpha",
+              "tool.sql"
+            ],
+            "chosen_path": "C",
+            "correct": 153
+          },
+          {
+            "failures": [
+              "db.beta",
+              "tool.python"
+            ],
+            "chosen_path": "A",
+            "correct": 153
+          }
+        ]
+      }
+    ],
+    "both_copies_unchanged": true
+  },
+  "candidate_scale": [
+    {
+      "paths": 64,
+      "components": 128,
+      "scenarios": 256,
+      "eligible_paths": 54,
+      "matching_masks": 256,
+      "build_ms": 1.991373,
+      "timing_repeats": 9,
+      "index_mask_median_ms": 0.076134,
+      "scan_mask_median_ms": 1.246804,
+      "posting_payload_bytes": 825
+    },
+    {
+      "paths": 512,
+      "components": 128,
+      "scenarios": 256,
+      "eligible_paths": 429,
+      "matching_masks": 256,
+      "build_ms": 12.038534,
+      "timing_repeats": 9,
+      "index_mask_median_ms": 0.087121,
+      "scan_mask_median_ms": 10.117286,
+      "posting_payload_bytes": 8007
+    },
+    {
+      "paths": 4096,
+      "components": 128,
+      "scenarios": 256,
+      "eligible_paths": 3436,
+      "matching_masks": 256,
+      "build_ms": 75.161497,
+      "timing_repeats": 9,
+      "index_mask_median_ms": 0.181893,
+      "scan_mask_median_ms": 111.353292,
+      "posting_payload_bytes": 65341
+    }
+  ]
+}

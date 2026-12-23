@@ -98,6 +98,13 @@ conditions on the same public database, including shared-source failure and
 a successful status with an incorrect value. This is a separate derived
 structured-query cohort, not an increase in the original benchmark score.
 
+## Separate dependency-cover diagnostic
+
+[Minimum complete redundancy cover](DEPENDENCY_COVER.md) separates eligible
+path filtering from minimum subset selection under a declared fault domain.
+Public-data replay uses two identical source-file copies, with shared upstream
+and SQLite dependencies explicitly retained.
+
 ## Attribution
 
 - Catherine Finegan-Dollak et al. (2018), [Improving Text-to-SQL Evaluation Methodology](https://aclanthology.org/P18-1033/).

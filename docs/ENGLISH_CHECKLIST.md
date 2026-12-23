@@ -55,6 +55,7 @@ separate optional dependencies and public model files.
 | [GeoQuery public test set](../benchmarks/geoquery/README.md#first-pass-result) | 279 test questions: 56 confirmed, 55 result matches, 223 abstentions. All 55 matches were on query patterns represented in training; zero matches on held-out query patterns (0/109). Not a leaderboard score. |
 | [Layer fault isolation](../benchmarks/geoquery/LAYER_FACTORIAL.md) | Original 279 questions replayed under eight controlled conditions; separate 153-case state-table cohort; identical final outcomes can hide different faults |
 | [Registered path recovery](../benchmarks/geoquery/PATH_RECOVERY.md) | 153 derived requests per arm; correct recovery only when an authorized compatible alternate exists; shared-source failure and silent wrong values evaluated separately |
+| [Dependency-cover diagnostic](../benchmarks/geoquery/DEPENDENCY_COVER.md) | Exact small-topology cover, 5,967 repeated read-only requests, independent 4,096-path synthetic candidate filtering; no general large-scale optimality claim |
 | Index maintenance | 279/279 complete rankings identical after incremental changes versus full reconstruction |
 | Physical schema scale | 9,000 synthetic SQLite tables, 54,000 fields, 1,200 correctly verified SQL queries |
 | Heterogeneous schema and relation reuse | Seven distinct synthetic layouts; 190 executed queries/replays match the fixture oracle; conflict rejection preserves old scenes |

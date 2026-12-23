@@ -1,0 +1,288 @@
+"""Dependency-index candidate resolution and exact minimum redundancy cover.
+
+Separate graph calculations from actual query replay. All fault labels and
+path equivalence/permissions are registered fixture inputs, not inferred.
+"""
+import argparse
+from collections import Counter
+from itertools import combinations
+import hashlib
+import json
+from pathlib import Path
+import random
+import shutil
+from statistics import median
+from tempfile import TemporaryDirectory
+from time import perf_counter_ns
+
+from geoquery_eval import connect
+from graph_query import Graph
+from path_recovery import DB_SHA, METRICS, read_sql, read_python
+
+REL={"depends":(("path","component"),"component")}
+CONTRACT="same-geo-city-aggregates-v1"
+
+
+def graph_for(paths,components):
+    objects={}
+    edges=[]
+    for key in components:
+        objects[key]={"kind":"component"}
+        edges.extend({"from":key,"relation":"depends","to":d} for d in components[key])
+    for key,rule in paths.items():
+        objects[key]={"kind":"path","contract":rule["contract"]}
+        edges.extend({"from":key,"relation":"depends","to":d} for d in rule["deps"])
+    return Graph({"release":"dependency-cover-fixture","objects":objects,"edges":edges},relation_types=REL)
+
+
+class DependencyIndex:
+    def __init__(self,graph,grants,contract):
+        self.graph=graph
+        self.paths=tuple(sorted(p for p,o in graph.objects.items() if o["kind"]=="path"))
+        self.slots={p:1<<i for i,p in enumerate(self.paths)}
+        self.components={p for p,o in graph.objects.items() if o["kind"]=="component"}
+        self.postings={d:0 for d in self.components}
+        self.eligible=0
+        memo={}
+        def closure(key,active):
+            if key in active: raise ValueError("cyclic dependency")
+            if key in memo: return memo[key]
+            result=set()
+            for dep in graph.related(key,"depends"):
+                result.add(dep)
+                result.update(closure(dep,active|{key}))
+            memo[key]=frozenset(result)
+            return memo[key]
+        for component in sorted(self.components):
+            closure(component,set()) # reject even inaccessible cycles
+        for path,bit in self.slots.items():
+            if path in grants and graph.node(path,"path")["contract"]==contract:
+                self.eligible|=bit
+            for dep in closure(path,set()):
+                self.postings[dep]|=bit
+
+    def mask(self,paths):
+        out=0
+        for path in paths: out|=self.slots[path]
+        return out
+
+    def decode(self,mask):
+        return {p for p,bit in self.slots.items() if bit&mask}
+
+    def survivors(self,failures):
+        if not set(failures)<=self.components: raise ValueError("unknown failure domain")
+        failed=0
+        for d in failures: failed|=self.postings[d]
+        return self.eligible&~failed
+
+    def cover(self,scenarios):
+        masks=[self.survivors(f) for f in scenarios]
+        feasible=[m for m in masks if m]
+        candidates=sorted(self.decode(self.eligible))
+        # Exact for the deliberately small planning fixture. Not a claim of
+        # scalable exact minimum set cover on arbitrary large catalogs.
+        examined=0
+        for k in range(len(candidates)+1):
+            minima=[]
+            for chosen in combinations(candidates,k):
+                examined+=1
+                pick=self.mask(chosen)
+                if all(pick&m for m in feasible): minima.append(list(chosen))
+            if minima:
+                return {"minimum_count":k,"minima":minima,"examined_subsets":examined,
+                        "recoverable_scenarios":len(feasible),"unrecoverable_scenarios":len(masks)-len(feasible)}
+        raise AssertionError("eligible universe must cover itself")
+
+    def greedy(self,scenarios):
+        remaining={i for i,f in enumerate(scenarios) if self.survivors(f)}
+        chosen=[]
+        while remaining:
+            candidates=sorted(self.decode(self.eligible)-set(chosen))
+            winner=max(candidates,key=lambda p:sum(bool(self.slots[p]&self.survivors(scenarios[i]))
+                                                   for i in remaining))
+            chosen.append(winner)
+            remaining={i for i in remaining if not self.slots[winner]&self.survivors(scenarios[i])}
+        return chosen
+
+
+PATHS={
+    "A":{"deps":["db.alpha","tool.sql"],"contract":CONTRACT},
+    "B":{"deps":["db.alpha","tool.python"],"contract":CONTRACT},
+    "C":{"deps":["db.beta","tool.python"],"contract":CONTRACT},
+    "D_denied":{"deps":["db.beta","tool.sql"],"contract":CONTRACT},
+    "E_wrong_scope":{"deps":[],"contract":"different-metric-scope"},
+}
+DEPS={"db.alpha":["snapshot"],"db.beta":["snapshot"],"snapshot":[],
+      "tool.sql":["sqlite.engine"],"tool.python":["sqlite.engine"],"sqlite.engine":[]}
+GRANTS={"A","B","C","E_wrong_scope"}
+# Separately authored structural oracle, deliberately not generated by Graph.
+REFERENCE={
+    "A":{"db.alpha","tool.sql","snapshot","sqlite.engine"},
+    "B":{"db.alpha","tool.python","snapshot","sqlite.engine"},
+    "C":{"db.beta","tool.python","snapshot","sqlite.engine"},
+}
+SINGLES=[(),("db.alpha",),("db.beta",),("tool.sql",),("tool.python",),("snapshot",),("sqlite.engine",)]
+COMPOUND=SINGLES+[
+    ("tool.sql","db.beta"),("tool.python","db.alpha"),("db.alpha","db.beta"),
+    ("tool.sql","tool.python"),("db.alpha","tool.sql"),("db.beta","tool.python")
+]
+
+
+def valid_reference(fault):
+    return {p for p,deps in REFERENCE.items() if not set(fault)&deps}
+
+
+def fixture():
+    index=DependencyIndex(graph_for(PATHS,DEPS),GRANTS,CONTRACT)
+    assert index.decode(index.eligible)==set(REFERENCE)
+    for f in COMPOUND:
+        assert index.decode(index.survivors(f))==valid_reference(f)
+    singular=index.cover(SINGLES);combination=index.cover(COMPOUND)
+    assert singular["minima"]==[["A","C"]]
+    assert combination["minima"]==[["A","B","C"]]
+    # Independent direct exhaustive reference (without the index or its masks).
+    for faults,result in [(SINGLES,singular),(COMPOUND,combination)]:
+        feasible=[f for f in faults if valid_reference(f)]
+        subsets=[list(c) for n in range(4) for c in combinations(sorted(REFERENCE),n)
+                 if all(set(c)&valid_reference(f) for f in feasible)]
+        shortest=min(map(len,subsets))
+        assert result["minimum_count"]==shortest
+        assert result["minima"]==[c for c in subsets if len(c)==shortest]
+    try:
+        index.survivors(("unknown",))
+        raise AssertionError("unknown fault must not silently pass")
+    except ValueError: pass
+    malformed={**DEPS,"snapshot":["db.alpha"]}
+    try:
+        DependencyIndex(graph_for(PATHS,malformed),GRANTS,CONTRACT)
+        raise AssertionError("cycle must be rejected")
+    except ValueError: pass
+    incomplete={**DEPS,"db.alpha":[],"db.beta":[]}
+    faulty=DependencyIndex(graph_for(PATHS,incomplete),GRANTS,CONTRACT)
+    false_survivors=faulty.decode(faulty.survivors(("snapshot",)))
+    assert false_survivors=={"A","B","C"} and not valid_reference(("snapshot",))
+    return index,{"single":singular,"compound":combination,
+            "omitted_shared_dependency":{"predicted":sorted(false_survivors),"independent_expected":[]},
+            "scenario_survivors":[{"failures":list(f),"eligible":sorted(valid_reference(f))}
+                                  for f in COMPOUND]}
+
+
+def greedy_control():
+    # This is a deliberately small set-cover counterexample, NOT a natural
+    # property of the public database. Each fault is one component failure;
+    # a path depends exactly on the complement of its survivor set.
+    faults=[f"f{i}" for i in range(1,7)]
+    covers={"X":{1,2,3,4},"Y":{1,2,5},"Z":{3,4,6}}
+    paths={p:{"contract":CONTRACT,"deps":[f"f{i}" for i in range(1,7) if i not in v]}
+           for p,v in covers.items()}
+    index=DependencyIndex(graph_for(paths,{f:[] for f in faults}),set(paths),CONTRACT)
+    scenarios=[(f,) for f in faults]
+    for i,f in enumerate(scenarios,1):
+        assert index.decode(index.survivors(f))=={p for p,c in covers.items() if i in c}
+    exact=index.cover(scenarios);greedy=index.greedy(scenarios)
+    assert exact["minima"]==[["Y","Z"]] and greedy==["X","Y","Z"]
+    return {"exact":exact,"greedy":greedy}
+
+
+def replay(db_path,index):
+    assert hashlib.sha256(Path(db_path).read_bytes()).hexdigest()==DB_SHA
+    db=connect(db_path)
+    try:
+        names=[n for n, in db.execute("SELECT state_name FROM state ORDER BY state_name")]
+        groups={n:(c,s,m) for n,c,s,m in db.execute(
+                    "SELECT state_name, COUNT(*), SUM(population), MAX(population) FROM city GROUP BY state_name")}
+        cases=[(n,metric,groups.get(n,(0,None,None))[i]) for n in names for i,metric in enumerate(METRICS)]
+    finally: db.close()
+    arms=[]
+    with TemporaryDirectory() as d:
+        folder=Path(d)
+        copies=[folder/"alpha.sqlite",folder/"beta.sqlite"]
+        for dst in copies:
+            shutil.copyfile(db_path,dst)
+            assert hashlib.sha256(dst.read_bytes()).hexdigest()==DB_SHA
+        # Independent local read-only connections, two files, common source.
+        alpha_sql,alpha_python,beta_python=connect(copies[0]),connect(copies[0]),connect(copies[1])
+        adapters={"A":(alpha_sql,read_sql),"B":(alpha_python,read_python),"C":(beta_python,read_python)}
+        try:
+            for chosen in (("A","B"),("A","C"),("A","B","C")):
+                counts=Counter()
+                scenarios=[]
+                for fault in COMPOUND:
+                    survivors=index.decode(index.survivors(fault)&index.mask(chosen))
+                    expected=set(chosen)&valid_reference(fault)
+                    assert survivors==expected
+                    # All fault labels known before selection; this is not
+                    # automatic detection, a live outage, or a retry test.
+                    path=sorted(survivors)[0] if survivors else None
+                    for state,metric,gold in cases:
+                        counts["requests"]+=1
+                        if path is None:
+                            counts["stopped_no_path"]+=1
+                            continue
+                        conn,fn=adapters[path]
+                        value=fn(conn,metric,state)
+                        assert value==gold,(chosen,fault,path,state,metric)
+                        counts["correct"]+=1
+                        counts["actual_reads"]+=1
+                    scenarios.append({"failures":list(fault),"chosen_path":path,
+                                      "correct":len(cases) if path else 0})
+                assert counts["requests"]==counts["correct"]+counts["stopped_no_path"]
+                arms.append({"selected":list(chosen),"counts":dict(counts),"scenario_results":scenarios})
+        finally:
+            for c in (alpha_sql,alpha_python,beta_python): c.close()
+        assert all(hashlib.sha256(p.read_bytes()).hexdigest()==DB_SHA for p in copies)
+    return {"case_count":len(cases),"arms":arms,"both_copies_unchanged":True}
+
+
+def scale():
+    # Candidate filtering alone at larger graph sizes; no claim of exact
+    # subset optimization at these sizes. Same output mask for both methods.
+    out=[]
+    for n in (64,512,4096):
+        rng=random.Random(123+n)
+        deps={f"c{i:03}":[] for i in range(128)}
+        keys=sorted(deps)
+        paths={f"p{i:05}":{"contract":CONTRACT if i%11 else "wrong",
+                           "deps":rng.sample(keys,8)} for i in range(n)}
+        grants={p for i,p in enumerate(paths) if i%13}
+        faults=[tuple(rng.sample(keys,1+i%2)) for i in range(256)]
+        t=perf_counter_ns(); index=DependencyIndex(graph_for(paths,deps),grants,CONTRACT)
+        build_ms=(perf_counter_ns()-t)/1e6
+        # Independent brute scan over original generated sets, not index postings.
+        refs=[(1<<i,set(paths[p]["deps"])) for i,p in enumerate(sorted(paths))
+              if p in grants and paths[p]["contract"]==CONTRACT]
+        def scan(f):
+            failure=set(f);mask=0
+            for b,d in refs:
+                if not failure&d: mask|=b
+            return mask
+        # Warm up, then alternate measurement order. Timings include output
+        # mask construction on both sides, but not candidate ID decoding.
+        assert [index.survivors(f) for f in faults]==[scan(f) for f in faults]
+        measured={"index":[],"scan":[]}
+        for repeat in range(9):
+            results={}
+            for name,fn in ([("index",index.survivors),("scan",scan)] if repeat%2==0
+                            else [("scan",scan),("index",index.survivors)]):
+                t=perf_counter_ns();results[name]=[fn(f) for f in faults]
+                measured[name].append((perf_counter_ns()-t)/1e6)
+            assert results["index"]==results["scan"]
+        index_ms=median(measured["index"]);scan_ms=median(measured["scan"])
+        out.append({"paths":n,"components":128,"scenarios":len(faults),
+                    "eligible_paths":len(refs),"matching_masks":len(faults),
+                    "build_ms":build_ms,"timing_repeats":9,"index_mask_median_ms":index_ms,"scan_mask_median_ms":scan_ms,
+                    "posting_payload_bytes":sum((v.bit_length()+7)//8 for v in index.postings.values())})
+    return out
+
+
+def run(db):
+    index,structure=fixture()
+    result={"fixed_topology":structure,"greedy_control":greedy_control(),
+            "database_replay":replay(db,index),"candidate_scale":scale()}
+    assert hashlib.sha256(Path(db).read_bytes()).hexdigest()==DB_SHA
+    return result
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--db",required=True)
+    print(json.dumps(run(p.parse_args().db),indent=2))

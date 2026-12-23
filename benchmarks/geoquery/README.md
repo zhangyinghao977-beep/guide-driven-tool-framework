@@ -91,6 +91,13 @@ See [Guide / knowledge / Tool factorial experiment](LAYER_FACTORIAL.md). It
 replays the existing questions under deliberate injected faults and uses a
 separate derived state-table cohort. No new blind-test score is claimed.
 
+## Separate registered-path recovery diagnostic
+
+See [Diagnosis versus actual recovery](PATH_RECOVERY.md) for 22 controlled
+conditions on the same public database, including shared-source failure and
+a successful status with an incorrect value. This is a separate derived
+structured-query cohort, not an increase in the original benchmark score.
+
 ## Attribution
 
 - Catherine Finegan-Dollak et al. (2018), [Improving Text-to-SQL Evaluation Methodology](https://aclanthology.org/P18-1033/).

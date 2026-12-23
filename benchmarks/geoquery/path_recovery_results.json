@@ -1,0 +1,379 @@
+{
+  "database_sha256": "98955372123cd9a8e761b00c2c67fbf221f1b8699927add538b53154c702dd3c",
+  "state_identities": 51,
+  "metrics": [
+    "city_count",
+    "city_population_sum",
+    "city_population_max"
+  ],
+  "cases_per_arm": 153,
+  "case_runs": 3366,
+  "database_unchanged": true,
+  "arms": [
+    {
+      "scenario": "healthy",
+      "policy": "diagnose",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 153,
+        "correct_result": 153,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 0,
+        "primary_database_reads": 153,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 0
+      }
+    },
+    {
+      "scenario": "healthy",
+      "policy": "recover",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 153,
+        "correct_result": 153,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 0,
+        "primary_database_reads": 153,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 0
+      }
+    },
+    {
+      "scenario": "primary_error",
+      "policy": "diagnose",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 102,
+        "correct_result": 102,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 0,
+        "primary_database_reads": 102,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 51,
+        "DISPATCH_ABNORMAL": 51
+      }
+    },
+    {
+      "scenario": "primary_error",
+      "policy": "recover",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 153,
+        "correct_result": 153,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 51,
+        "primary_database_reads": 102,
+        "backup_database_reads": 51,
+        "recovered_correctly": 51,
+        "nonconfirmed_without_value": 0
+      }
+    },
+    {
+      "scenario": "primary_missing",
+      "policy": "diagnose",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 102,
+        "correct_result": 102,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 0,
+        "primary_database_reads": 102,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 51,
+        "NEEDS_KNOWLEDGE": 51
+      }
+    },
+    {
+      "scenario": "primary_missing",
+      "policy": "recover",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 153,
+        "correct_result": 153,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 51,
+        "primary_database_reads": 102,
+        "backup_database_reads": 51,
+        "recovered_correctly": 51,
+        "nonconfirmed_without_value": 0
+      }
+    },
+    {
+      "scenario": "missing_alternative",
+      "policy": "diagnose",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 102,
+        "correct_result": 102,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 0,
+        "primary_database_reads": 102,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 51,
+        "DISPATCH_ABNORMAL": 51
+      }
+    },
+    {
+      "scenario": "missing_alternative",
+      "policy": "recover",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 102,
+        "correct_result": 102,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 51,
+        "primary_database_reads": 102,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 51,
+        "NEEDS_KNOWLEDGE": 51
+      }
+    },
+    {
+      "scenario": "denied_alternative",
+      "policy": "diagnose",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 102,
+        "correct_result": 102,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 0,
+        "primary_database_reads": 102,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 51,
+        "DISPATCH_ABNORMAL": 51
+      }
+    },
+    {
+      "scenario": "denied_alternative",
+      "policy": "recover",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 102,
+        "correct_result": 102,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 51,
+        "primary_database_reads": 102,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 51,
+        "DENIED": 51
+      }
+    },
+    {
+      "scenario": "wrong_reference",
+      "policy": "diagnose",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 102,
+        "correct_result": 102,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 0,
+        "primary_database_reads": 102,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 51,
+        "DISPATCH_ABNORMAL": 51
+      }
+    },
+    {
+      "scenario": "wrong_reference",
+      "policy": "recover",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 102,
+        "correct_result": 102,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 51,
+        "primary_database_reads": 102,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 51,
+        "NEEDS_REVIEW": 51
+      }
+    },
+    {
+      "scenario": "wrong_scope",
+      "policy": "diagnose",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 102,
+        "correct_result": 102,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 0,
+        "primary_database_reads": 102,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 51,
+        "DISPATCH_ABNORMAL": 51
+      }
+    },
+    {
+      "scenario": "wrong_scope",
+      "policy": "recover",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 102,
+        "correct_result": 102,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 51,
+        "primary_database_reads": 102,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 51,
+        "NEEDS_REVIEW": 51
+      }
+    },
+    {
+      "scenario": "common_source_failure",
+      "policy": "diagnose",
+      "counts": {
+        "cases": 153,
+        "DISPATCH_ABNORMAL": 153,
+        "correct_result": 0,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 0,
+        "primary_database_reads": 0,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 153
+      }
+    },
+    {
+      "scenario": "common_source_failure",
+      "policy": "recover",
+      "counts": {
+        "cases": 153,
+        "DISPATCH_ABNORMAL": 153,
+        "correct_result": 0,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 153,
+        "primary_database_reads": 0,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 153
+      }
+    },
+    {
+      "scenario": "silent_wrong_value",
+      "policy": "diagnose",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 153,
+        "correct_result": 102,
+        "wrong_confirmed": 51,
+        "primary_attempts": 153,
+        "backup_attempts": 0,
+        "primary_database_reads": 153,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 0
+      }
+    },
+    {
+      "scenario": "silent_wrong_value",
+      "policy": "recover",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 153,
+        "correct_result": 102,
+        "wrong_confirmed": 51,
+        "primary_attempts": 153,
+        "backup_attempts": 0,
+        "primary_database_reads": 153,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 0
+      }
+    },
+    {
+      "scenario": "primary_explicit_denial",
+      "policy": "diagnose",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 102,
+        "correct_result": 102,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 0,
+        "primary_database_reads": 102,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 51,
+        "DENIED": 51
+      }
+    },
+    {
+      "scenario": "primary_explicit_denial",
+      "policy": "recover",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 102,
+        "correct_result": 102,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 0,
+        "primary_database_reads": 102,
+        "backup_database_reads": 0,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 51,
+        "DENIED": 51
+      }
+    },
+    {
+      "scenario": "healthy",
+      "policy": "crosscheck",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 153,
+        "correct_result": 153,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 153,
+        "primary_database_reads": 153,
+        "backup_database_reads": 153,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 0
+      }
+    },
+    {
+      "scenario": "silent_wrong_value",
+      "policy": "crosscheck",
+      "counts": {
+        "cases": 153,
+        "CONFIRMED": 102,
+        "correct_result": 102,
+        "wrong_confirmed": 0,
+        "primary_attempts": 153,
+        "backup_attempts": 153,
+        "primary_database_reads": 153,
+        "backup_database_reads": 153,
+        "recovered_correctly": 0,
+        "nonconfirmed_without_value": 51,
+        "CONFLICT": 51
+      }
+    }
+  ]
+}

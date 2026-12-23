@@ -1,0 +1,308 @@
+{
+  "tables": 9000,
+  "fields": 54000,
+  "fk_edges": 6000,
+  "numpy_version": "2.3.5",
+  "fixtures": [
+    {
+      "density": 0.001,
+      "memberships_per_concept": 54,
+      "total_relations": 27648,
+      "concepts": 512,
+      "fields": 54000,
+      "unique_queries": 64,
+      "timing_repeats": 5,
+      "changed_concepts": 8,
+      "added_relations": 256,
+      "removed_relations": 256,
+      "queries_with_changed_results": 13,
+      "methods": {
+        "sparse_u32": {
+          "payload_bytes": 110592,
+          "reachable_representation_bytes": 172152,
+          "build_ms": 0.186895,
+          "rebuild_patched_ms": 0.108595,
+          "count_batch_median_ms": 0.223149,
+          "ids_batch_median_ms": 2.056988,
+          "patch_median_ms": 0.036756,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "symbol_bitmap": {
+          "payload_bytes": 3393153,
+          "reachable_representation_bytes": 3636636,
+          "build_ms": 5.019032,
+          "rebuild_patched_ms": 5.064652,
+          "count_batch_median_ms": 0.18427,
+          "ids_batch_median_ms": 4.68866,
+          "patch_median_ms": 0.077077,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "packed_matrix": {
+          "payload_bytes": 3456000,
+          "reachable_representation_bytes": 3456128,
+          "build_ms": 13.703228,
+          "rebuild_patched_ms": 4.162689,
+          "count_batch_median_ms": 0.96669,
+          "ids_batch_median_ms": 4.559974,
+          "patch_median_ms": 0.046631,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "dense_u8": {
+          "payload_bytes": 27648000,
+          "reachable_representation_bytes": 27648128,
+          "build_ms": 4.82637,
+          "rebuild_patched_ms": 4.60955,
+          "count_batch_median_ms": 0.581675,
+          "ids_batch_median_ms": 1.556106,
+          "patch_median_ms": 0.024207,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "dense_f32": {
+          "payload_bytes": 110592000,
+          "reachable_representation_bytes": 110592128,
+          "build_ms": 16.029815,
+          "rebuild_patched_ms": 10.756026,
+          "count_batch_median_ms": 3.279888,
+          "ids_batch_median_ms": 4.058571,
+          "patch_median_ms": 0.024897,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        }
+      }
+    },
+    {
+      "density": 0.01,
+      "memberships_per_concept": 540,
+      "total_relations": 276480,
+      "concepts": 512,
+      "fields": 54000,
+      "unique_queries": 64,
+      "timing_repeats": 5,
+      "changed_concepts": 8,
+      "added_relations": 256,
+      "removed_relations": 256,
+      "queries_with_changed_results": 13,
+      "methods": {
+        "sparse_u32": {
+          "payload_bytes": 1105920,
+          "reachable_representation_bytes": 1167480,
+          "build_ms": 0.378476,
+          "rebuild_patched_ms": 0.262178,
+          "count_batch_median_ms": 0.418367,
+          "ids_batch_median_ms": 2.949345,
+          "patch_median_ms": 0.05901,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "symbol_bitmap": {
+          "payload_bytes": 3449702,
+          "reachable_representation_bytes": 3696876,
+          "build_ms": 8.226771,
+          "rebuild_patched_ms": 8.537413,
+          "count_batch_median_ms": 0.183238,
+          "ids_batch_median_ms": 5.743634,
+          "patch_median_ms": 0.076666,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "packed_matrix": {
+          "payload_bytes": 3456000,
+          "reachable_representation_bytes": 3456128,
+          "build_ms": 6.595459,
+          "rebuild_patched_ms": 6.934064,
+          "count_batch_median_ms": 0.964086,
+          "ids_batch_median_ms": 5.525803,
+          "patch_median_ms": 0.047773,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "dense_u8": {
+          "payload_bytes": 27648000,
+          "reachable_representation_bytes": 27648128,
+          "build_ms": 5.090632,
+          "rebuild_patched_ms": 3.724994,
+          "count_batch_median_ms": 0.771043,
+          "ids_batch_median_ms": 1.986411,
+          "patch_median_ms": 0.024597,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "dense_f32": {
+          "payload_bytes": 110592000,
+          "reachable_representation_bytes": 110592128,
+          "build_ms": 23.25933,
+          "rebuild_patched_ms": 14.893398,
+          "count_batch_median_ms": 3.421363,
+          "ids_batch_median_ms": 5.220158,
+          "patch_median_ms": 0.024958,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        }
+      }
+    },
+    {
+      "density": 0.1,
+      "memberships_per_concept": 5400,
+      "total_relations": 2764800,
+      "concepts": 512,
+      "fields": 54000,
+      "unique_queries": 64,
+      "timing_repeats": 5,
+      "changed_concepts": 8,
+      "added_relations": 256,
+      "removed_relations": 256,
+      "queries_with_changed_results": 18,
+      "methods": {
+        "sparse_u32": {
+          "payload_bytes": 11059200,
+          "reachable_representation_bytes": 11120760,
+          "build_ms": 1.521169,
+          "rebuild_patched_ms": 1.586768,
+          "count_batch_median_ms": 5.532571,
+          "ids_batch_median_ms": 12.79691,
+          "patch_median_ms": 0.637724,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "symbol_bitmap": {
+          "payload_bytes": 3455609,
+          "reachable_representation_bytes": 3702808,
+          "build_ms": 13.776771,
+          "rebuild_patched_ms": 19.985545,
+          "count_batch_median_ms": 0.222076,
+          "ids_batch_median_ms": 9.13104,
+          "patch_median_ms": 0.077627,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "packed_matrix": {
+          "payload_bytes": 3456000,
+          "reachable_representation_bytes": 3456128,
+          "build_ms": 15.430801,
+          "rebuild_patched_ms": 14.048522,
+          "count_batch_median_ms": 1.054995,
+          "ids_batch_median_ms": 7.090496,
+          "patch_median_ms": 0.0466,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "dense_u8": {
+          "payload_bytes": 27648000,
+          "reachable_representation_bytes": 27648128,
+          "build_ms": 11.768626,
+          "rebuild_patched_ms": 11.181288,
+          "count_batch_median_ms": 0.713858,
+          "ids_batch_median_ms": 2.322129,
+          "patch_median_ms": 0.042805,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "dense_f32": {
+          "payload_bytes": 110592000,
+          "reachable_representation_bytes": 110592128,
+          "build_ms": 24.698217,
+          "rebuild_patched_ms": 31.158891,
+          "count_batch_median_ms": 3.327219,
+          "ids_batch_median_ms": 4.937272,
+          "patch_median_ms": 0.025288,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        }
+      }
+    },
+    {
+      "density": 0.5,
+      "memberships_per_concept": 27000,
+      "total_relations": 13824000,
+      "concepts": 512,
+      "fields": 54000,
+      "unique_queries": 64,
+      "timing_repeats": 5,
+      "changed_concepts": 8,
+      "added_relations": 256,
+      "removed_relations": 256,
+      "queries_with_changed_results": 17,
+      "methods": {
+        "sparse_u32": {
+          "payload_bytes": 55296000,
+          "reachable_representation_bytes": 55357560,
+          "build_ms": 5.126139,
+          "rebuild_patched_ms": 4.635885,
+          "count_batch_median_ms": 38.395847,
+          "ids_batch_median_ms": 48.153034,
+          "patch_median_ms": 3.938806,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "symbol_bitmap": {
+          "payload_bytes": 3455997,
+          "reachable_representation_bytes": 3702904,
+          "build_ms": 52.925196,
+          "rebuild_patched_ms": 49.919719,
+          "count_batch_median_ms": 0.174895,
+          "ids_batch_median_ms": 9.555561,
+          "patch_median_ms": 0.07859,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "packed_matrix": {
+          "payload_bytes": 3456000,
+          "reachable_representation_bytes": 3456128,
+          "build_ms": 50.007893,
+          "rebuild_patched_ms": 48.838776,
+          "count_batch_median_ms": 0.992448,
+          "ids_batch_median_ms": 9.443601,
+          "patch_median_ms": 0.047242,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "dense_u8": {
+          "payload_bytes": 27648000,
+          "reachable_representation_bytes": 27648128,
+          "build_ms": 46.053884,
+          "rebuild_patched_ms": 45.960462,
+          "count_batch_median_ms": 0.656097,
+          "ids_batch_median_ms": 1.876592,
+          "patch_median_ms": 0.024067,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        },
+        "dense_f32": {
+          "payload_bytes": 110592000,
+          "reachable_representation_bytes": 110592128,
+          "build_ms": 143.835925,
+          "rebuild_patched_ms": 50.269791,
+          "count_batch_median_ms": 3.280335,
+          "ids_batch_median_ms": 4.69188,
+          "patch_median_ms": 0.024758,
+          "exact_queries_before": 64,
+          "exact_queries_after": 64,
+          "all_rows_exact_before_after": 512
+        }
+      }
+    }
+  ]
+}

@@ -17,3 +17,7 @@ The same immutable fact IDs and 38 base posting relations (four axes: opened mon
 At 5M rows: initial base index build 6.61 s, dense posting payload 23.75 MB (not peak RSS). First month authorized result sets contain 74,470, 64,840, and 74,054 IDs in three frames respectively. Across twelve query scopes, switching opened to posted creates 1,149,898 membership differences (not distinct IDs). All 48 replay checks and 12 projected-month checks pass at each scale. Original source hash and every base posting object are unchanged; an unbounded NOT would admit 2,859,150 out-of-scope IDs in the largest case. Bounded NOT admits none.
 
 This tests reuse of **already registered axes**, not discovering new facts or indexing an unknown field. The 12 independent SQL scans are a simple correctness/materialization comparator, not an optimized database rebuild strategy. Timings exclude source generation and do not imply constant-time query execution, RAG speed, general knowledge-graph performance, or real workload throughput. The dense bitmap representation fits this low-cardinality synthetic fixture; sparse/high-cardinality data may need a different representation. Results should not be confused with schema-scale or table-count performance.
+
+## Separate matched relation matrix experiment
+
+[Symbolic and lossless vector/matrix representations at physical schema scale](RELATION_MATRIX_SCALE.md) compares five encodings of the same relation at four densities. Each density is an independent fixture, not an aggregation of prior tests.

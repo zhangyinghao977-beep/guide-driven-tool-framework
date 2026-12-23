@@ -53,6 +53,7 @@ separate optional dependencies and public model files.
 | [Item receipt reuse](ITEM_RECEIPT_REUSE.md) | Ten fictional checks across two actors; eight reused, two continued, local recheck on changed dependencies |
 | Receiving review | Combines category and conversion tools; verifies quantity; human review, not stock entry |
 | [GeoQuery public test set](../benchmarks/geoquery/README.md#first-pass-result) | 279 test questions: 56 confirmed, 55 result matches, 223 abstentions. All 55 matches were on query patterns represented in training; zero matches on held-out query patterns (0/109). Not a leaderboard score. |
+| [Layer fault isolation](../benchmarks/geoquery/LAYER_FACTORIAL.md) | Original 279 questions replayed under eight controlled conditions; separate 153-case state-table cohort; identical final outcomes can hide different faults |
 | Index maintenance | 279/279 complete rankings identical after incremental changes versus full reconstruction |
 | Physical schema scale | 9,000 synthetic SQLite tables, 54,000 fields, 1,200 correctly verified SQL queries |
 | Heterogeneous schema and relation reuse | Seven distinct synthetic layouts; 190 executed queries/replays match the fixture oracle; conflict rejection preserves old scenes |

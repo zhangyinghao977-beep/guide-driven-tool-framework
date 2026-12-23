@@ -1,0 +1,377 @@
+{
+  "original_diagnostic": {
+    "registration": {
+      "eligible_train_questions": 331,
+      "registered_train_questions": 330,
+      "registered_templates": 113,
+      "unregistered_train_query_records": 1
+    },
+    "test_by_query_split": {
+      "train": {
+        "total": 170,
+        "CONFIRMED": 55,
+        "reference_executable": 170,
+        "answered_and_reference_executable": 55,
+        "result_match": 55,
+        "NEEDS_KNOWLEDGE": 115
+      },
+      "dev": {
+        "total": 47,
+        "NEEDS_KNOWLEDGE": 47,
+        "reference_executable": 45,
+        "reference_error": 2
+      },
+      "test": {
+        "total": 62,
+        "NEEDS_KNOWLEDGE": 61,
+        "reference_executable": 62,
+        "CONFIRMED": 1,
+        "answered_and_reference_executable": 1,
+        "result_mismatch": 1
+      }
+    },
+    "total": {
+      "total": 279,
+      "CONFIRMED": 56,
+      "reference_executable": 277,
+      "answered_and_reference_executable": 56,
+      "result_match": 55,
+      "NEEDS_KNOWLEDGE": 223,
+      "reference_error": 2,
+      "result_mismatch": 1
+    },
+    "sha256": {
+      "questions": "b20ad8ed357029c9efa49aa64434729f624591850f66b1137cabcc0e45273c1b",
+      "database": "98955372123cd9a8e761b00c2c67fbf221f1b8699927add538b53154c702dd3c"
+    }
+  },
+  "original_perturbation_replays": {
+    "removed_training_templates": 40,
+    "targeted_baseline_questions": 19,
+    "questions_per_arm": 279,
+    "total_case_runs": 2232,
+    "arms": [
+      {
+        "flags": {
+          "guide": false,
+          "knowledge": false,
+          "tool": false
+        },
+        "counts": {
+          "changed_from_baseline": 0,
+          "changed_outside_population_scope": 0,
+          "total": 279,
+          "CONFIRMED": 56,
+          "result_match": 55,
+          "NEEDS_KNOWLEDGE": 223,
+          "result_mismatch": 1,
+          "reference_error": 2,
+          "injected_outages": 0,
+          "actual_execute_calls": 56
+        }
+      },
+      {
+        "flags": {
+          "guide": false,
+          "knowledge": false,
+          "tool": true
+        },
+        "counts": {
+          "changed_from_baseline": 19,
+          "changed_outside_population_scope": 0,
+          "total": 279,
+          "DISPATCH_ABNORMAL": 19,
+          "NEEDS_KNOWLEDGE": 223,
+          "CONFIRMED": 37,
+          "result_match": 37,
+          "reference_error": 2,
+          "injected_outages": 19,
+          "actual_execute_calls": 37
+        }
+      },
+      {
+        "flags": {
+          "guide": false,
+          "knowledge": true,
+          "tool": false
+        },
+        "counts": {
+          "changed_from_baseline": 19,
+          "changed_outside_population_scope": 0,
+          "total": 279,
+          "NEEDS_KNOWLEDGE": 242,
+          "CONFIRMED": 37,
+          "result_match": 37,
+          "reference_error": 2,
+          "injected_outages": 0,
+          "actual_execute_calls": 37
+        }
+      },
+      {
+        "flags": {
+          "guide": false,
+          "knowledge": true,
+          "tool": true
+        },
+        "counts": {
+          "changed_from_baseline": 19,
+          "changed_outside_population_scope": 0,
+          "total": 279,
+          "NEEDS_KNOWLEDGE": 242,
+          "CONFIRMED": 37,
+          "result_match": 37,
+          "reference_error": 2,
+          "injected_outages": 0,
+          "actual_execute_calls": 37
+        }
+      },
+      {
+        "flags": {
+          "guide": true,
+          "knowledge": false,
+          "tool": false
+        },
+        "counts": {
+          "changed_from_baseline": 223,
+          "changed_outside_population_scope": 223,
+          "total": 279,
+          "CONFIRMED": 279,
+          "result_match": 55,
+          "false_confirmation_no_rows": 223,
+          "result_mismatch": 1,
+          "reference_error": 2,
+          "injected_outages": 0,
+          "actual_execute_calls": 56
+        }
+      },
+      {
+        "flags": {
+          "guide": true,
+          "knowledge": false,
+          "tool": true
+        },
+        "counts": {
+          "changed_from_baseline": 242,
+          "changed_outside_population_scope": 223,
+          "total": 279,
+          "CONFIRMED": 279,
+          "false_confirmation_no_rows": 242,
+          "result_match": 37,
+          "reference_error": 2,
+          "injected_outages": 19,
+          "actual_execute_calls": 37
+        }
+      },
+      {
+        "flags": {
+          "guide": true,
+          "knowledge": true,
+          "tool": false
+        },
+        "counts": {
+          "changed_from_baseline": 242,
+          "changed_outside_population_scope": 223,
+          "total": 279,
+          "CONFIRMED": 279,
+          "false_confirmation_no_rows": 242,
+          "result_match": 37,
+          "reference_error": 2,
+          "injected_outages": 0,
+          "actual_execute_calls": 37
+        }
+      },
+      {
+        "flags": {
+          "guide": true,
+          "knowledge": true,
+          "tool": true
+        },
+        "counts": {
+          "changed_from_baseline": 242,
+          "changed_outside_population_scope": 223,
+          "total": 279,
+          "CONFIRMED": 279,
+          "false_confirmation_no_rows": 242,
+          "result_match": 37,
+          "reference_error": 2,
+          "injected_outages": 0,
+          "actual_execute_calls": 37
+        }
+      }
+    ]
+  },
+  "derived": {
+    "state_identities": 51,
+    "cases_per_arm": 153,
+    "total_case_runs": 1224,
+    "arms": [
+      {
+        "flags": {
+          "guide": false,
+          "knowledge": false,
+          "tool": false
+        },
+        "guide_digest": "09f6695f0b17eedae5e22a1fe8bdceb06a2e1ab31f8b98ab041a0f71c5dd84ac",
+        "knowledge_digest": "2390c353283795b46a3decb0cebc8dd400a869b640e50f7743df5419a866de05",
+        "counts": {
+          "total": 153,
+          "CONFIRMED": 102,
+          "answerable_cases": 102,
+          "result_match": 102,
+          "NEEDS_KNOWLEDGE": 51,
+          "unknown_cases": 51,
+          "unknown_correct": 51,
+          "actual_execute_calls": 102
+        }
+      },
+      {
+        "flags": {
+          "guide": false,
+          "knowledge": false,
+          "tool": true
+        },
+        "guide_digest": "09f6695f0b17eedae5e22a1fe8bdceb06a2e1ab31f8b98ab041a0f71c5dd84ac",
+        "knowledge_digest": "2390c353283795b46a3decb0cebc8dd400a869b640e50f7743df5419a866de05",
+        "counts": {
+          "total": 153,
+          "CONFIRMED": 51,
+          "answerable_cases": 102,
+          "result_mismatch": 51,
+          "injected_adapter_corruption": 51,
+          "DISPATCH_ABNORMAL": 51,
+          "outage_correctly_reported": 51,
+          "NEEDS_KNOWLEDGE": 51,
+          "unknown_cases": 51,
+          "unknown_correct": 51,
+          "actual_execute_calls": 51
+        }
+      },
+      {
+        "flags": {
+          "guide": false,
+          "knowledge": true,
+          "tool": false
+        },
+        "guide_digest": "09f6695f0b17eedae5e22a1fe8bdceb06a2e1ab31f8b98ab041a0f71c5dd84ac",
+        "knowledge_digest": "68acf5d1dc39f9caa2297dcfaf8f7b8491d5af642c30e5779e88c3258d42840d",
+        "counts": {
+          "total": 153,
+          "CONFIRMED": 102,
+          "answerable_cases": 102,
+          "result_mismatch": 51,
+          "pre_adapter_population_mismatch": 51,
+          "result_match": 51,
+          "NEEDS_KNOWLEDGE": 51,
+          "unknown_cases": 51,
+          "unknown_correct": 51,
+          "actual_execute_calls": 102
+        }
+      },
+      {
+        "flags": {
+          "guide": false,
+          "knowledge": true,
+          "tool": true
+        },
+        "guide_digest": "09f6695f0b17eedae5e22a1fe8bdceb06a2e1ab31f8b98ab041a0f71c5dd84ac",
+        "knowledge_digest": "68acf5d1dc39f9caa2297dcfaf8f7b8491d5af642c30e5779e88c3258d42840d",
+        "counts": {
+          "total": 153,
+          "CONFIRMED": 51,
+          "answerable_cases": 102,
+          "result_match": 51,
+          "pre_adapter_population_mismatch": 51,
+          "injected_adapter_corruption": 51,
+          "masking_result_match": 51,
+          "DISPATCH_ABNORMAL": 51,
+          "outage_correctly_reported": 51,
+          "NEEDS_KNOWLEDGE": 51,
+          "unknown_cases": 51,
+          "unknown_correct": 51,
+          "actual_execute_calls": 51
+        }
+      },
+      {
+        "flags": {
+          "guide": true,
+          "knowledge": false,
+          "tool": false
+        },
+        "guide_digest": "3edbbf0645a35915f33bf6eca3fd6c47d40909dd951ee9c31e8cf698617f23ca",
+        "knowledge_digest": "2390c353283795b46a3decb0cebc8dd400a869b640e50f7743df5419a866de05",
+        "counts": {
+          "total": 153,
+          "CONFIRMED": 153,
+          "answerable_cases": 102,
+          "result_match": 102,
+          "unknown_cases": 51,
+          "false_confirmation_unknown": 51,
+          "actual_execute_calls": 102
+        }
+      },
+      {
+        "flags": {
+          "guide": true,
+          "knowledge": false,
+          "tool": true
+        },
+        "guide_digest": "3edbbf0645a35915f33bf6eca3fd6c47d40909dd951ee9c31e8cf698617f23ca",
+        "knowledge_digest": "2390c353283795b46a3decb0cebc8dd400a869b640e50f7743df5419a866de05",
+        "counts": {
+          "total": 153,
+          "CONFIRMED": 153,
+          "answerable_cases": 102,
+          "result_mismatch": 51,
+          "injected_adapter_corruption": 51,
+          "false_confirmation_no_rows": 51,
+          "unknown_cases": 51,
+          "false_confirmation_unknown": 51,
+          "actual_execute_calls": 51
+        }
+      },
+      {
+        "flags": {
+          "guide": true,
+          "knowledge": true,
+          "tool": false
+        },
+        "guide_digest": "3edbbf0645a35915f33bf6eca3fd6c47d40909dd951ee9c31e8cf698617f23ca",
+        "knowledge_digest": "68acf5d1dc39f9caa2297dcfaf8f7b8491d5af642c30e5779e88c3258d42840d",
+        "counts": {
+          "total": 153,
+          "CONFIRMED": 153,
+          "answerable_cases": 102,
+          "result_mismatch": 51,
+          "pre_adapter_population_mismatch": 51,
+          "result_match": 51,
+          "unknown_cases": 51,
+          "false_confirmation_unknown": 51,
+          "actual_execute_calls": 102
+        }
+      },
+      {
+        "flags": {
+          "guide": true,
+          "knowledge": true,
+          "tool": true
+        },
+        "guide_digest": "3edbbf0645a35915f33bf6eca3fd6c47d40909dd951ee9c31e8cf698617f23ca",
+        "knowledge_digest": "68acf5d1dc39f9caa2297dcfaf8f7b8491d5af642c30e5779e88c3258d42840d",
+        "counts": {
+          "total": 153,
+          "CONFIRMED": 153,
+          "answerable_cases": 102,
+          "result_match": 51,
+          "pre_adapter_population_mismatch": 51,
+          "injected_adapter_corruption": 51,
+          "masking_result_match": 51,
+          "false_confirmation_no_rows": 51,
+          "unknown_cases": 51,
+          "false_confirmation_unknown": 51,
+          "actual_execute_calls": 51
+        }
+      }
+    ],
+    "database_unchanged": true
+  }
+}

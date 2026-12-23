@@ -85,6 +85,12 @@ It does not establish learning of unseen relations, the general adequacy of the
 permission system, database completeness, production performance, or automatic
 knowledge formation. The immutable long-term audit ledger remains future work.
 
+## Separate controlled layer diagnostic
+
+See [Guide / knowledge / Tool factorial experiment](LAYER_FACTORIAL.md). It
+replays the existing questions under deliberate injected faults and uses a
+separate derived state-table cohort. No new blind-test score is claimed.
+
 ## Attribution
 
 - Catherine Finegan-Dollak et al. (2018), [Improving Text-to-SQL Evaluation Methodology](https://aclanthology.org/P18-1033/).

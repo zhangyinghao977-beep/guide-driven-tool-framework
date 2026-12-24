@@ -1,0 +1,118 @@
+{
+  "raw_sources": 54000,
+  "groups": 27000,
+  "shards": 300,
+  "unique_vector_codes": 2696,
+  "encoded_csr_bytes": 1080004,
+  "vector_encode_ms": 194.08837599996787,
+  "scalar_overwrite_recoveries": 2696,
+  "coarse_pair_recoveries": 27000,
+  "scoped_revision_recoveries": 54000,
+  "unknown_revision_kept_both": 27000,
+  "old_build_ms": 774.7835349999832,
+  "combined_lookup_ms": 136.25563399995144,
+  "full_rebuild_ms": 703.301592999992,
+  "local_rebuild_ms": 5.460975000005419,
+  "rebuilt_shards": 3,
+  "rebuilt_sources": 540,
+  "unaffected_sources": 53460,
+  "local_vs_full_equal": 54000,
+  "old_view_unchanged": 54000,
+  "omitted_scope_mismatches": 180,
+  "raw_digest_unchanged": true,
+  "top5_tied_recall": 13480,
+  "exact_symbol_title_recall": 54000,
+  "vector_full_posting_recall": 54000,
+  "distinct_symbol_titles": 2700,
+  "full_rebuild_median_ms": 625.1697950000334,
+  "local_rebuild_median_ms": 4.590204999999514,
+  "full_rebuild_repeats_ms": [
+    703.301592999992,
+    709.8690309999824,
+    625.1697950000334,
+    574.0064830000051,
+    596.2684309999986
+  ],
+  "local_rebuild_repeats_ms": [
+    5.460975000005419,
+    4.590204999999514,
+    4.338688000018465,
+    4.753063000009661,
+    4.17006399999309
+  ],
+  "max_rss_mib": 329.1640625,
+  "sample": [
+    {
+      "group": 14,
+      "shard": 0,
+      "vector_key": "v:148254=1,558764=1",
+      "raw_sha": [
+        "efeea9bb49e6bbf957304bf136874e6a714409e99a079bb9e7b4020526114120",
+        "c868c74551d068e0e296ae39b1b37caaa43898d7a014b168b8cc7673c3a48304"
+      ],
+      "old_actions": [
+        "LOCATION_CANDIDATE",
+        "LOCATION_CANDIDATE"
+      ],
+      "new_actions": [
+        "STAGE_FOR_REVIEW",
+        "ELIGIBLE_TO_CONFIRM"
+      ],
+      "global_candidates": 20
+    },
+    {
+      "group": 9140,
+      "shard": 101,
+      "vector_key": "v:558764=1,1019518=1",
+      "raw_sha": [
+        "7ec3e2490f7f6e8328c21f874afd720d57f9d8f9d714a77c07122f900060f1fb",
+        "c0e67de03ffdc7a80d3214a20d2baa8bce84fb367b648efa3fb5d7ebb8204314"
+      ],
+      "old_actions": [
+        "LOCATION_CANDIDATE",
+        "LOCATION_CANDIDATE"
+      ],
+      "new_actions": [
+        "STAGE_FOR_REVIEW",
+        "ELIGIBLE_TO_CONFIRM"
+      ],
+      "global_candidates": 20
+    },
+    {
+      "group": 26973,
+      "shard": 299,
+      "vector_key": "v:9851=1,558764=1",
+      "raw_sha": [
+        "9cb24f55609d499aec79674d3119314b858c41dcac549bd12f86e0b6f86aa516",
+        "91ff42563f9486888bbe4ba7de9a0ee31bf55d228b008b429c80f6a39d566c17"
+      ],
+      "old_actions": [
+        "LOCATION_CANDIDATE",
+        "LOCATION_CANDIDATE"
+      ],
+      "new_actions": [
+        "STAGE_FOR_REVIEW",
+        "ELIGIBLE_TO_CONFIRM"
+      ],
+      "global_candidates": 20
+    },
+    {
+      "group": 167,
+      "shard": 1,
+      "vector_key": "v:558764=1,830752=1",
+      "raw_sha": [
+        "9b0d8b8d650d6015d6f50ac5bf7873d5f11528c827a7f3e11f4ad5b01db8d679",
+        "7e9b03e22e9c3f0fabe10a51bd1c80e3098f25e2836476d6ddbe8d79a63d26e3"
+      ],
+      "old_actions": [
+        "LOCATION_CANDIDATE",
+        "LOCATION_CANDIDATE"
+      ],
+      "new_actions": [
+        "LOCATION_CANDIDATE",
+        "LOCATION_CANDIDATE"
+      ],
+      "global_candidates": 20
+    }
+  ]
+}

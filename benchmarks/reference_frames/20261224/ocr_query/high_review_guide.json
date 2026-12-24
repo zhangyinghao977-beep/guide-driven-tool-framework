@@ -1,0 +1,86 @@
+{
+  "guide.invoice.main": {
+    "kind": "guide",
+    "includes": [
+      "guide.invoice.verify"
+    ],
+    "entry": "ocr",
+    "nodes": {
+      "ocr": {
+        "tool": "tool.ocr",
+        "next": {
+          "ready": "query",
+          "unclear": "review_ocr",
+          "fault": "abnormal"
+        }
+      },
+      "query": {
+        "tool": "tool.query",
+        "next": {
+          "unique": "compare",
+          "missing": "missing",
+          "ambiguous": "ambiguous",
+          "denied": "denied",
+          "fault": "abnormal",
+          "stale": "stale"
+        }
+      }
+    },
+    "terminals": {
+      "review_ocr": [
+        "OCR_REVIEW",
+        "manual_review"
+      ],
+      "missing": [
+        "NO_AUTHORIZED_RECORD",
+        "manual_review"
+      ],
+      "ambiguous": [
+        "AMBIGUOUS",
+        "manual_review"
+      ],
+      "denied": [
+        "DENIED",
+        null
+      ],
+      "abnormal": [
+        "DISPATCH_ABNORMAL",
+        "reconcile"
+      ],
+      "stale": [
+        "STALE",
+        "refresh"
+      ]
+    }
+  },
+  "guide.invoice.verify": {
+    "kind": "guide",
+    "includes": [],
+    "entry": "compare",
+    "nodes": {
+      "compare": {
+        "tool": "tool.compare",
+        "next": {
+          "low_match": "matched",
+          "high_match": "high_review",
+          "mismatch": "mismatch",
+          "stale": "stale"
+        }
+      }
+    },
+    "terminals": {
+      "matched": [
+        "MATCHED",
+        null
+      ],
+      "high_review": [
+        "HIGH_VALUE_REVIEW",
+        "manual_review"
+      ],
+      "mismatch": [
+        "AMOUNT_MISMATCH",
+        "manual_review"
+      ]
+    }
+  }
+}

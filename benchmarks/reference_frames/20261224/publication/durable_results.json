@@ -1,0 +1,308 @@
+{
+  "source_count": 54000,
+  "domain_count": 300,
+  "crashes_before_commit": 3,
+  "lost_ack_after_commit": 1,
+  "race_rounds": [
+    {
+      "round": 1,
+      "writers": [
+        {
+          "candidates": 120,
+          "commit_ms": 35.79472599994915,
+          "mode": "local",
+          "new_content_blocks": 1,
+          "prep_ms": 978.2359870000619,
+          "rebuilt_blocks": 1,
+          "release": "race0_a",
+          "status": "COMMITTED"
+        },
+        {
+          "preparation_ms": 978.9005489999454,
+          "status": "STALE"
+        }
+      ],
+      "head": "race0_a",
+      "counts": {
+        "raw": 54000,
+        "releases": 3,
+        "blocks": 302,
+        "release_blocks": 900,
+        "receipts": 2
+      }
+    },
+    {
+      "round": 2,
+      "writers": [
+        {
+          "preparation_ms": 1066.7243990000088,
+          "status": "STALE"
+        },
+        {
+          "candidates": 120,
+          "commit_ms": 35.88690100002623,
+          "mode": "local",
+          "new_content_blocks": 1,
+          "prep_ms": 1059.267261000059,
+          "rebuilt_blocks": 1,
+          "release": "race1_b",
+          "status": "COMMITTED"
+        }
+      ],
+      "head": "race1_b",
+      "counts": {
+        "raw": 54000,
+        "releases": 4,
+        "blocks": 303,
+        "release_blocks": 1200,
+        "receipts": 3
+      }
+    },
+    {
+      "round": 3,
+      "writers": [
+        {
+          "preparation_ms": 945.2503069999239,
+          "status": "STALE"
+        },
+        {
+          "candidates": 120,
+          "commit_ms": 47.00430600007621,
+          "mode": "local",
+          "new_content_blocks": 1,
+          "prep_ms": 942.3900530000537,
+          "rebuilt_blocks": 1,
+          "release": "race2_b",
+          "status": "COMMITTED"
+        }
+      ],
+      "head": "race2_b",
+      "counts": {
+        "raw": 54000,
+        "releases": 5,
+        "blocks": 304,
+        "release_blocks": 1500,
+        "receipts": 4
+      }
+    },
+    {
+      "round": 4,
+      "writers": [
+        {
+          "candidates": 120,
+          "commit_ms": 47.59518000003027,
+          "mode": "local",
+          "new_content_blocks": 1,
+          "prep_ms": 936.7588990000968,
+          "rebuilt_blocks": 1,
+          "release": "race3_a",
+          "status": "COMMITTED"
+        },
+        {
+          "preparation_ms": 939.3419369999947,
+          "status": "STALE"
+        }
+      ],
+      "head": "race3_a",
+      "counts": {
+        "raw": 54000,
+        "releases": 6,
+        "blocks": 305,
+        "release_blocks": 1800,
+        "receipts": 5
+      }
+    },
+    {
+      "round": 5,
+      "writers": [
+        {
+          "preparation_ms": 1128.7841319999643,
+          "status": "STALE"
+        },
+        {
+          "candidates": 120,
+          "commit_ms": 34.767298000019764,
+          "mode": "local",
+          "new_content_blocks": 1,
+          "prep_ms": 1140.2144850000013,
+          "rebuilt_blocks": 1,
+          "release": "race4_b",
+          "status": "COMMITTED"
+        }
+      ],
+      "head": "race4_b",
+      "counts": {
+        "raw": 54000,
+        "releases": 7,
+        "blocks": 306,
+        "release_blocks": 2100,
+        "receipts": 6
+      }
+    }
+  ],
+  "tests": [
+    {
+      "case": "after_blocks",
+      "outcome": "UNCOMMITTED_ROLLBACK",
+      "verified": {
+        "head": "v0",
+        "counts": {
+          "raw": 54000,
+          "releases": 1,
+          "blocks": 300,
+          "release_blocks": 300,
+          "receipts": 0
+        },
+        "history_verified": 1,
+        "recover_and_full_verify_ms": 1100.1005129999157,
+        "receipts_per_version": 54000
+      }
+    },
+    {
+      "case": "after_refs",
+      "outcome": "UNCOMMITTED_ROLLBACK",
+      "verified": {
+        "head": "v0",
+        "counts": {
+          "raw": 54000,
+          "releases": 1,
+          "blocks": 300,
+          "release_blocks": 300,
+          "receipts": 0
+        },
+        "history_verified": 1,
+        "recover_and_full_verify_ms": 1040.541984000015,
+        "receipts_per_version": 54000
+      }
+    },
+    {
+      "case": "after_head",
+      "outcome": "UNCOMMITTED_ROLLBACK",
+      "verified": {
+        "head": "v0",
+        "counts": {
+          "raw": 54000,
+          "releases": 1,
+          "blocks": 300,
+          "release_blocks": 300,
+          "receipts": 0
+        },
+        "history_verified": 1,
+        "recover_and_full_verify_ms": 1299.4430240000838,
+        "receipts_per_version": 54000
+      }
+    },
+    {
+      "case": "after_commit",
+      "outcome": "COMMITTED_REPLAY_NO_DUPLICATE",
+      "verified": {
+        "head": "lost",
+        "counts": {
+          "raw": 54000,
+          "releases": 2,
+          "blocks": 301,
+          "release_blocks": 600,
+          "receipts": 1
+        },
+        "history_verified": 1,
+        "recover_and_full_verify_ms": 1265.6355529999246,
+        "receipts_per_version": 54000
+      }
+    },
+    {
+      "case": "pinned_reader",
+      "outcome": "OLD_THEN_NEW",
+      "verified": {
+        "head": "reader_change",
+        "counts": {
+          "raw": 54000,
+          "releases": 8,
+          "blocks": 307,
+          "release_blocks": 2400,
+          "receipts": 7
+        },
+        "history_verified": 1,
+        "recover_and_full_verify_ms": 1289.469676000067,
+        "receipts_per_version": 54000
+      },
+      "writer": {
+        "candidates": 120,
+        "commit_ms": 44.906878000006145,
+        "mode": "local",
+        "new_content_blocks": 1,
+        "prep_ms": 896.5733999999657,
+        "rebuilt_blocks": 1,
+        "release": "reader_change",
+        "status": "COMMITTED"
+      }
+    },
+    {
+      "case": "global",
+      "writer": {
+        "candidates": 54000,
+        "commit_ms": 70.84624200001599,
+        "mode": "full",
+        "new_content_blocks": 1,
+        "prep_ms": 934.9746160000905,
+        "rebuilt_blocks": 300,
+        "release": "global",
+        "status": "COMMITTED"
+      },
+      "verified": {
+        "head": "global",
+        "counts": {
+          "raw": 54000,
+          "releases": 9,
+          "blocks": 308,
+          "release_blocks": 2700,
+          "receipts": 8
+        },
+        "history_verified": 1,
+        "recover_and_full_verify_ms": 1495.223022999994,
+        "receipts_per_version": 54000
+      }
+    },
+    {
+      "case": "revert_global",
+      "writer": {
+        "candidates": 54000,
+        "commit_ms": 71.32183199996689,
+        "mode": "full",
+        "new_content_blocks": 0,
+        "prep_ms": 939.4592940000166,
+        "rebuilt_blocks": 300,
+        "release": "revert_global",
+        "status": "COMMITTED"
+      },
+      "verified": {
+        "head": "revert_global",
+        "counts": {
+          "raw": 54000,
+          "releases": 10,
+          "blocks": 308,
+          "release_blocks": 3000,
+          "receipts": 9
+        },
+        "history_verified": 10,
+        "recover_and_full_verify_ms": 4853.952473999925,
+        "receipts_per_version": 54000
+      }
+    }
+  ],
+  "all_history": {
+    "head": "revert_global",
+    "counts": {
+      "raw": 54000,
+      "releases": 10,
+      "blocks": 308,
+      "release_blocks": 3000,
+      "receipts": 9
+    },
+    "history_verified": 10,
+    "recover_and_full_verify_ms": 4853.952473999925,
+    "receipts_per_version": 54000
+  },
+  "raw_update_rejected": true,
+  "database_bytes_after_checkpoint": 6172672,
+  "sqlite_version": "3.55.0"
+}

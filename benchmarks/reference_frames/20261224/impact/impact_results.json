@@ -1,0 +1,1273 @@
+{
+  "source_count": 54000,
+  "domain_count": 300,
+  "rule_count": 900,
+  "base_build_ms": 721.735338000002,
+  "unknown_scope_rejected": true,
+  "raw_and_old_unchanged": true,
+  "max_rss_mib": 134.72265625,
+  "results": [
+    {
+      "case": "edit_existing",
+      "changed_rule_count": 1,
+      "old_reverse_only": 45,
+      "old_reverse_missed": 0,
+      "scope_candidates": 60,
+      "precedence_candidates": 45,
+      "writes": 45,
+      "action_changes": 30,
+      "summary_writes": 1,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 68.03472900000429,
+      "local_median_ms": 0.9230440000180806,
+      "full_times_ms": [
+        72.51020699999344,
+        76.48786799998675,
+        66.5625030000001,
+        68.03472900000429,
+        65.00221299998543
+      ],
+      "local_times_ms": [
+        0.8211909999999989,
+        0.9230440000180806,
+        0.9260479999966265,
+        1.0662980000120115,
+        0.775973000003205
+      ],
+      "samples": [
+        {
+          "source": "source:042:A:north:unknown:2",
+          "facts": [
+            42,
+            "A",
+            "north",
+            "unknown"
+          ],
+          "before": [
+            "special:42",
+            1,
+            "WAIT"
+          ],
+          "after": [
+            "special:42",
+            2,
+            "WAIT"
+          ]
+        },
+        {
+          "source": "source:042:A:south:yes:0",
+          "facts": [
+            42,
+            "A",
+            "south",
+            "yes"
+          ],
+          "before": [
+            "special:42",
+            1,
+            "CONFIRMABLE"
+          ],
+          "after": [
+            "special:42",
+            2,
+            "REVIEW"
+          ]
+        },
+        {
+          "source": "source:042:A:west:no:1",
+          "facts": [
+            42,
+            "A",
+            "west",
+            "no"
+          ],
+          "before": [
+            "special:42",
+            1,
+            "CONFIRMABLE"
+          ],
+          "after": [
+            "special:42",
+            2,
+            "REVIEW"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "new_rule",
+      "changed_rule_count": 1,
+      "old_reverse_only": 0,
+      "old_reverse_missed": 45,
+      "scope_candidates": 60,
+      "precedence_candidates": 45,
+      "writes": 45,
+      "action_changes": 30,
+      "summary_writes": 1,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 70.68996900000002,
+      "local_median_ms": 0.8859280000024228,
+      "full_times_ms": [
+        71.02344900002322,
+        68.44862900001658,
+        70.68996900000002,
+        71.66493200000446,
+        67.9340079999804
+      ],
+      "local_times_ms": [
+        0.8426830000018981,
+        1.0828630000219164,
+        1.0953420000134884,
+        0.8859280000024228,
+        0.8283409999876312
+      ],
+      "samples": [
+        {
+          "source": "source:042:C:north:unknown:2",
+          "facts": [
+            42,
+            "C",
+            "north",
+            "unknown"
+          ],
+          "before": [
+            "base:42",
+            1,
+            "WAIT"
+          ],
+          "after": [
+            "new:42",
+            1,
+            "WAIT"
+          ]
+        },
+        {
+          "source": "source:042:C:south:yes:0",
+          "facts": [
+            42,
+            "C",
+            "south",
+            "yes"
+          ],
+          "before": [
+            "base:42",
+            1,
+            "REVIEW"
+          ],
+          "after": [
+            "new:42",
+            1,
+            "CONFIRMABLE"
+          ]
+        },
+        {
+          "source": "source:042:C:west:no:1",
+          "facts": [
+            42,
+            "C",
+            "west",
+            "no"
+          ],
+          "before": [
+            "base:42",
+            1,
+            "REVIEW"
+          ],
+          "after": [
+            "new:42",
+            1,
+            "CONFIRMABLE"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "expand_scope_and_priority",
+      "changed_rule_count": 1,
+      "old_reverse_only": 45,
+      "old_reverse_missed": 315,
+      "scope_candidates": 360,
+      "precedence_candidates": 360,
+      "writes": 360,
+      "action_changes": 150,
+      "summary_writes": 3,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 67.01983799999311,
+      "local_median_ms": 1.332286999996768,
+      "full_times_ms": [
+        67.2406090000095,
+        67.01983799999311,
+        74.67923900000528,
+        63.36785299998837,
+        62.99213099998724
+      ],
+      "local_times_ms": [
+        1.2742300000070372,
+        1.4921359999959805,
+        1.3112649999982295,
+        1.332286999996768,
+        1.4984759999947528
+      ],
+      "samples": [
+        {
+          "source": "source:042:A:west:yes:3",
+          "facts": [
+            42,
+            "A",
+            "west",
+            "yes"
+          ],
+          "before": [
+            "special:42",
+            1,
+            "CONFIRMABLE"
+          ],
+          "after": [
+            "special:42",
+            2,
+            "CONFIRMABLE"
+          ]
+        },
+        {
+          "source": "source:043:B:north:unknown:1",
+          "facts": [
+            43,
+            "B",
+            "north",
+            "unknown"
+          ],
+          "before": [
+            "base:43",
+            1,
+            "WAIT"
+          ],
+          "after": [
+            "special:42",
+            2,
+            "WAIT"
+          ]
+        },
+        {
+          "source": "source:044:A:east:yes:2",
+          "facts": [
+            44,
+            "A",
+            "east",
+            "yes"
+          ],
+          "before": [
+            "override:44",
+            1,
+            "HOLD"
+          ],
+          "after": [
+            "special:42",
+            2,
+            "CONFIRMABLE"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "delete_rule",
+      "changed_rule_count": 1,
+      "old_reverse_only": 45,
+      "old_reverse_missed": 0,
+      "scope_candidates": 45,
+      "precedence_candidates": 45,
+      "writes": 45,
+      "action_changes": 30,
+      "summary_writes": 1,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 63.783586999988984,
+      "local_median_ms": 0.8146309999972345,
+      "full_times_ms": [
+        74.65264900000079,
+        63.35346199998071,
+        63.783586999988984,
+        71.0426790000156,
+        60.00518300001545
+      ],
+      "local_times_ms": [
+        0.7035149999978785,
+        1.3277500000015152,
+        2.5015700000210472,
+        0.7631040000148914,
+        0.8146309999972345
+      ],
+      "samples": [
+        {
+          "source": "source:042:A:east:unknown:2",
+          "facts": [
+            42,
+            "A",
+            "east",
+            "unknown"
+          ],
+          "before": [
+            "override:42",
+            1,
+            "WAIT"
+          ],
+          "after": [
+            "special:42",
+            1,
+            "WAIT"
+          ]
+        },
+        {
+          "source": "source:042:B:east:yes:0",
+          "facts": [
+            42,
+            "B",
+            "east",
+            "yes"
+          ],
+          "before": [
+            "override:42",
+            1,
+            "HOLD"
+          ],
+          "after": [
+            "base:42",
+            1,
+            "REVIEW"
+          ]
+        },
+        {
+          "source": "source:042:C:east:no:1",
+          "facts": [
+            42,
+            "C",
+            "east",
+            "no"
+          ],
+          "before": [
+            "override:42",
+            1,
+            "HOLD"
+          ],
+          "after": [
+            "base:42",
+            1,
+            "REVIEW"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "shadowed_insertion",
+      "changed_rule_count": 1,
+      "old_reverse_only": 0,
+      "old_reverse_missed": 0,
+      "scope_candidates": 60,
+      "precedence_candidates": 0,
+      "writes": 0,
+      "action_changes": 0,
+      "summary_writes": 0,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 72.55951099998015,
+      "local_median_ms": 0.9334500000193202,
+      "full_times_ms": [
+        74.64705600000343,
+        72.55951099998015,
+        75.59678399999825,
+        71.37112099999854,
+        71.73013800002082
+      ],
+      "local_times_ms": [
+        1.1070789999791941,
+        0.7910150000043359,
+        0.9536000000025524,
+        0.9334500000193202,
+        0.820099999998547
+      ],
+      "samples": []
+    },
+    {
+      "case": "mixed_publish",
+      "changed_rule_count": 3,
+      "old_reverse_only": 90,
+      "old_reverse_missed": 210,
+      "scope_candidates": 315,
+      "precedence_candidates": 300,
+      "writes": 300,
+      "action_changes": 140,
+      "summary_writes": 3,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 68.30625599999962,
+      "local_median_ms": 1.4469890000157193,
+      "full_times_ms": [
+        69.42457200000263,
+        68.2203970000046,
+        68.30625599999962,
+        65.37171799999442,
+        69.46254900000781
+      ],
+      "local_times_ms": [
+        1.4108649999968748,
+        1.4667279999969196,
+        1.4469890000157193,
+        1.612356999999065,
+        1.2973949999945944
+      ],
+      "samples": [
+        {
+          "source": "source:042:A:west:yes:3",
+          "facts": [
+            42,
+            "A",
+            "west",
+            "yes"
+          ],
+          "before": [
+            "special:42",
+            1,
+            "CONFIRMABLE"
+          ],
+          "after": [
+            "special:42",
+            2,
+            "CONFIRMABLE"
+          ]
+        },
+        {
+          "source": "source:043:C:east:unknown:1",
+          "facts": [
+            43,
+            "C",
+            "east",
+            "unknown"
+          ],
+          "before": [
+            "override:43",
+            1,
+            "WAIT"
+          ],
+          "after": [
+            "special:42",
+            2,
+            "WAIT"
+          ]
+        },
+        {
+          "source": "source:043:C:west:yes:2",
+          "facts": [
+            43,
+            "C",
+            "west",
+            "yes"
+          ],
+          "before": [
+            "base:43",
+            1,
+            "REVIEW"
+          ],
+          "after": [
+            "special:42",
+            2,
+            "CONFIRMABLE"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "global_highest",
+      "changed_rule_count": 1,
+      "old_reverse_only": 0,
+      "old_reverse_missed": 54000,
+      "scope_candidates": 54000,
+      "precedence_candidates": 54000,
+      "writes": 54000,
+      "action_changes": 27000,
+      "summary_writes": 300,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 54.238128999998025,
+      "local_median_ms": 140.80670900000314,
+      "full_times_ms": [
+        55.77761699998973,
+        75.18895199999065,
+        54.238128999998025,
+        54.21910100000105,
+        52.898501000015585
+      ],
+      "local_times_ms": [
+        142.12156900001105,
+        140.80670900000314,
+        130.01838799999632,
+        140.36720400000036,
+        186.7838759999927
+      ],
+      "samples": [
+        {
+          "source": "source:041:C:east:no:4",
+          "facts": [
+            41,
+            "C",
+            "east",
+            "no"
+          ],
+          "before": [
+            "override:41",
+            1,
+            "HOLD"
+          ],
+          "after": [
+            "global",
+            1,
+            "HOLD"
+          ]
+        },
+        {
+          "source": "source:142:C:west:unknown:4",
+          "facts": [
+            142,
+            "C",
+            "west",
+            "unknown"
+          ],
+          "before": [
+            "base:142",
+            1,
+            "WAIT"
+          ],
+          "after": [
+            "global",
+            1,
+            "WAIT"
+          ]
+        },
+        {
+          "source": "source:276:A:north:yes:1",
+          "facts": [
+            276,
+            "A",
+            "north",
+            "yes"
+          ],
+          "before": [
+            "special:276",
+            1,
+            "CONFIRMABLE"
+          ],
+          "after": [
+            "global",
+            1,
+            "HOLD"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "scope_sweep_1",
+      "changed_rule_count": 1,
+      "old_reverse_only": 0,
+      "old_reverse_missed": 180,
+      "scope_candidates": 180,
+      "precedence_candidates": 180,
+      "writes": 180,
+      "action_changes": 90,
+      "summary_writes": 1,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 71.52755399999933,
+      "local_median_ms": 1.0721369999941999,
+      "full_times_ms": [
+        74.82621900001618,
+        78.21857400000454,
+        71.52755399999933,
+        67.97562100001642,
+        69.2630089999966
+      ],
+      "local_times_ms": [
+        1.976522000006753,
+        0.9925380000197492,
+        1.2014910000175405,
+        0.9929480000039348,
+        1.0721369999941999
+      ],
+      "samples": [
+        {
+          "source": "source:000:A:north:yes:4",
+          "facts": [
+            0,
+            "A",
+            "north",
+            "yes"
+          ],
+          "before": [
+            "special:0",
+            1,
+            "CONFIRMABLE"
+          ],
+          "after": [
+            "sweep:1",
+            1,
+            "HOLD"
+          ]
+        },
+        {
+          "source": "source:000:B:south:yes:0",
+          "facts": [
+            0,
+            "B",
+            "south",
+            "yes"
+          ],
+          "before": [
+            "base:0",
+            1,
+            "REVIEW"
+          ],
+          "after": [
+            "sweep:1",
+            1,
+            "HOLD"
+          ]
+        },
+        {
+          "source": "source:000:C:east:unknown:1",
+          "facts": [
+            0,
+            "C",
+            "east",
+            "unknown"
+          ],
+          "before": [
+            "override:0",
+            1,
+            "WAIT"
+          ],
+          "after": [
+            "sweep:1",
+            1,
+            "WAIT"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "scope_sweep_3",
+      "changed_rule_count": 1,
+      "old_reverse_only": 0,
+      "old_reverse_missed": 540,
+      "scope_candidates": 540,
+      "precedence_candidates": 540,
+      "writes": 540,
+      "action_changes": 270,
+      "summary_writes": 3,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 74.54909800000564,
+      "local_median_ms": 2.0439039999757824,
+      "full_times_ms": [
+        71.05388400000834,
+        89.42238299999872,
+        75.16828100000339,
+        71.52125499999329,
+        74.54909800000564
+      ],
+      "local_times_ms": [
+        1.656743000012284,
+        2.995942000012519,
+        2.0439039999757824,
+        2.258495000006633,
+        1.9732979999957934
+      ],
+      "samples": [
+        {
+          "source": "source:000:B:west:yes:2",
+          "facts": [
+            0,
+            "B",
+            "west",
+            "yes"
+          ],
+          "before": [
+            "base:0",
+            1,
+            "REVIEW"
+          ],
+          "after": [
+            "sweep:3",
+            1,
+            "HOLD"
+          ]
+        },
+        {
+          "source": "source:002:A:south:yes:2",
+          "facts": [
+            2,
+            "A",
+            "south",
+            "yes"
+          ],
+          "before": [
+            "special:2",
+            1,
+            "CONFIRMABLE"
+          ],
+          "after": [
+            "sweep:3",
+            1,
+            "HOLD"
+          ]
+        },
+        {
+          "source": "source:002:C:north:yes:0",
+          "facts": [
+            2,
+            "C",
+            "north",
+            "yes"
+          ],
+          "before": [
+            "base:2",
+            1,
+            "REVIEW"
+          ],
+          "after": [
+            "sweep:3",
+            1,
+            "HOLD"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "scope_sweep_10",
+      "changed_rule_count": 1,
+      "old_reverse_only": 0,
+      "old_reverse_missed": 1800,
+      "scope_candidates": 1800,
+      "precedence_candidates": 1800,
+      "writes": 1800,
+      "action_changes": 900,
+      "summary_writes": 10,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 74.57326900001249,
+      "local_median_ms": 4.925683000010395,
+      "full_times_ms": [
+        73.86940600000003,
+        74.57326900001249,
+        77.19833400000198,
+        81.27455500002156,
+        74.41966899997965
+      ],
+      "local_times_ms": [
+        5.872302000000218,
+        4.419784999981857,
+        5.275578000009773,
+        4.925683000010395,
+        4.22135700000581
+      ],
+      "samples": [
+        {
+          "source": "source:001:A:west:unknown:4",
+          "facts": [
+            1,
+            "A",
+            "west",
+            "unknown"
+          ],
+          "before": [
+            "special:1",
+            1,
+            "WAIT"
+          ],
+          "after": [
+            "sweep:10",
+            1,
+            "WAIT"
+          ]
+        },
+        {
+          "source": "source:004:B:north:unknown:4",
+          "facts": [
+            4,
+            "B",
+            "north",
+            "unknown"
+          ],
+          "before": [
+            "base:4",
+            1,
+            "WAIT"
+          ],
+          "after": [
+            "sweep:10",
+            1,
+            "WAIT"
+          ]
+        },
+        {
+          "source": "source:009:C:east:yes:3",
+          "facts": [
+            9,
+            "C",
+            "east",
+            "yes"
+          ],
+          "before": [
+            "override:9",
+            1,
+            "HOLD"
+          ],
+          "after": [
+            "sweep:10",
+            1,
+            "HOLD"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "scope_sweep_30",
+      "changed_rule_count": 1,
+      "old_reverse_only": 0,
+      "old_reverse_missed": 5400,
+      "scope_candidates": 5400,
+      "precedence_candidates": 5400,
+      "writes": 5400,
+      "action_changes": 2700,
+      "summary_writes": 30,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 72.40036400000349,
+      "local_median_ms": 14.018472000003612,
+      "full_times_ms": [
+        76.0709850000012,
+        71.40357900001959,
+        70.75164200000472,
+        72.40036400000349,
+        78.92026600001145
+      ],
+      "local_times_ms": [
+        14.018472000003612,
+        15.137679999980946,
+        12.668098000006012,
+        13.998952999997982,
+        26.05220099999883
+      ],
+      "samples": [
+        {
+          "source": "source:005:A:south:unknown:3",
+          "facts": [
+            5,
+            "A",
+            "south",
+            "unknown"
+          ],
+          "before": [
+            "special:5",
+            1,
+            "WAIT"
+          ],
+          "after": [
+            "sweep:30",
+            1,
+            "WAIT"
+          ]
+        },
+        {
+          "source": "source:017:C:south:unknown:1",
+          "facts": [
+            17,
+            "C",
+            "south",
+            "unknown"
+          ],
+          "before": [
+            "base:17",
+            1,
+            "WAIT"
+          ],
+          "after": [
+            "sweep:30",
+            1,
+            "WAIT"
+          ]
+        },
+        {
+          "source": "source:022:B:north:unknown:4",
+          "facts": [
+            22,
+            "B",
+            "north",
+            "unknown"
+          ],
+          "before": [
+            "base:22",
+            1,
+            "WAIT"
+          ],
+          "after": [
+            "sweep:30",
+            1,
+            "WAIT"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "scope_sweep_90",
+      "changed_rule_count": 1,
+      "old_reverse_only": 0,
+      "old_reverse_missed": 16200,
+      "scope_candidates": 16200,
+      "precedence_candidates": 16200,
+      "writes": 16200,
+      "action_changes": 8100,
+      "summary_writes": 90,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 77.32173899998429,
+      "local_median_ms": 43.73176000001422,
+      "full_times_ms": [
+        70.58965499999204,
+        79.88345999999069,
+        77.32173899998429,
+        69.74862800001347,
+        77.88002500001312
+      ],
+      "local_times_ms": [
+        43.73176000001422,
+        49.5766720000006,
+        43.37894200000392,
+        42.055238000017425,
+        47.463885000013306
+      ],
+      "samples": [
+        {
+          "source": "source:010:B:north:no:1",
+          "facts": [
+            10,
+            "B",
+            "north",
+            "no"
+          ],
+          "before": [
+            "base:10",
+            1,
+            "REVIEW"
+          ],
+          "after": [
+            "sweep:90",
+            1,
+            "HOLD"
+          ]
+        },
+        {
+          "source": "source:087:B:east:yes:2",
+          "facts": [
+            87,
+            "B",
+            "east",
+            "yes"
+          ],
+          "before": [
+            "override:87",
+            1,
+            "HOLD"
+          ],
+          "after": [
+            "sweep:90",
+            1,
+            "HOLD"
+          ]
+        },
+        {
+          "source": "source:035:C:east:yes:3",
+          "facts": [
+            35,
+            "C",
+            "east",
+            "yes"
+          ],
+          "before": [
+            "override:35",
+            1,
+            "HOLD"
+          ],
+          "after": [
+            "sweep:90",
+            1,
+            "HOLD"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "scope_sweep_150",
+      "changed_rule_count": 1,
+      "old_reverse_only": 0,
+      "old_reverse_missed": 27000,
+      "scope_candidates": 27000,
+      "precedence_candidates": 27000,
+      "writes": 27000,
+      "action_changes": 13500,
+      "summary_writes": 150,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 79.60344999997915,
+      "local_median_ms": 94.84176000000843,
+      "full_times_ms": [
+        86.06215000000361,
+        97.63807299998462,
+        68.90085800000634,
+        77.49130400000581,
+        79.60344999997915
+      ],
+      "local_times_ms": [
+        83.66271499997424,
+        94.84176000000843,
+        81.97321099999044,
+        95.12388400000305,
+        105.19613200000322
+      ],
+      "samples": [
+        {
+          "source": "source:020:C:south:no:2",
+          "facts": [
+            20,
+            "C",
+            "south",
+            "no"
+          ],
+          "before": [
+            "base:20",
+            1,
+            "REVIEW"
+          ],
+          "after": [
+            "sweep:150",
+            1,
+            "HOLD"
+          ]
+        },
+        {
+          "source": "source:071:B:north:yes:2",
+          "facts": [
+            71,
+            "B",
+            "north",
+            "yes"
+          ],
+          "before": [
+            "base:71",
+            1,
+            "REVIEW"
+          ],
+          "after": [
+            "sweep:150",
+            1,
+            "HOLD"
+          ]
+        },
+        {
+          "source": "source:138:A:east:yes:3",
+          "facts": [
+            138,
+            "A",
+            "east",
+            "yes"
+          ],
+          "before": [
+            "override:138",
+            1,
+            "HOLD"
+          ],
+          "after": [
+            "sweep:150",
+            1,
+            "HOLD"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "scope_sweep_225",
+      "changed_rule_count": 1,
+      "old_reverse_only": 0,
+      "old_reverse_missed": 40500,
+      "scope_candidates": 40500,
+      "precedence_candidates": 40500,
+      "writes": 40500,
+      "action_changes": 20250,
+      "summary_writes": 225,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 97.93455599998424,
+      "local_median_ms": 158.46336900000324,
+      "full_times_ms": [
+        115.455795999992,
+        97.5701289999904,
+        97.93455599998424,
+        90.44200200000319,
+        104.07725499999287
+      ],
+      "local_times_ms": [
+        174.2902670000035,
+        175.93139699999938,
+        152.22181900000464,
+        158.46336900000324,
+        140.8758630000193
+      ],
+      "samples": [
+        {
+          "source": "source:041:C:east:no:4",
+          "facts": [
+            41,
+            "C",
+            "east",
+            "no"
+          ],
+          "before": [
+            "override:41",
+            1,
+            "HOLD"
+          ],
+          "after": [
+            "sweep:225",
+            1,
+            "HOLD"
+          ]
+        },
+        {
+          "source": "source:142:C:west:unknown:4",
+          "facts": [
+            142,
+            "C",
+            "west",
+            "unknown"
+          ],
+          "before": [
+            "base:142",
+            1,
+            "WAIT"
+          ],
+          "after": [
+            "sweep:225",
+            1,
+            "WAIT"
+          ]
+        },
+        {
+          "source": "source:179:C:north:no:0",
+          "facts": [
+            179,
+            "C",
+            "north",
+            "no"
+          ],
+          "before": [
+            "base:179",
+            1,
+            "REVIEW"
+          ],
+          "after": [
+            "sweep:225",
+            1,
+            "HOLD"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "scope_sweep_300",
+      "changed_rule_count": 1,
+      "old_reverse_only": 0,
+      "old_reverse_missed": 54000,
+      "scope_candidates": 54000,
+      "precedence_candidates": 54000,
+      "writes": 54000,
+      "action_changes": 27000,
+      "summary_writes": 300,
+      "all_receipts_equal": 54000,
+      "all_summaries_equal": 300,
+      "full_median_ms": 100.86314600002311,
+      "local_median_ms": 202.79633700002364,
+      "full_times_ms": [
+        107.91155399999752,
+        99.03102900000249,
+        107.46188000001666,
+        98.65698900000552,
+        100.86314600002311
+      ],
+      "local_times_ms": [
+        220.6172209999977,
+        196.3811239999984,
+        203.7974479999889,
+        202.79633700002364,
+        195.66753500001255
+      ],
+      "samples": [
+        {
+          "source": "source:041:C:east:no:4",
+          "facts": [
+            41,
+            "C",
+            "east",
+            "no"
+          ],
+          "before": [
+            "override:41",
+            1,
+            "HOLD"
+          ],
+          "after": [
+            "sweep:300",
+            1,
+            "HOLD"
+          ]
+        },
+        {
+          "source": "source:142:C:west:unknown:4",
+          "facts": [
+            142,
+            "C",
+            "west",
+            "unknown"
+          ],
+          "before": [
+            "base:142",
+            1,
+            "WAIT"
+          ],
+          "after": [
+            "sweep:300",
+            1,
+            "WAIT"
+          ]
+        },
+        {
+          "source": "source:276:A:north:yes:1",
+          "facts": [
+            276,
+            "A",
+            "north",
+            "yes"
+          ],
+          "before": [
+            "special:276",
+            1,
+            "CONFIRMABLE"
+          ],
+          "after": [
+            "sweep:300",
+            1,
+            "HOLD"
+          ]
+        }
+      ]
+    }
+  ]
+}

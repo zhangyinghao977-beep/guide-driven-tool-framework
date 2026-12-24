@@ -1,6 +1,6 @@
 # English technical checklist and roadmap
 
-Guide-Driven Tool Framework | 2026-12-22 | Research prototype
+Guide-Driven Tool Framework | 2026-12-24 | Research prototype
 
 ## 1. What the framework is
 
@@ -29,8 +29,9 @@ authority merely because a reasoning actor proposes an operation.
   question IDs, pinned publication snapshot, and independent grants.
 - [x] Audit and receipt separation. Missing receipts do not establish success;
   invalid publication retains the prior working snapshot.
-- [ ] Durable Git-style DLC knowledge governance, scoped branch ownership,
-  review and conflict-checked merge publication. Design only.
+- [x] Isolated durable publication and scoped DLC branch merge experiments with
+  conflict checks and historical replay.
+- [ ] Integrate lifecycle and production authorization into the generic runtime.
 
 ## 2. Reproducible demonstrations and evidence
 
@@ -58,6 +59,7 @@ separate optional dependencies and public model files.
 | [Dependency-cover diagnostic](../benchmarks/geoquery/DEPENDENCY_COVER.md) | Exact small-topology cover, 5,967 repeated read-only requests, independent 4,096-path synthetic candidate filtering; no general large-scale optimality claim |
 | [Candidate intent](../benchmarks/geoquery/CANDIDATE_INTENT.md) | 183 distinct scoped inputs with two task contracts; actual MiniLM and symbolic retrieval, exact candidate identity and clarification checked separately |
 | [Exact relation matrix scale](../benchmarks/reference_frames/RELATION_MATRIX_SCALE.md) | 9,000 physical tables, 54,000 fields; five lossless representations compared at independent relation densities, count and ID delivery separately |
+| [December 24 reference-frame experiments](../benchmarks/reference_frames/20261224/README.md) | 54,000-record synthetic fixtures, encodings, durable publication, scoped branches, OCR/SQL composition, hot access; distinct denominators and explicit limitations |
 | Index maintenance | 279/279 complete rankings identical after incremental changes versus full reconstruction |
 | Physical schema scale | 9,000 synthetic SQLite tables, 54,000 fields, 1,200 correctly verified SQL queries |
 | Heterogeneous schema and relation reuse | Seven distinct synthetic layouts; 190 executed queries/replays match the fixture oracle; conflict rejection preserves old scenes |
@@ -110,8 +112,10 @@ universal behavior.
   proposal quality. Clearly distinguish scripted plumbing from real actor runs.
 - [ ] More diverse independent templates, missing knowledge and conflicting
   field/metric definitions in the schema and tool layer.
-- [ ] Git-style DLC branch/commit/merge lifecycle, scoped approval, whole
-  merged-snapshot conflict checks, and release rollback without erasing history.
+- [x] Isolated branch/commit/merge, scoped approval checks, combined-snapshot
+  conflict checks, and versioned rollback. [Dec 24 experiments](../benchmarks/reference_frames/20261224/README.md).
+- [ ] Production integration: actual authentication, durable runtime checkpoints,
+  new source coordinate migration and cross-process hot snapshot publication.
 - [ ] Real-world pilot with authorized de-identified data and measurable
   deployment constraints. Do not publish employer data or private material.
 

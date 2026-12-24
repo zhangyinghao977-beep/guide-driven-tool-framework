@@ -76,3 +76,8 @@ A durable branch ledger, real multi-owner review, commit-level merge leases,
 full dependency/semantic conflict policy and independent user identity
 management remain future work. Do not claim the current prototype has
 implemented those protections.
+
+
+## Independent implementation evidence / 隔离实现验证 (2026-12-24)
+
+See the [scoped branch and durable publication experiments](../benchmarks/reference_frames/20261224/README.md) for a 300-branch synthetic projection/merge exercise and single-node SQLite transaction fault tests. The experiments do not implement production authentication or replace this governance design.

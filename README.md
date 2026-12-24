@@ -10,7 +10,9 @@ A model-independent tool architecture that describes normal operations, their in
 
 **English review:** [Technical checklist, evidence and roadmap](docs/ENGLISH_CHECKLIST.md).
 
-**最新实验：** [分项回执与跨个体继承 / Item receipt reuse](docs/ITEM_RECEIPT_REUSE.md)（148 项标准库回归测试通过；合成隔离实验）。
+**最新实验 / Latest evidence:** [参考系、局部重建、DLC 多分支与跨 Tool 编排（2026-12-24）](benchmarks/reference_frames/20261224/README.md)。独立合成实验，记录适用范围、可复现代码、原始观测和反例。原有标准库核心回归 148 项通过。
+
+Earlier: [分项回执与跨个体继承 / Item receipt reuse](docs/ITEM_RECEIPT_REUSE.md).
 
 ## 1. Architecture / 架构
 

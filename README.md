@@ -14,6 +14,27 @@ A model-independent tool architecture that describes normal operations, their in
 
 Earlier: [分项回执与跨个体继承 / Item receipt reuse](docs/ITEM_RECEIPT_REUSE.md).
 
+## Quick start / 最短入口
+
+**Four files to review / 四个核心文件：**
+
+1. [`prototype/framework.py`](prototype/framework.py) — MainGuide dispatcher, outcomes, exception paths and cleanup.
+2. [`prototype/query_graph_v3.json`](prototype/query_graph_v3.json) — registered knowledge, field usage, relations and Guide/Tool links.
+3. [`high_review_guide.json`](benchmarks/reference_frames/20261224/ocr_query/high_review_guide.json) — business-authored composition of OCR, query and comparison adapters.
+4. [`20261224/README.md`](benchmarks/reference_frames/20261224/README.md) — evidence, counterexamples, reproduction and limitations.
+
+**One-command verification / 一条命令（Python 3.10+，标准库）：**
+
+```bash
+python benchmarks/reference_frames/20261224/run.py hot_scope_check
+```
+
+Four tests cover a 54,000-source fixture, 32 identical access results,
+registered empty scopes, and rejection of 10,000 unknown keys without index
+mutation. The [CI workflow](.github/workflows/ci.yml) runs this check and the
+core regression suite. These are synthetic mechanism tests, not production
+security or performance guarantees.
+
 ## 1. Architecture / 架构
 
 | Component | Responsibility / 职责 |

@@ -123,13 +123,12 @@ universal behavior.
 
 - [x] Provide an English architecture summary and checklist.
 - [x] Link executable code, repeatable tests, and limitations in the reports.
-- [ ] Provide a short English demo walkthrough and consistent English names for
-  the sample requests, without replacing the Chinese documentation.
-- [ ] Add a minimal CI workflow for the standard-library test suite.
+- [x] Provide a short English quick-start walkthrough in the main README.
+- [x] Define [CI for the standard-library suite and hot-scope check](../.github/workflows/ci.yml), using the same public run.py entry point.
 - [ ] Add an optional pinned benchmark dependency manifest and reproducible
   model download instructions with checksums.
-- [ ] Audit all public artifacts for accidentally retained private information
-  before external sharing.
+- [x] Review the Dec 24 public experiment artifacts for private data; keep future
+  publication reviews in scope. No employer data in these synthetic examples.
 - [ ] Decide and explicitly approve repository licensing; no license is
   assigned by this checklist.
 

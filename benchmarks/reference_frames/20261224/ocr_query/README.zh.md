@@ -18,3 +18,9 @@ Python 3.12，Pillow，系统 Tesseract 5.5.0 及 eng 语言数据，DejaVu Sans
 PYTHONHASHSEED=0 python workflow.py
 ```
 standard_guide.json / high_review_guide.json 是两个业务编排配置；workflow_results.json 是最终单轮详细回执、统计、计时。原仓库 148 项回归另行通过；原始实验运行时未推送公开仓库。
+
+## 发布门禁配置边界 / Publication gate boundary
+
+现有 `validate_publication()` 是发票场景的发布校验示例，不是已实现的任意业务通用解释器。后续可把输入回执、成功条件、必须终止分支等声明为由独立维护者登记的策略；普通业务 Guide 编辑者不能修改可信 Tool 合同或发布校验策略。新增 Tool 的实际实现仍需开发和注册。
+
+The current validator is intentionally specific to the invoice example. A configurable, independently governed publication-policy layer is a proposed extension, not a feature claimed by this prototype. A Guide author must not be able to rewrite the trusted validation policy or Tool contracts.

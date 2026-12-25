@@ -60,6 +60,7 @@ separate optional dependencies and public model files.
 | [Candidate intent](../benchmarks/geoquery/CANDIDATE_INTENT.md) | 183 distinct scoped inputs with two task contracts; actual MiniLM and symbolic retrieval, exact candidate identity and clarification checked separately |
 | [Exact relation matrix scale](../benchmarks/reference_frames/RELATION_MATRIX_SCALE.md) | 9,000 physical tables, 54,000 fields; five lossless representations compared at independent relation densities, count and ID delivery separately |
 | [December 24 reference-frame experiments](../benchmarks/reference_frames/20261224/README.md) | 54,000-record synthetic fixtures, encodings, durable publication, scoped branches, OCR/SQL composition, hot access; distinct denominators and explicit limitations |
+| [December 25 reference-frame experiments](../benchmarks/reference_frames/20261225/README.md) | Separately registered relationship composition, scoped usage, SQL reuse, independent verification, and three isolated controls; no production or RAG performance claim |
 | Index maintenance | 279/279 complete rankings identical after incremental changes versus full reconstruction |
 | Physical schema scale | 9,000 synthetic SQLite tables, 54,000 fields, 1,200 correctly verified SQL queries |
 | Heterogeneous schema and relation reuse | Seven distinct synthetic layouts; 190 executed queries/replays match the fixture oracle; conflict rejection preserves old scenes |

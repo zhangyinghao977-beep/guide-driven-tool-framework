@@ -1,0 +1,79 @@
+{
+  "physical_tables": 9000,
+  "rows": 288000,
+  "prechecked_then_revoked": {
+    "prepared": 150,
+    "blocked_before_sql": 150,
+    "unsafe_would_return_rows": 150
+  },
+  "same_template_different_current_grants": {
+    "requests": 3000,
+    "correct_with_current_params": 3000,
+    "wrong_with_reused_wider_params": 3000,
+    "samples": [
+      {
+        "domain": 0,
+        "cached_old_params": [
+          "OK",
+          [
+            [
+              3,
+              6
+            ]
+          ]
+        ],
+        "current_params": [
+          "OK",
+          [
+            [
+              3,
+              5
+            ]
+          ]
+        ]
+      },
+      {
+        "domain": 1,
+        "cached_old_params": [
+          "OK",
+          [
+            [
+              3,
+              6
+            ]
+          ]
+        ],
+        "current_params": [
+          "OK",
+          [
+            [
+              3,
+              5
+            ]
+          ]
+        ]
+      },
+      {
+        "domain": 2,
+        "cached_old_params": [
+          "OK",
+          [
+            [
+              3,
+              6
+            ]
+          ]
+        ],
+        "current_params": [
+          "OK",
+          [
+            [
+              3,
+              5
+            ]
+          ]
+        ]
+      }
+    ]
+  }
+}

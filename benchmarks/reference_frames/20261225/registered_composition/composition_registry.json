@@ -1,0 +1,13 @@
+{
+  "revision": 1,
+  "contracts": {
+    "all_groups": {"left_metric":"invoice_amount","right_metric":"order_revenue","left_stage":"aggregate","right_stage":"aggregate","key_binding":"same_registered_role","cardinality":"one_to_one","population":"union","strategy":"aggregate_keys_union","missing":"null"},
+    "matched_groups": {"left_metric":"invoice_amount","right_metric":"order_revenue","left_stage":"aggregate","right_stage":"aggregate","key_binding":"same_registered_role","cardinality":"one_to_one","population":"intersection","strategy":"aggregate_inner_join","missing":"exclude"}
+  },
+  "families": {
+    "0":{"registered_union":["period","account","account_region"],"registered_intersection":["period"]},
+    "1":{"registered_union":["period"],"registered_intersection":["period"]},
+    "2":{"registered_union":["period","account","account_region","product_brand"],"registered_intersection":["period"]},
+    "3":{"registered_union":["period"],"registered_intersection":["period"]}
+  }
+}

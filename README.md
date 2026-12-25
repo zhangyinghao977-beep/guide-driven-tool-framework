@@ -2,18 +2,6 @@
 
 **指南驱动工具框架 · Architecture draft**
 
-A model-independent tool architecture that describes normal operations, their inputs and outputs, validation rules, exception handling, and escalation paths through a MainGuide and domain-specific SubGuides.
-
-本项目研究一种通用工具架构：通过主指南与子指南组织业务流程，使不确定的逻辑或模型可以参与业务判断，但不能自行改变操作权限、业务规则或验证结果。
-
-> Status / 状态：初始架构设计稿。已包含可运行的最小原型（见第 7 节），已登记合成与公开数据诊断，尚无生产验证、生产性能基准或安全认证。
-
-**English review:** [Technical checklist, evidence and roadmap](docs/ENGLISH_CHECKLIST.md).
-
-**最新实验 / Latest evidence:** [参考系、局部重建、DLC 多分支与跨 Tool 编排（2026-12-24）](benchmarks/reference_frames/20261224/README.md)。独立合成实验，记录适用范围、可复现代码、原始观测和反例。原有标准库核心回归 148 项通过。
-
-Earlier: [分项回执与跨个体继承 / Item receipt reuse](docs/ITEM_RECEIPT_REUSE.md).
-
 ## Quick start / 最短入口
 
 **Four files to review / 四个核心文件：**
@@ -34,6 +22,18 @@ registered empty scopes, and rejection of 10,000 unknown keys without index
 mutation. The [CI workflow](.github/workflows/ci.yml) runs this check and the
 core regression suite. These are synthetic mechanism tests, not production
 security or performance guarantees.
+
+A model-independent tool architecture that describes normal operations, their inputs and outputs, validation rules, exception handling, and escalation paths through a MainGuide and domain-specific SubGuides.
+
+本项目研究一种通用工具架构：通过主指南与子指南组织业务流程，使不确定的逻辑或模型可以参与业务判断，但不能自行改变操作权限、业务规则或验证结果。
+
+> Status / 状态：初始架构设计稿。已包含可运行的最小原型（见第 7 节），已登记合成与公开数据诊断，尚无生产验证、生产性能基准或安全认证。
+
+**English review:** [Technical checklist, evidence and roadmap](docs/ENGLISH_CHECKLIST.md).
+
+**最新实验 / Latest evidence:** [2026-12-25: registered composition, field usage and independent verification](benchmarks/reference_frames/20261225/README.md)；[2026-12-24: 参考系、局部重建、DLC 与跨 Tool 编排](benchmarks/reference_frames/20261224/README.md)。各组独立合成实验，不累计历史分母。
+
+Earlier: [分项回执与跨个体继承 / Item receipt reuse](docs/ITEM_RECEIPT_REUSE.md).
 
 ## 1. Architecture / 架构
 

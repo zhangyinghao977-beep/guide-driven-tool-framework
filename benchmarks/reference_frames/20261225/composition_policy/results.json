@@ -1,0 +1,99 @@
+{
+  "physical_tables": 9000,
+  "domains": 300,
+  "rows": 1821600,
+  "setup_s": 14.158803058999979,
+  "pair_registrations": 43200,
+  "pair_tests": {
+    "ab_requests": 7200,
+    "ab_matches": 7200,
+    "bc_audit_requests": 7200,
+    "bc_audit_matches": 7200,
+    "bc_statistics_requests": 28800,
+    "bc_statistics_matches": 28800
+  },
+  "chain_tests": {
+    "EXPLICIT_CHAIN_PROHIBITION": 6780,
+    "READY": 108420,
+    "SCOPE_MISMATCH": 28800
+  },
+  "chain_requests": 144000,
+  "chain_sql_calls": 108420,
+  "composition_policy_registrations": 1,
+  "explicit_exception_registrations": 6780,
+  "explicit_positive_path_registrations_before": 108420,
+  "no_policy_blocked": 144000,
+  "raw_join": {
+    "counts": {
+      "attempts": 108420,
+      "different_result": 105319
+    },
+    "sample": {
+      "path": [
+        218,
+        2,
+        0,
+        6
+      ],
+      "raw": 477,
+      "correct": 159,
+      "sql": "SELECT COALESCE(SUM(a.amount),0) FROM d0218_a02 a JOIN d0218_b00 b ON b.a_slot=? AND b.a_id=a.id AND b.valid=1 JOIN d0218_c06 c ON c.b_slot=? AND c.b_id=b.id AND c.valid=1 WHERE a.active=1 AND a.refund=0",
+      "params": [
+        2,
+        0
+      ]
+    }
+  },
+  "examples": {
+    "EXPLICIT_CHAIN_PROHIBITION": {
+      "path": [
+        286,
+        0,
+        1,
+        19
+      ],
+      "first_edge": "Edge(left=(286, 'a', 0), right=(286, 'b', 1), kind='invoice_to_evidence', scope='statistics', cardinality='one_to_many', key_binding='a_slot_and_id', active=True, revision=1)",
+      "second_edge": "Edge(left=(286, 'b', 1), right=(286, 'c', 19), kind='evidence_to_event', scope='statistics', cardinality='one_to_many', key_binding='b_slot_and_id', active=True, revision=1)"
+    },
+    "legal": {
+      "path": [
+        263,
+        1,
+        2,
+        14
+      ],
+      "amount": 788,
+      "sql": "SELECT COALESCE(SUM(a.amount),0) FROM d0263_a01 a WHERE a.active=1 AND a.refund=0 AND EXISTS (SELECT 1 FROM d0263_b02 b WHERE b.a_slot=? AND b.a_id=a.id AND b.valid=1 AND EXISTS (SELECT 1 FROM d0263_c14 c WHERE c.b_slot=? AND c.b_id=b.id AND c.valid=1))",
+      "params": [
+        1,
+        2
+      ]
+    },
+    "SCOPE_MISMATCH": {
+      "path": [
+        113,
+        0,
+        1,
+        11
+      ],
+      "first_edge": "Edge(left=(113, 'a', 0), right=(113, 'b', 1), kind='invoice_to_evidence', scope='statistics', cardinality='one_to_many', key_binding='a_slot_and_id', active=True, revision=1)",
+      "second_edge": "Edge(left=(113, 'b', 1), right=(113, 'c', 11), kind='evidence_to_event', scope='audit', cardinality='one_to_many', key_binding='b_slot_and_id', active=True, revision=1)"
+    }
+  },
+  "maintenance": {
+    "changed_pair_edges": 300,
+    "affected_paths": 1200,
+    "positive_path_entries_removed": 1130,
+    "flat_incremental_update_ms": 0.135795,
+    "edge_update_ms": 0.937972,
+    "new_general_policy_entries": 0,
+    "new_chain_exception_entries": 0,
+    "full_recheck_counts": {
+      "EXPLICIT_CHAIN_PROHIBITION": 6710,
+      "READY": 107290,
+      "SCOPE_MISMATCH": 30000
+    }
+  },
+  "python": "3.12.16",
+  "sqlite": "3.55.0"
+}

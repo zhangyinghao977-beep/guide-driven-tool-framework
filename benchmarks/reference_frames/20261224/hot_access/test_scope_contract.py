@@ -1,5 +1,13 @@
 """Regression for unknown-key poisoning and registered empty selections."""
-import json,pathlib,unittest
+import pathlib, sys, tempfile, unittest
+
+# Support both an isolated run.py replay and direct root-level unittest.
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+for parent in HERE.parents:
+    if (parent / "prototype" / "graph_query.py").is_file():
+        sys.path.insert(0, str(parent / "prototype"))
+        break
 import benchmark as B
 import coded_access as C
 
@@ -7,7 +15,12 @@ class ScopeContract(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rows=B.generate()
-        if not B.DB.exists():B.create_db(cls.rows)
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        original_db = B.DB
+        cls.addClassCleanup(setattr, B, "DB", original_db)
+        B.DB = pathlib.Path(cls.tmp.name) / "knowledge.sqlite3"
+        B.create_db(cls.rows)
         cls.graph=B.graph_load(True)
         cls.posts,cls.universe,cls.records=C.build_compact('coded_hot')
 

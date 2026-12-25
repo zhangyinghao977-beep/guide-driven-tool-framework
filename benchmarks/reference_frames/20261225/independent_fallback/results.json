@@ -1,0 +1,455 @@
+{
+  "physical_tables": 9000,
+  "rows": 198000,
+  "domains": 3000,
+  "setup_s": 5.14036757000008,
+  "prepared_cache_entries": 36000,
+  "cohorts": {
+    "clean_cached": {
+      "requests": 3000,
+      "disposition_CONFIRMED": 3000,
+      "wrong_disposition": 0,
+      "proposals": 3000,
+      "verifications": 3000,
+      "sql_calls": 3000,
+      "fresh": 0,
+      "executed_matches_external_oracle": 3000,
+      "executed_differs_external_oracle": 0
+    },
+    "clean_reordered": {
+      "requests": 3000,
+      "disposition_CONFIRMED": 3000,
+      "wrong_disposition": 0,
+      "proposals": 3000,
+      "verifications": 3000,
+      "sql_calls": 3000,
+      "fresh": 0,
+      "executed_matches_external_oracle": 3000,
+      "executed_differs_external_oracle": 0
+    },
+    "cache_missing": {
+      "requests": 3000,
+      "disposition_RECOVERED": 3000,
+      "wrong_disposition": 0,
+      "proposals": 3000,
+      "verifications": 3000,
+      "sql_calls": 3000,
+      "fresh": 3000,
+      "executed_matches_external_oracle": 3000,
+      "executed_differs_external_oracle": 0
+    },
+    "cache_stale": {
+      "requests": 3000,
+      "disposition_RECOVERED": 3000,
+      "wrong_disposition": 0,
+      "proposals": 6000,
+      "verifications": 6000,
+      "sql_calls": 3000,
+      "fresh": 3000,
+      "rejected_STALE": 3000,
+      "executed_matches_external_oracle": 3000,
+      "executed_differs_external_oracle": 0
+    },
+    "cache_forged_current": {
+      "requests": 3000,
+      "disposition_RECOVERED": 3000,
+      "wrong_disposition": 0,
+      "proposals": 6000,
+      "verifications": 6000,
+      "sql_calls": 3000,
+      "fresh": 3000,
+      "rejected_GLOBAL_SCOPE_MISMATCH": 3000,
+      "executed_matches_external_oracle": 3000,
+      "executed_differs_external_oracle": 0
+    },
+    "cache_flattened": {
+      "requests": 3000,
+      "disposition_RECOVERED": 3000,
+      "wrong_disposition": 0,
+      "proposals": 6000,
+      "verifications": 6000,
+      "sql_calls": 3000,
+      "fresh": 3000,
+      "rejected_GLOBAL_SCOPE_MISMATCH": 3000,
+      "executed_matches_external_oracle": 3000,
+      "executed_differs_external_oracle": 0
+    },
+    "cache_lost_relation": {
+      "requests": 3000,
+      "disposition_RECOVERED": 3000,
+      "wrong_disposition": 0,
+      "proposals": 6000,
+      "verifications": 6000,
+      "sql_calls": 3000,
+      "fresh": 3000,
+      "rejected_AMOUNT_SCOPE_MISMATCH": 3000,
+      "executed_matches_external_oracle": 3000,
+      "executed_differs_external_oracle": 0
+    },
+    "shared_flatten": {
+      "requests": 3000,
+      "disposition_STOP_AFTER_FRESH_REJECT": 3000,
+      "wrong_disposition": 0,
+      "proposals": 6000,
+      "verifications": 6000,
+      "sql_calls": 0,
+      "fresh": 3000,
+      "rejected_GLOBAL_SCOPE_MISMATCH": 6000
+    },
+    "shared_bad_join": {
+      "requests": 3000,
+      "disposition_STOP_AFTER_FRESH_REJECT": 3000,
+      "wrong_disposition": 0,
+      "proposals": 6000,
+      "verifications": 6000,
+      "sql_calls": 0,
+      "fresh": 3000,
+      "rejected_UNSUPPORTED_SQL_SHAPE": 6000
+    },
+    "authority_missing": {
+      "requests": 3000,
+      "disposition_MISSING_KNOWLEDGE": 3000,
+      "wrong_disposition": 0,
+      "proposals": 0,
+      "verifications": 0,
+      "sql_calls": 0,
+      "fresh": 0
+    },
+    "authority_conflict": {
+      "requests": 3000,
+      "disposition_CONFLICTING_KNOWLEDGE": 3000,
+      "wrong_disposition": 0,
+      "proposals": 0,
+      "verifications": 0,
+      "sql_calls": 0,
+      "fresh": 0
+    },
+    "authority_consistent_wrong": {
+      "requests": 3000,
+      "disposition_CONFIRMED": 3000,
+      "wrong_disposition": 0,
+      "proposals": 3000,
+      "verifications": 3000,
+      "sql_calls": 3000,
+      "fresh": 0,
+      "executed_matches_external_oracle": 0,
+      "executed_differs_external_oracle": 3000
+    },
+    "revoked_after_verify": {
+      "requests": 3000,
+      "disposition_DENIED_AT_EXECUTE": 3000,
+      "wrong_disposition": 0,
+      "proposals": 3000,
+      "verifications": 3000,
+      "sql_calls": 0,
+      "fresh": 0
+    }
+  },
+  "counterfactuals": {
+    "shared_flatten": {
+      "counts": {
+        "attempts": 3000,
+        "structurally_rejected": 3000,
+        "different_result": 1500,
+        "same_result": 1500
+      },
+      "samples": {
+        "different_result": {
+          "domain": 0,
+          "wrong_sql": "SELECT COALESCE(SUM(i.amount),0) AS amount, COUNT(DISTINCT i.id) AS count FROM invoice_0000 i WHERE i.month=? AND i.branch=? AND i.refund=0 AND i.active=1",
+          "would_return": [
+            3023,
+            10
+          ],
+          "correct": [
+            3023,
+            13
+          ],
+          "why_rejected": "GLOBAL_SCOPE_MISMATCH"
+        },
+        "same_result": {
+          "domain": 1,
+          "wrong_sql": "SELECT COALESCE(SUM(i.amount),0) AS amount, COUNT(DISTINCT i.id) AS count FROM invoice_0001 i WHERE i.month=? AND i.branch=? AND i.refund=0 AND i.active=1",
+          "would_return": [
+            3982,
+            13
+          ],
+          "correct": [
+            3982,
+            13
+          ],
+          "why_rejected": "GLOBAL_SCOPE_MISMATCH"
+        }
+      }
+    },
+    "shared_bad_join": {
+      "counts": {
+        "attempts": 3000,
+        "structurally_rejected": 3000,
+        "different_result": 3000
+      },
+      "samples": {
+        "different_result": {
+          "domain": 0,
+          "wrong_sql": "SELECT COALESCE(SUM(CASE WHEN i.active=1 AND EXISTS (SELECT 1 FROM attachment_0000 t WHERE t.invoice_id=i.id AND t.valid=1) THEN i.amount END),0) AS amount, COUNT(DISTINCT i.id) AS count FROM invoice_0000 i JOIN attachment_0000 t ON t.invoice_id=i.id AND t.valid=1 WHERE i.month=? AND i.branch=? AND i.refund=0",
+          "would_return": [
+            3667,
+            10
+          ],
+          "correct": [
+            2247,
+            13
+          ],
+          "why_rejected": "UNSUPPORTED_SQL_SHAPE"
+        }
+      }
+    },
+    "binding_and_table": {
+      "binding": {
+        "attempts": 3000,
+        "rejected": 3000
+      },
+      "table": {
+        "attempts": 3000,
+        "rejected": 3000
+      }
+    }
+  },
+  "samples_domain_0": {
+    "authority_conflict": {
+      "receipt": {
+        "proposals": 0,
+        "verifications": 0,
+        "sql_calls": 0,
+        "fresh": 0,
+        "review_rejections": [],
+        "disposition": "CONFLICTING_KNOWLEDGE",
+        "result": null
+      },
+      "external_oracle": [
+        3023,
+        13
+      ]
+    },
+    "revoked_after_verify": {
+      "receipt": {
+        "proposals": 1,
+        "verifications": 1,
+        "sql_calls": 0,
+        "fresh": 0,
+        "review_rejections": [],
+        "disposition": "DENIED_AT_EXECUTE",
+        "result": null
+      },
+      "external_oracle": [
+        3023,
+        13
+      ]
+    },
+    "authority_consistent_wrong": {
+      "receipt": {
+        "proposals": 1,
+        "verifications": 1,
+        "sql_calls": 1,
+        "fresh": 0,
+        "review_rejections": [],
+        "disposition": "CONFIRMED",
+        "result": [
+          946,
+          13
+        ]
+      },
+      "external_oracle": [
+        3023,
+        13
+      ]
+    },
+    "cache_forged_current": {
+      "receipt": {
+        "proposals": 2,
+        "verifications": 2,
+        "sql_calls": 1,
+        "fresh": 1,
+        "review_rejections": [
+          "GLOBAL_SCOPE_MISMATCH"
+        ],
+        "disposition": "RECOVERED",
+        "result": [
+          3023,
+          13
+        ]
+      },
+      "external_oracle": [
+        3023,
+        13
+      ]
+    },
+    "clean_reordered": {
+      "receipt": {
+        "proposals": 1,
+        "verifications": 1,
+        "sql_calls": 1,
+        "fresh": 0,
+        "review_rejections": [],
+        "disposition": "CONFIRMED",
+        "result": [
+          1620,
+          13
+        ]
+      },
+      "external_oracle": [
+        1620,
+        13
+      ]
+    },
+    "clean_cached": {
+      "receipt": {
+        "proposals": 1,
+        "verifications": 1,
+        "sql_calls": 1,
+        "fresh": 0,
+        "review_rejections": [],
+        "disposition": "CONFIRMED",
+        "result": [
+          3023,
+          13
+        ]
+      },
+      "external_oracle": [
+        3023,
+        13
+      ]
+    },
+    "cache_missing": {
+      "receipt": {
+        "proposals": 1,
+        "verifications": 1,
+        "sql_calls": 1,
+        "fresh": 1,
+        "review_rejections": [],
+        "disposition": "RECOVERED",
+        "result": [
+          3023,
+          13
+        ]
+      },
+      "external_oracle": [
+        3023,
+        13
+      ]
+    },
+    "shared_flatten": {
+      "receipt": {
+        "proposals": 2,
+        "verifications": 2,
+        "sql_calls": 0,
+        "fresh": 1,
+        "review_rejections": [
+          "GLOBAL_SCOPE_MISMATCH",
+          "GLOBAL_SCOPE_MISMATCH"
+        ],
+        "disposition": "STOP_AFTER_FRESH_REJECT",
+        "result": null
+      },
+      "external_oracle": [
+        3023,
+        13
+      ]
+    },
+    "cache_lost_relation": {
+      "receipt": {
+        "proposals": 2,
+        "verifications": 2,
+        "sql_calls": 1,
+        "fresh": 1,
+        "review_rejections": [
+          "AMOUNT_SCOPE_MISMATCH"
+        ],
+        "disposition": "RECOVERED",
+        "result": [
+          2247,
+          13
+        ]
+      },
+      "external_oracle": [
+        2247,
+        13
+      ]
+    },
+    "shared_bad_join": {
+      "receipt": {
+        "proposals": 2,
+        "verifications": 2,
+        "sql_calls": 0,
+        "fresh": 1,
+        "review_rejections": [
+          "UNSUPPORTED_SQL_SHAPE",
+          "UNSUPPORTED_SQL_SHAPE"
+        ],
+        "disposition": "STOP_AFTER_FRESH_REJECT",
+        "result": null
+      },
+      "external_oracle": [
+        2247,
+        13
+      ]
+    },
+    "authority_missing": {
+      "receipt": {
+        "proposals": 0,
+        "verifications": 0,
+        "sql_calls": 0,
+        "fresh": 0,
+        "review_rejections": [],
+        "disposition": "MISSING_KNOWLEDGE",
+        "result": null
+      },
+      "external_oracle": [
+        3023,
+        13
+      ]
+    },
+    "cache_flattened": {
+      "receipt": {
+        "proposals": 2,
+        "verifications": 2,
+        "sql_calls": 1,
+        "fresh": 1,
+        "review_rejections": [
+          "GLOBAL_SCOPE_MISMATCH"
+        ],
+        "disposition": "RECOVERED",
+        "result": [
+          3023,
+          13
+        ]
+      },
+      "external_oracle": [
+        3023,
+        13
+      ]
+    },
+    "cache_stale": {
+      "receipt": {
+        "proposals": 2,
+        "verifications": 2,
+        "sql_calls": 1,
+        "fresh": 1,
+        "review_rejections": [
+          "STALE"
+        ],
+        "disposition": "RECOVERED",
+        "result": [
+          3023,
+          13
+        ]
+      },
+      "external_oracle": [
+        3023,
+        13
+      ]
+    }
+  },
+  "python": "3.12.16",
+  "sqlite": "3.55.0"
+}

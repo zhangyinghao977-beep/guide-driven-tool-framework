@@ -1,0 +1,14 @@
+{
+  "id":"registered.invoice_amount.evidence_chain.v1",
+  "active":true,
+  "scope":"statistics",
+  "metric":"invoice_amount",
+  "max_hops":2,
+  "edge_types":["invoice_to_evidence","evidence_to_event"],
+  "cardinalities":["one_to_many","one_to_many"],
+  "key_bindings":["a_slot_and_id","b_slot_and_id"],
+  "composition":"nested_exists",
+  "root_grain":"invoice_id",
+  "mandatory_root":["active=1","refund=0"],
+  "mandatory_child":["b.valid=1","c.valid=1"]
+}

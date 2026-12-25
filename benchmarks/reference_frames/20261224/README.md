@@ -54,6 +54,8 @@ python benchmarks/reference_frames/20261224/run.py publication
 python benchmarks/reference_frames/20261224/run.py branches
 ```
 
+Direct root-level compatibility: `python -m unittest discover -s benchmarks/reference_frames/20261224/hot_access -p test_scope_contract.py`. The public runner remains the CI entry point; both use an isolated temporary database.
+
 Other choices: `collision`, `continuous`, `ocr_query`, and `hot_access`.
 Most experiments require only Python 3.10+ and SQLite. The collision experiment
 uses scikit-learn 1.8.0, numpy 2.3.5 and scipy 1.17.0; OCR requires Pillow,

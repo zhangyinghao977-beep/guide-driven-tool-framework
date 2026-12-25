@@ -24,3 +24,7 @@ jobs:
         run: python -m unittest discover -s prototype -p 'test_*.py' -q
       - name: Hot-scope contract regression
         run: python benchmarks/reference_frames/20261224/run.py hot_scope_check
+      - name: Client contract regressions
+        run: python benchmarks/reference_frames/20261225/run.py client_contract
+      - name: Independent policy and recovery controls
+        run: python benchmarks/reference_frames/20261225/run.py new_directions

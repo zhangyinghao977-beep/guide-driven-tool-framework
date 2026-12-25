@@ -1,0 +1,85 @@
+{
+  "python": "3.11.2",
+  "experiment_a_tuple_auth": {
+    "naive_union_leaks": 1,
+    "tuple_bound_leaks": 0,
+    "epoch_after_revoke": 2,
+    "stale_receipt_status": "OK",
+    "live_recheck_status": "REVOKED",
+    "untouched_grant_fresh_status": "OK",
+    "concurrent_race_counts": {
+      "OK": 500
+    },
+    "post_revoke_status": "REVOKED"
+  },
+  "experiment_b_policy_arbitration": {
+    "compatible": {
+      "status": "READY",
+      "effective_predicates": [
+        "active=1",
+        "refund=0",
+        "verified=1"
+      ],
+      "effective_forbids": []
+    },
+    "explicit_deny": {
+      "status": "EXPLICIT_CHAIN_PROHIBITION",
+      "denied_by": [
+        "p4_explicit_deny"
+      ]
+    },
+    "value_conflict": {
+      "status": "POLICY_CONFLICT",
+      "conflicts": [
+        {
+          "type": "CONTRADICTORY_VALUE",
+          "key": "refund",
+          "details": {
+            "0": [
+              "p1_statistics"
+            ],
+            "1": [
+              "p2_audit_risk"
+            ]
+          }
+        }
+      ]
+    },
+    "require_forbid_conflict": {
+      "status": "POLICY_CONFLICT",
+      "conflicts": [
+        {
+          "type": "REQUIRE_AND_FORBID",
+          "predicate": "active=1",
+          "required_by": [
+            "p1_statistics"
+          ],
+          "forbidden_by": [
+            "p3_forbid_active"
+          ]
+        }
+      ]
+    },
+    "permutations_tested": 24,
+    "permutation_mismatches": 0,
+    "combined_conflict_and_deny_status": "POLICY_CONFLICT"
+  },
+  "experiment_c_write_recovery": {
+    "trials": 200,
+    "seed": 20261225,
+    "naive_blind_retry": {
+      "duplicates": 72,
+      "dropped": 0
+    },
+    "read_back_first": {
+      "duplicates": 0,
+      "silent_drops": 0,
+      "outcomes": {
+        "COMMITTED": 47,
+        "KEY_CONFLICT": 57,
+        "REPLAY_ALREADY_COMMITTED": 49,
+        "RETRY_AFTER_ABSENT_COMMITTED": 47
+      }
+    }
+  }
+}

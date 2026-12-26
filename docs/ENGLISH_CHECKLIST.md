@@ -20,6 +20,8 @@ not required product features.
   inputs, outputs, transitions, exception handlers, cleanup and escalation.
 - [x] Independent Prepare and Inspect stages reading the same versioned
   knowledge, with an execution-boundary check that the Guide cannot bypass.
+  [Closed-grammar SQL scope and bound-parameter verification](SQL_SCOPE_VALIDATION.md)
+  checks the actual artifact independently of the compiler.
 - [x] Symbolic reference scopes and bitmap set operations (AND, OR, scoped NOT)
   for **minimum complete candidates**: all and only candidates consistent with
   the known registered conditions. Missing knowledge or ambiguous intent is
@@ -47,7 +49,7 @@ cd prototype
 python -m unittest discover -s . -p 'test_*.py' -q
 ```
 
-**Current core regression suite: 166 tests.** The neural benchmark has
+**Current core regression suite: 172 tests.** The neural benchmark has
 separate optional dependencies and public model files.
 
 | Demonstration | Evidence and scope |

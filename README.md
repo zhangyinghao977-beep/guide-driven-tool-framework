@@ -79,6 +79,15 @@ flowchart TD
 和 SubGuide 负责流程，缺少的 Tool 能力仍需独立开发。Prepare 与 Inspect
 读取同一已登记知识，但执行各自的职责；不把拒绝、澄清和未知伪装成空结果。
 
+**Actual access scope / 实际访问范围：** The graph-query path independently
+parses the emitted closed SQL grammar, compares relation placement,
+projection, row predicates and bound parameters against registered knowledge
+and the checked grant, then rechecks the exact frozen artifact at Execute.
+The authorization snapshot is taken at the first permission check; a later
+revocation affects a new operation, not an already-authorized one. This is an
+explicit prototype policy, not a distributed authorization guarantee.
+See [scope verification and reproducible controls](docs/SQL_SCOPE_VALIDATION.md).
+
 ## Test a second scene / 验证复用
 
 ```bash
@@ -107,7 +116,7 @@ python -m unittest discover -s prototype -p "test_*.py" -q
 python benchmarks/run.py --help
 ```
 
-The standard-library core has 166 regression tests. Large studies have
+The standard-library core has 172 regression tests. Large studies have
 separate workloads, denominators and optional dependencies. The benchmark
 runner isolates every replay; historical observations stay at pinned commits
 in the [evidence index](benchmarks/EVIDENCE.md), not overwritten by new runs.
@@ -127,7 +136,7 @@ in the [evidence index](benchmarks/EVIDENCE.md), not overwritten by new runs.
 ## Limits and useful contributions / 边界与讨论
 
 Research prototype, not a production MCP service, security certification,
-arbitrary-SQL verifier, language-model benchmark or distributed transaction
+arbitrary-SQL verifier (the implemented verifier is restricted to the registered closed grammar), language-model benchmark or distributed transaction
 guarantee. In particular, an unknown external write is not confirmed failure;
 eventual-consistency ABSENT requires further evidence or native idempotency.
 The 93.7% reduction reported in one limited two-hop experiment is the number

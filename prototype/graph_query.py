@@ -13,6 +13,7 @@ import sqlite3
 from framework import Guide, MainGuide, Node, Step
 from bitmap_graph import BitmapGraph, UnknownConstraint
 from knowledge_catalog import load_catalog
+from sql_scope import ScopeViolation, verify_sql_scope
 
 RELATIONS = {
     "belongs_to": ("field", "table"),
@@ -424,8 +425,20 @@ class QueryService:
         if scenario not in self.allowed_scenarios:
             raise PermissionError("scene not authorized")
         graph = self.graph
-        grant = self.grants.get(actor)
+        # Bind the authorization at the first actual authorization check, not
+        # when creating Prepare/Inspect. Later checks use that operation's
+        # immutable grant; a later revocation affects the next operation.
+        checked = []
+        compiled = {}
         result = {}
+        def authorization():
+            if not checked:
+                current = self.grants.get(actor)
+                checked.append(None if current is None else Grant(
+                    frozenset(current.fields), tuple(current.branches),
+                    frozenset(current.metrics), frozenset(current.dimensions),
+                    frozenset(current.banned)))
+            return checked[0]
         def prep(c):
             return Step("ready", {"candidates": prepare(c["request"], graph, scenario)})
         def insp(c):
@@ -439,18 +452,37 @@ class QueryService:
                 return Step("reject")
             return Step("accepted", {"order": rebuilt})
         def access(c):
-            return Step("allowed" if check_access(c["order"], graph, grant) else "denied")
+            return Step("allowed" if check_access(c["order"], graph, authorization()) else "denied")
         def plan(c):
             return Step("proposed", {"plan": self.planner(copy.deepcopy(c["order"]))})
+        def scoped_sql(c, grant):
+            if "artifact" not in compiled:
+                sql, params = compiler(c["plan"], graph, grant)
+                # Freeze the same artifact used by Verify and Execute.
+                compiled["artifact"] = (sql, tuple(params))
+            sql, params = compiled["artifact"]
+            try:
+                verify_sql_scope(sql, params, c["order"], graph, grant)
+            except ScopeViolation:
+                result["verification_error"] = "SQL_SCOPE_MISMATCH"
+                raise
+            return sql, params
         def verify(c):
-            return Step("verified" if c["plan"] == plan_for(c["order"]) and
-                        check_access(c["order"], graph, grant) else "denied")
+            grant = authorization()
+            if c["plan"] != plan_for(c["order"]) or not check_access(c["order"], graph, grant):
+                return Step("denied")
+            try:
+                scoped_sql(c, grant)
+            except ScopeViolation:
+                return Step("denied")
+            return Step("verified")
         def execute(c):
-            # Guide selection cannot delegate away the final execution boundary.
-            # The same gate runs even if a newly registered sequence omits prior checks.
+            # Independently recheck the actual artifact; a new Guide omitting
+            # Verify cannot bypass this final execution boundary.
+            grant = authorization()
             if c["plan"] != plan_for(c["order"]) or not check_access(c["order"], graph, grant):
                 raise ValueError("execution boundary rejected plan")
-            sql, params = compiler(c["plan"], graph, grant)
+            sql, params = scoped_sql(c, grant)
             result["sql"] = sql
             cursor = self.db.execute(sql, params)
             names = [f[0] for f in cursor.description]
@@ -463,7 +495,9 @@ class QueryService:
             if status == "CONFIRMED" and "rows" not in result:
                 status, next_action = "GUIDE_EXCEPTION", "manual_review"
             self.audit.append({"question_id": qid, "version": graph.release, "status": status,
-                               "sql": result.get("sql"), "trace": receipt.trace})
+                               "sql": result.get("sql"), "trace": receipt.trace,
+                               **({"verification_error":result["verification_error"]}
+                                  if "verification_error" in result else {})})
             reply = {"question_id": qid, "status": status, "next_action": next_action}
             if status == "CONFIRMED":
                 reply["rows"] = result["rows"]

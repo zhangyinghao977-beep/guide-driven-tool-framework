@@ -71,11 +71,12 @@ duplicate edge, or object overwrite rejects publication. This publisher-approved
 release delta is **not** a business user's scene patch. Scene registration and
 data access retain their existing independent restrictions.
 
-[Scenario publication](prototype/scenario_registry.py) is the retained legacy
-reference. [Unified Host](prototype/unified_host.py) now accepts its original
+[Scenario publication](prototype/scenario_registry.py) is now a compatibility
+interface over Publications and UnifiedHost; the prior independent implementation
+is retained in [a1c73b0](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/tree/a1c73b0ec979e1842264cef921ac56c454f0c4e9). [Unified Host](prototype/unified_host.py) now accepts its original
 additive scene format directly, alongside full-catalog scene manifests, through
-an explicitly configured `AdditiveSource` binding. Both paths use the same
-additive knowledge compiler and query scene validator. The generic Host still
+an explicitly configured `AdditiveSource` binding. Both formats and the compatibility API use the same publication, dispatch,
+query session adapter, additive knowledge compiler and query scene validator. The generic Host still
 validates every resulting scene against the installed capability and current
 caller grants. No new executable Tool is installed by a manifest. An
 unavailable Tool still needs real implementation.

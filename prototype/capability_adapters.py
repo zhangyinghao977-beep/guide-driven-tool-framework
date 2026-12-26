@@ -26,24 +26,32 @@ def validate_query_scene(scene, graph):
             graph.requirements(metric, dimension, scenario=scenario)
 
 
+def query_capability(dependencies):
+    """One installed query adapter, bound to trusted execution dependencies."""
+    def open_query(qid, actor, request, scene, graph):
+        context = dependencies()
+        if context is None:
+            raise PermissionError("missing trusted query context")
+        db, grants = context
+        scenario = scene["context"]["scenario"]
+        if actor not in grants:
+            raise PermissionError("actor not authorized")
+        order = client_order(qid,request,graph,scenario)
+        service = QueryService(db,graph,grants=grants,allowed_scenarios={scenario})
+        bindings, finish = service.bind_query(qid,order,actor,scenario)
+        def wrap(receipt):
+            reply = finish(receipt)
+            return reply,service.audit[-1]
+        return Session(dict(request),bindings,wrap)
+    return Capability(QUERY_IDS,open_query,validate_query_scene)
+
+
 class DemoAdapters:
     def __init__(self, runtime, query_grants=None):
         self.query_db = fixture()
         self.query_grants = EXT_GRANTS if query_grants is None else query_grants
         self.reservation_db = sqlite3.connect(":memory:")
         self.reservation_rules = Rules("v1",frozenset({"alice"}),frozenset({"09:00","10:00"}))
-
-        def open_query(qid, actor, request, scene, graph):
-            scenario = scene["context"]["scenario"]
-            if actor not in self.query_grants:
-                raise PermissionError("actor not authorized")
-            order = client_order(qid,request,graph,scenario)
-            service = QueryService(self.query_db,graph,grants=self.query_grants,allowed_scenarios={scenario})
-            bindings, finish = service.bind_query(qid,order,actor,scenario)
-            def wrap(receipt):
-                reply = finish(receipt)
-                return reply,service.audit[-1]
-            return Session(dict(request),bindings,wrap)
 
         def validate_routing(scene, graph):
             if scene["guide"] != "guide.routing.main" or scene["context"]:
@@ -82,7 +90,7 @@ class DemoAdapters:
                 return {"question_id":qid,"status":status,"next_action":action},{"cleanup_count":sub.cleaned}
             return Session(req,bindings,finish,{"DispatchTimeout":DispatchTimeout})
 
-        runtime.register("library.query",Capability(QUERY_IDS,open_query,validate_query_scene))
+        runtime.register("library.query",query_capability(lambda: (self.query_db,self.query_grants)))
         runtime.register("document.routing",Capability(ROUTING_IDS,open_routing,validate_routing,
                          relation_types={"supports_category":("phrase","category")}))
         runtime.register("device.reservation",Capability(RESERVATION_IDS,open_reservation,validate_reservation,

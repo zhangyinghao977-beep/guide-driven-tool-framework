@@ -43,7 +43,7 @@ cd prototype
 python -m unittest discover -s . -p 'test_*.py' -q
 ```
 
-**Current core regression suite: 163 tests.** The neural benchmark has
+**Current core regression suite: 166 tests.** The neural benchmark has
 separate optional dependencies and public model files.
 
 | Demonstration | Evidence and scope |

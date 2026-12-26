@@ -61,12 +61,15 @@ class AdditiveSource:
 
 
 class Publications:
+    retain_source_manifests = False
+
     def __init__(self, published_dir, catalog_dir, runtime, additive_sources=None):
         self.published_dir = Path(published_dir)
         self.catalog_dir = Path(catalog_dir).resolve()
         self.runtime = runtime
         self.additive_sources = MappingProxyType(dict(additive_sources or {}))
         self.active = None
+        self.manifests = ()
         self.fingerprint = None
         self.last_error = None
         self.publication_receipts = []
@@ -105,7 +108,7 @@ class Publications:
             elif set(m) == SCENE_PATCH_FIELDS:
                 source = m["capability"]
                 if source not in self.additive_sources:
-                    raise ValueError("unregistered additive source")
+                    raise ValueError("unregistered additive source (unregistered executable capability)")
                 groups.setdefault(source, []).append(m)
             else:
                 raise ValueError("invalid publication shape")
@@ -117,21 +120,10 @@ class Publications:
             raw, scenes, _ = merge_scene_patches(read(binding.catalog), patches, {source})
             key = ("additive", source, binding.catalog, binding.capability)
             catalogs[key] = raw
-            # Derive Guide from the active registered relationship; the scene
-            # does not get to invent an execution target.
-            entries = {}
-            for edge in raw["edges"]:
-                if edge["relation"] == "entry_guide":
-                    entries.setdefault(edge["from"], set()).add(edge["to"])
             for patch in scenes.values():
-                scenario = patch["scenario"]
-                guides = entries.get(scenario, set())
-                if len(guides) != 1:
-                    raise ValueError("expected one entry_guide")
                 manifest = {"scene_id":patch["scene_id"], "aliases":patch["aliases"],
                             "capability":binding.capability, "catalog":binding.catalog,
-                            "release":raw["release"], "guide":next(iter(guides)),
-                            "context":{"scenario":scenario}}
+                            "release":raw["release"], "context":{"scenario":patch["scenario"]}}
                 materials.append((manifest, key))
         return materials, catalogs
 
@@ -164,12 +156,16 @@ class Publications:
                 if key not in graphs:
                     graphs[key] = Graph(raw, relation_types=cap.relation_types)
                 graph = graphs[key]
+                if key[0] == "additive":
+                    m = {**m, "guide": graph.one(m["context"]["scenario"], "entry_guide")}
                 # Validate the registered graph against the separately installed runtime.
                 dummy = {id_: (lambda c: None) for id_ in cap.tool_ids}
                 graph.build_guide(m["guide"],dummy,exception_bindings=cap.exceptions)
                 cap.validate_scene(m,graph)
                 active[scene_id] = (m,graph)
             self.active,self.fingerprint,self.last_error = active,fingerprint,None
+            if self.retain_source_manifests:
+                self.manifests = tuple(manifests)
             self.publication_receipts.append({"status":"ACTIVATED","snapshot":fingerprint,
                                                "scene_ids":tuple(sorted(active))})
             return True
@@ -183,6 +179,11 @@ class Publications:
                 raise ValueError("invalid initial publications") from exc
             return False
 
+    def matching_scenes(self, term, granted):
+        return [(m,g) for m,g in self.active.values()
+                if term in m["aliases"] and m["capability"] in granted]
+
+
 class UnifiedHost:
     def __init__(self, runtime, publications, capability_grants):
         if publications.runtime is not runtime:
@@ -193,16 +194,11 @@ class UnifiedHost:
     def dispatch(self, question_id, actor, scene_term, request):
         self.publications.refresh()
         granted = self.capability_grants.get(actor,frozenset())
-        matches = [(m,g) for m,g in self.publications.active.values()
-                   if scene_term in m["aliases"] and m["capability"] in granted]
-        def simple(status, action=None):
-            return {"question_id":question_id,"status":status,"next_action":action}
+        matches = self.publications.matching_scenes(scene_term, granted)
         if not matches:
-            self.audit.append({"question_id":question_id,"status":"NOT_AVAILABLE"})
-            return simple("NOT_AVAILABLE")
+            return self._stop(question_id,"NOT_AVAILABLE")
         if len(matches) != 1:
-            self.audit.append({"question_id":question_id,"status":"NEEDS_CLARIFICATION"})
-            return simple("NEEDS_CLARIFICATION","confirm_scene")
+            return self._stop(question_id,"NEEDS_CLARIFICATION","confirm_scene")
         scene,graph = matches[0]
         return self._dispatch_selected(question_id,actor,request,scene,graph)
 
@@ -222,6 +218,9 @@ class UnifiedHost:
                 if scene["capability"]==expected_capability and expected_capability in granted:
                     return self._dispatch_selected(question_id,actor,request,scene,graph)
             status,action="NOT_AVAILABLE",None
+        return self._stop(question_id,status,action)
+
+    def _stop(self, question_id, status, action=None):
         self.audit.append({"question_id":question_id,"status":status})
         return {"question_id":question_id,"status":status,"next_action":action}
 

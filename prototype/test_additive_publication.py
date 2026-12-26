@@ -231,6 +231,29 @@ class UnifiedAdditiveTests(unittest.TestCase):
             self.assertEqual(self.dispatch(f"scale:{i}")["rows"],[{"value":1}])
         self.assertEqual(self.dispatch(MONTH)["rows"],[{"value":3}])
         self.assertEqual(self.dispatch("missing-scale")["status"],"NOT_AVAILABLE")
+        # Compatibility callers use the same publisher and dispatcher at the
+        # same scale, but retain the original additive-only source vocabulary.
+        from scenario_registry import Registry, Host
+        from query_extensions import fixture
+        import shutil
+        with TemporaryDirectory() as legacy_dir:
+            legacy_dir=Path(legacy_dir)
+            shutil.copy2(ROOT/"published_scenes/00_monthly.json",legacy_dir/"00_monthly.json")
+            for path in self.directory.glob("scale_*.json"):
+                shutil.copy2(path,legacy_dir/path.name)
+            registry=Registry(legacy_dir)
+            db=fixture()
+            try:
+                legacy=Host(db,registry)
+                self.assertEqual(len(registry.active),n+1)
+                self.assertEqual(len({id(graph) for _,graph in registry.active.values()}),1)
+                self.assertEqual(registry.graph.objects,g.objects)
+                for i in sorted({0,n//4,n//2,3*n//4,n-1}):
+                    self.assertEqual(legacy.dispatch("Q","analyst",f"scale:{i}",QUERY)["rows"],[{"value":1}])
+                self.assertEqual(legacy.dispatch("Q","analyst",MONTH,QUERY)["rows"],[{"value":3}])
+            finally:
+                db.close()
+
 
 
 if __name__=="__main__":

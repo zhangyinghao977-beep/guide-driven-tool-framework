@@ -178,6 +178,59 @@ class AutomaticSceneTests(unittest.TestCase):
         self.assertEqual(result["status"],"GUIDE_EXCEPTION")
         self.assertNotIn("rows",result)
 
+    def test_shared_registry_keeps_host_execution_dependencies_separate(self):
+        from dataclasses import replace
+        from unified_host import Publications, UnifiedHost
+        self.assertIsInstance(self.registry, Publications)
+        self.assertIsInstance(self.host._host, UnifiedHost)
+        self.assertIs(self.host._host.publications,self.registry)
+        other_db=fixture()
+        self.addCleanup(other_db.close)
+        other_db.execute("PRAGMA query_only=OFF")
+        other_db.execute("INSERT INTO loans VALUES (999,1,'North','2026-01','returned','2026-01-10','fixture-extra')")
+        other_db.commit()
+        other_db.execute("PRAGMA query_only=ON")
+        other_grants=dict(EXT_GRANTS)
+        other=Host(other_db,self.registry,grants=other_grants)
+        self.assertEqual(self.run_scene("月度借阅查询")["rows"],[{"value":3}])
+        self.assertEqual(other.dispatch("Q","analyst","月度借阅查询",self.req)["rows"],[{"value":4}])
+        other_grants["analyst"]=replace(other_grants["analyst"],
+            fields=other_grants["analyst"].fields-{"field.loans.status"})
+        self.assertEqual(other.dispatch("Q","analyst","月度借阅查询",self.req)["status"],"DENIED")
+        self.assertIsNone(other.audit[-1]["sql"])
+        self.assertEqual(self.run_scene("月度借阅查询")["rows"],[{"value":3}])
+        self.assertIsNone(self.registry._execution.get())
+
+    def test_context_cleared_even_when_dispatch_raises(self):
+        from unittest.mock import patch
+        with patch.object(self.host._host,"dispatch",side_effect=RuntimeError("fixture failure")):
+            with self.assertRaises(RuntimeError):
+                self.run_scene("月度借阅查询")
+        self.assertIsNone(self.registry._execution.get())
+        self.assertEqual(self.run_scene("月度借阅查询")["rows"],[{"value":3}])
+
+    def test_legacy_empty_directory_and_pinned_base_remain_supported(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from knowledge_catalog import load_catalog
+        with TemporaryDirectory() as tmp:
+            tmp=Path(tmp)
+            base=tmp/"base.json"
+            raw=load_catalog(PUBLISHED.parent/"query_graph_v3.json")
+            base.write_text(json.dumps(raw),encoding="utf-8")
+            pub=tmp/"pub";pub.mkdir()
+            old=Registry(pub,base_path=base)
+            host=Host(self.db,old)
+            self.assertEqual(old.scenes,{})
+            self.assertEqual(old.graph.objects,raw["objects"])
+            self.assertEqual(host.dispatch("Q","analyst","月度借阅查询",self.req)["status"],"NOT_AVAILABLE")
+            base.write_text("{}",encoding="utf-8")
+            (pub/"00_monthly.json").write_bytes((PUBLISHED/"00_monthly.json").read_bytes())
+            self.assertEqual(host.dispatch("Q","analyst","月度借阅查询",self.req)["rows"],[{"value":3}])
+            (pub/"00_monthly.json").unlink()
+            self.assertEqual(host.dispatch("Q","analyst","月度借阅查询",self.req)["status"],"NOT_AVAILABLE")
+            self.assertEqual(old.graph.objects,raw["objects"])
+
     def test_duplicate_alias_is_not_silent_preference(self):
         spec = copy.deepcopy(self.new)
         spec["aliases"]=["月度借阅查询"]

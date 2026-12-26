@@ -1,4 +1,4 @@
-# English technical checklist and roadmap
+# English research checklist and open questions
 
 Guide-Driven Tool Framework | 2026-12-26 | Research prototype
 
@@ -7,7 +7,10 @@ Guide-Driven Tool Framework | 2026-12-26 | Research prototype
 A model-independent tool architecture that keeps business knowledge, workflow
 definitions, reasoning, access authorization, execution, and receipt validation
 separate. A person or LLM may provide the logic. The tools do not acquire
-authority merely because a reasoning actor proposes an operation.
+authority merely because a reasoning actor proposes an operation. This is a
+reference implementation and evidence set, not a release roadmap for a
+production product. Unchecked items are research questions or scope boundaries,
+not required product features.
 
 ### Architecture checklist
 
@@ -32,7 +35,8 @@ authority merely because a reasoning actor proposes an operation.
   invalid publication retains the prior working snapshot.
 - [x] Isolated durable publication and scoped DLC branch merge experiments with
   conflict checks and historical replay.
-- [ ] Integrate lifecycle and production authorization into the generic runtime.
+- [ ] Investigate lifecycle and authorization boundaries under new research
+  conditions; production integration is not required for this reference prototype.
 
 ## 2. Reproducible demonstrations and evidence
 
@@ -80,7 +84,7 @@ Key reports:
 - [DLC governance design](DLC_GOVERNANCE.md)
 - [Item receipt reuse and dependency-scoped rechecking](ITEM_RECEIPT_REUSE.md)
 
-## 3. Recommended next extension: configurable cross-individual continuation
+## 3. Open research questions: configurable cross-individual continuation
 
 Different logic actors (people or models) can use the same Tool/Guide contract.
 This is a property of the interface, not a separate architectural performance
@@ -88,7 +92,7 @@ claim. Comparing how actors notice missing information or ask for clarification
 is a useful optional test of reasoning quality, not evidence that the tool
 architecture itself supports interchangeable callers.
 
-The current priority is recoverable collaboration across individuals:
+One remaining research direction is recoverable collaboration across individuals:
 preserve an operation's verified state so an authorized successor can continue
 without copying the previous individual's private reasoning or starting over.
 Recovery choices are registered in knowledge rather than hard-coded as a
@@ -118,16 +122,18 @@ universal behavior.
   field/metric definitions in the schema and tool layer.
 - [x] Isolated branch/commit/merge, scoped approval checks, combined-snapshot
   conflict checks, and versioned rollback. [Dec 24 experiments](../benchmarks/reference_frames/20261224/README.md).
-- [ ] Production integration: actual authentication, durable runtime checkpoints,
-  new source coordinate migration and cross-process hot snapshot publication.
+- [ ] Independent evidence for actual authentication, durable runtime checkpoints,
+  new source coordinate migration and cross-process hot snapshot publication;
+  not a promise to build a production service.
 - [ ] Real-world pilot with authorized de-identified data and measurable
   deployment constraints. Do not publish employer data or private material.
 
-## 4. Public repository readiness
+## 4. Public research reproducibility
 
 - [x] Provide an English architecture summary and checklist.
 - [x] Link executable code, repeatable tests, and limitations in the reports.
-- [x] Provide a short English quick-start walkthrough in the main README.
+- [x] Provide a standard-library minimal example, explicit expected results
+  and a falsifiable rule-ablation test in the main README.
 - [x] Define [CI for the standard-library suite and hot-scope check](../.github/workflows/ci.yml), using the same public run.py entry point.
 - [ ] Add an optional pinned benchmark dependency manifest and reproducible
   model download instructions with checksums.

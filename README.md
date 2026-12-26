@@ -1,35 +1,57 @@
 # Guide-Driven Tool Framework
-**指南驱动工具框架 · Research prototype / 架构原型**
+**指南驱动工具框架 · Executable research prototype / 可运行的架构研究原型**
 
-A model-independent architecture for business tools: knowledge defines the
-registered meaning and constraints, Guides define process, Tools implement
-capabilities, and independent checks govern execution. 人或 LLM 可以参与逻辑，
-但不能通过提案自行授予权限、重写业务规则或伪造执行结果。
+A model-independent architecture for business Tools. Knowledge defines
+registered business meaning and constraints; a Guide defines a process; a Tool
+implements a capability. Reasoning (human or model) can propose an operation,
+but independent checks govern execution and receipts.
 
-## Quick start / 最短入口
+**研究目标 / Research question:** Can new business scenes reuse registered
+knowledge, Guides and existing Tools without rewriting the dispatcher or
+weakening the execution boundary? This repository offers a reference design,
+small runnable examples, controlled experiments and counterexamples. It is
+intended to be easy to **verify**, not a ready-to-deploy business product.
 
-Python 3.10+，仅标准库，从仓库根目录：
+## Verify first / 开箱即验
+
+Python 3.10+，标准库即可。从仓库根目录运行，不需要模型、网络、外部数据库或真实账号：
 
 ```bash
-python prototype/demo_unified.py
-python -m unittest discover -s prototype -p 'test_*.py' -q
-python benchmarks/run.py hot_scope_check
+python prototype/query_extensions.py
+python -m unittest discover -s prototype -p "test_query_extensions.py" -v
 ```
 
-**Four core files / 四个核心入口**
+**One business question / 一个最小案例：** Count loan records that have a
+registered reminder. A loan may have multiple note rows; only the registered
+reminder type is eligible. The requested grain is the loan, not the note.
 
-| Entry | Responsibility |
+| Controlled change / 对照 | Actual expected observation / 预期观测 |
 | --- | --- |
-| [framework.py](prototype/framework.py) | MainGuide dispatcher: transitions, exceptions, finally, termination |
-| [unified_host.py](prototype/unified_host.py) | capability registration, publication, scoped dispatch and receipts |
-| [graph_query.py](prototype/graph_query.py) | symbol index, field/JOIN dependencies, Prepare/Inspect, permission and SQL execution |
-| [query_graph_v3.json](prototype/query_graph_v3.json) | catalog delta: extends [v2](prototype/query_graph_v2.json) by eight objects and thirteen relations; base digest and release are checked by [knowledge_catalog.py](prototype/knowledge_catalog.py) |
+| Ordinary JOIN then count (deliberately incorrect grain) | 5 |
+| Registered existence relation (EXISTS) | 3; demo X1 |
+| Add another matching child note | Still 3 |
+| Remove the registered reminder-use rule in an isolated copy | 4 |
+| Deny a required child field or omit its scope | DENIED; no SQL; demo X5 covers missing child scope |
 
-[English technical checklist](docs/ENGLISH_CHECKLIST.md) ·
-[Evidence and exact original replay](benchmarks/EVIDENCE.md) ·
-[Full previous design narrative (pinned)](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/README.md)
+The [11 executable tests](prototype/test_query_extensions.py) check these
+results against a real, fictional, in-memory SQLite database. They also test
+a tampered plan, a forbidden field and an unsupported one-to-many join.
 
-## 1. Architecture / 职责分离
+**Challenge it / 尝试反驳：** run only the knowledge-rule ablation:
+
+```bash
+python -m unittest discover -s prototype -p "test_query_extensions.py" -k test_child_status_rule_removal_control -v
+```
+
+That test removes just the outgoing `requires_rule` relation of
+`join.loan_reminders` from a freshly loaded catalog copy and expects 4 rather
+than 3. The original catalog stays unchanged. Try another predicate, child
+row, grant or relation and supply an independently calculated expected result.
+This is precisely the limitation being studied: structural verification cannot
+discover an internally consistent but wrong authoritative business definition
+without independent evidence.
+
+## Architecture / 职责分离
 
 ```mermaid
 flowchart TD
@@ -46,88 +68,75 @@ flowchart TD
     T -->|Unknown or exception| H
 ```
 
-- **Knowledge:** table, field, field usage, rule, relation, scope and Guide/Tool
-  reference. Original definitions are not inferred from similar text. The same
-  trusted snapshot supports independently implemented checks; it is not a
-  guarantee of external business truth.
-- **Guide:** inputs, outputs, next nodes, exceptions, cleanup, escalation.
-  Guide registration does not install missing executable capability.
-- **Tool:** independently registered implementation, input/output contract,
-  actual execution and validation. Runtime and data grants are separate.
-- **Index graph:** AND / OR / bounded NOT produce candidates relative to
-  registered knowledge. JOIN requires an explicitly registered relation, and
-  individually allowed links do not imply an allowed multi-table composition.
-- **Receipts:** distinguish repair from clarification, denial from empty
-  results, and unknown writes from confirmed failure. Do not cache raw query
-  results as audit evidence.
-
-## 2. One knowledge source, one runtime / 复用的粒度
-
-The original v2 graph contains 33 objects and 34 explicit edges. The v3 release
-adds eight objects and thirteen edges by reference instead of copying the entire
-catalog. The expanded graph is identical to the previous full snapshot
-(41 objects, 47 edges). The base bytes and release are pinned; a mismatch,
-duplicate edge, or object overwrite rejects publication. This publisher-approved
-release delta is **not** a business user's scene patch. Scene registration and
-data access retain their existing independent restrictions.
-
-[Scenario publication](prototype/scenario_registry.py) is now a compatibility
-interface over Publications and UnifiedHost; the prior independent implementation
-is retained in [a1c73b0](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/tree/a1c73b0ec979e1842264cef921ac56c454f0c4e9). [Unified Host](prototype/unified_host.py) now accepts its original
-additive scene format directly, alongside full-catalog scene manifests, through
-an explicitly configured `AdditiveSource` binding. Both formats and the compatibility API use the same publication, dispatch,
-query session adapter, additive knowledge compiler and query scene validator. The generic Host still
-validates every resulting scene against the installed capability and current
-caller grants. No new executable Tool is installed by a manifest. An
-unavailable Tool still needs real implementation.
-
-The demo registers the legacy source `library.query.read` against the trusted
-v3 base and existing `library.query` capability. Then it activates an unchanged
-north-return manifest in the same Host, while full-catalog and other Tool
-scenes remain available. See [merge validation](docs/SCENE_PUBLICATION_MERGE.md).
-
-
-| Example | Mechanism |
+| Read these four files / 四个核心入口 | Responsibility |
 | --- | --- |
-| [Library query](prototype/query_extensions.py) | SQLite query, required fields and predicates, registered one-to-many EXISTS; no fanout |
-| [Document category](prototype/routing_example.py) | Field-scoped text evidence; conflict or missing evidence stops |
-| [Reservation](prototype/registered_reservation.py) | Normal, denied and unknown-write paths |
-| [Carton conversion](prototype/carton_tool.py) | Add a new registered capability without replacing the dispatcher |
-| [Receiving review](docs/RECEIVING_COMPOSITION.md) | Compose two existing capabilities under a pinned scene; no stock write |
-| [OCR/query Guide example](benchmarks/reference_frames/20261224/ocr_query/README.zh.md) | Independently reusable OCR and SQL Tools; synthetic example, not production integration |
+| [query_graph_v3.json](prototype/query_graph_v3.json) | Knowledge objects and explicit relations; additive v3 release over immutable [v2](prototype/query_graph_v2.json) |
+| [graph_query.py](prototype/graph_query.py) | Index graph, field and JOIN dependencies, Prepare/Inspect, independent grants and bounded SQL |
+| [framework.py](prototype/framework.py) | MainGuide transitions, exceptions, cleanup and terminal receipts |
+| [unified_host.py](prototype/unified_host.py) | Register capabilities, publish knowledge/scenes, resolve scope and dispatch |
 
-## 3. Evidence / 已有实验，不叠加分母
+索引命中不是执行授权；A-B、B-C 分别成立也不代表 A-B-C 可用。MainGuide
+和 SubGuide 负责流程，缺少的 Tool 能力仍需独立开发。Prepare 与 Inspect
+读取同一已登记知识，但执行各自的职责；不把拒绝、澄清和未知伪装成空结果。
 
-All substantial experiments have separate fixtures, denominators and scope.
-Read the detailed summaries or replay from the pinned original commit.
+## Test a second scene / 验证复用
 
-| Topic | Evidence |
+```bash
+python prototype/demo_unified.py
+```
+
+One Host handles query, document routing and reservation. Publishing an unchanged
+additive north-return scene makes it available (result 1), while the original
+monthly query still returns 3. The carton Tool remains unavailable until its
+executable capability is independently registered. See [scene merge and
+compatibility validation](docs/SCENE_PUBLICATION_MERGE.md).
+The old callable entry is a research compatibility view of the same runtime,
+not another maintained dispatcher or a stable production API.
+
+Other runnable examples:
+[document routing](prototype/routing_example.py),
+[reservation](prototype/registered_reservation.py),
+[carton conversion](prototype/carton_tool.py),
+[receiving review](docs/RECEIVING_COMPOSITION.md), and
+[OCR/query composition](benchmarks/reference_frames/20261224/ocr_query/README.zh.md).
+
+## Evidence / 独立实验与复现
+
+```bash
+python -m unittest discover -s prototype -p "test_*.py" -q
+python benchmarks/run.py --help
+```
+
+The standard-library core has 166 regression tests. Large studies have
+separate workloads, denominators and optional dependencies. The benchmark
+runner isolates every replay; historical observations stay at pinned commits
+in the [evidence index](benchmarks/EVIDENCE.md), not overwritten by new runs.
+
+| Research topic | Evidence / 边界 |
 | --- | --- |
-| [GeoQuery](benchmarks/geoquery/README.md) | public-data diagnostic; registered templates only, 55 exact matches out of 279 total; no success on held-out query groups |
-| [Reference-frame and relation scale](benchmarks/reference_frames/README.md) | 9,000 physical tables; candidate set, space/time, actual vector and symbolic comparisons |
-| [December 24](benchmarks/reference_frames/20261224/README.md) | immutable source addresses, local reconstruction, durable and scoped DLC publication, hot index, cross-Tool OCR |
-| [December 25](benchmarks/reference_frames/20261225/README.md) | scoped field rules, SQL reuse, independent fallback, explicit composition, policy/recovery controls |
-| [Governance](docs/DLC_GOVERNANCE.md) | independent branch scopes, merge authority and conflict checking |
-| [Cross-individual recovery](docs/CROSS_INDIVIDUAL_RECOVERY.md) · [item receipts](docs/ITEM_RECEIPT_REUSE.md) | continuation and dependency-scoped recheck, not production authentication |
+| [Public GeoQuery](benchmarks/geoquery/README.md) | Registered templates: 55 exact matches out of 279 total; no success on held-out query groups |
+| [Reference frames and relation scale](benchmarks/reference_frames/README.md) | 9,000 physical tables; symbol/vector comparisons, candidate and storage costs |
+| [December 24](benchmarks/reference_frames/20261224/README.md) | Local reconstruction, durable and scoped publication, hot access, OCR/query |
+| [December 25](benchmarks/reference_frames/20261225/README.md) | Field-use trees, SQL reuse, independently checked composition and recovery |
+| [DLC scope governance](docs/DLC_GOVERNANCE.md) | Independent branches, merge validation and authority |
+| [Cross-individual recovery](docs/CROSS_INDIVIDUAL_RECOVERY.md) · [item receipts](docs/ITEM_RECEIPT_REUSE.md) | Continuation and dependency-scoped rechecking |
 
-One benchmark runner: `python benchmarks/run.py --help`. The previous dated
-runner commands still work. Every replay starts in a new temporary directory.
-The shared publication engine, two composition fixtures, and run configuration
-do not collapse independent evaluation contracts into one benchmark.
-Original large JSON observations are preserved at the exact historical Git
-revision, indexed with hashes in [EVIDENCE.md](benchmarks/EVIDENCE.md).
+[English technical checklist](docs/ENGLISH_CHECKLIST.md) ·
+[Original detailed design narrative](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/README.md)
 
-## 4. Honest boundaries / 证据边界
+## Limits and useful contributions / 边界与讨论
 
-This is a research prototype with synthetic and public-data diagnostics:
-no production deployment, security certification, arbitrary SQL AST verifier,
-real identity/permission service or distributed transaction guarantee.
-Internal validation cannot detect every internally consistent but incorrect
-business definition. Explain meanings to authorized external recipients and
-preserve a correction path. A remote eventual-consistency ABSENT is not proof
-of non-dispatch; native idempotency or stronger evidence is needed for retry.
+Research prototype, not a production MCP service, security certification,
+arbitrary-SQL verifier, language-model benchmark or distributed transaction
+guarantee. In particular, an unknown external write is not confirmed failure;
+eventual-consistency ABSENT requires further evidence or native idempotency.
+The 93.7% reduction reported in one limited two-hop experiment is the number
+of additional registered paths, not work hours. A successful fixture does
+not establish a universal solution.
 
-The independent publication-policy layer remains an extension, not a fully
-configurable OCR validation engine. The 93.7% reduction in one limited two-hop
-experiment concerns additional registered paths, not work hours. Architectural
-generality is a hypothesis to keep testing rather than a production claim.
+The most useful contribution is a reproducible counterexample: state the
+business question and expected result, provide the smallest authorized
+synthetic/public fixture, identify the changed condition, and report actual
+output and version. New mechanisms are added to answer a research question,
+not to promise deployment, integrations or user support. Employer data and
+private implementation are out of scope.

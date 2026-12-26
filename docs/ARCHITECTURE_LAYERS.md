@@ -11,6 +11,24 @@ may deliberately implement alternate algorithms, but are not installable engines
 | Reusable DLC | Actual Tool implementations and optional optimizations: SQL parsing/execution, OCR or routing, compact indexes, specialized policies. A capability is installed independently of publication or authorization. |
 | Expansion | Business knowledge, field-use constraints, permissions, declared Guides and recovery evidence; e.g. library query, document routing, reservation and receiving. `graph_query.py` implements the bounded query Tool, reused by the library and invoice scenes (including its compatibility import of Graph), not a second knowledge runtime. |
 
+## Six shared runtime primitives: current implementation vs. design
+
+| Primitive | Current boundary |
+| --- | --- |
+| Progress | MainGuide step traces and request phases; durable per-node checkpoint/resume is not implemented. |
+| Registration | Typed Guide/Tool and capability registration, append-only request events; distributed durable publication and item-level orchestration remain separate experiments. |
+| Error handling | Explicit transitions, exception and cleanup outcomes, and bounded step budget. Unsupported SQL scope is rejected in the implemented grammar. |
+| Identity and versions | Server-assigned request ID, bound requester, immutable admitted request and selected publication snapshot for recovery. Authentication is a trusted fixture input, not an implemented network service. |
+| Receipts and evidence | Business outcome and lifecycle state are distinguishable; query result values are not stored in the request ledger. Materials repair vs. business clarification and delivery completeness need fuller integration. |
+| Continuation and handoff | Reservation has a registered readback-only recovery Guide; unknown outcome does not authorize redispatch. Complete clarification-revision protocol and worker-loss supervision are not yet implemented. |
+
+The client can propose a plan but cannot grant itself permission. The service's
+formal access check is distinct from discovery/precheck. A later revocation
+does not retroactively cancel an operation already authorized under the
+prototype's explicit snapshot policy. Scope checking is relative to registered
+knowledge; an internally consistent but wrong business rule still needs
+independent external evidence.
+
 ## Request lifecycle
 
 The trusted host receives an authenticated requester and a client correlation

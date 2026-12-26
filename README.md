@@ -1,24 +1,27 @@
 # Guide-Driven Tool Framework
-**指南驱动工具框架 · Executable research prototype / 可运行的架构研究原型**
 
-A model-independent architecture for business Tools. Knowledge defines
-registered business meaning and constraints; a Guide defines a process; a Tool
-implements a capability. Reasoning (human or model) can propose an operation,
-but independent checks govern execution and receipts.
+**A deterministic, zero-third-party-dependency execution and verification layer for AI tools.** A model or human drafts a work order; registered knowledge, independent access checks and a fail-closed Guide state machine govern execution and explicit receipts.
 
-**研究目标 / Research question:** Can new business scenes reuse registered
-knowledge, Guides and existing Tools without rewriting the dispatcher or
-weakening the execution boundary? This repository offers a reference design,
-small runnable examples, controlled experiments and counterexamples. It is
-intended to be easy to **verify**, not a ready-to-deploy business product.
-
-## Verify first / 开箱即验
-
-Python 3.10+，标准库即可。从仓库根目录运行，不需要模型、网络、外部数据库或真实账号：
+**Quick check · Python 3.10+** (no model, network, account or package install):
 
 ```bash
-python prototype/query_extensions.py
-python -m unittest discover -s prototype -p "test_query_extensions.py" -v
+python3 -m unittest discover -s prototype -p "test_*.py"
+```
+
+**189/189 tests passed** (3.107 s in a local run; timing varies) · **108 relative Markdown links, 0 missing paths** · **Python standard library only** (core; optional benchmarks add dependencies).
+
+[Architecture and request lifecycle](docs/ARCHITECTURE_LAYERS.md) · [Reproducible evidence](benchmarks/EVIDENCE.md)
+
+![Client/server trust boundary and shared core, pluggable capabilities, business workflows](docs/architecture-overview.svg)
+
+指南驱动工具框架：模型负责理解与拟稿，服务端依据已登记的知识、流程、权限与实际访问范围独立校验，执行并返回明确回执。
+
+This is an **executable research prototype**, not a production MCP server. New business workflows should reuse the same core and registered capabilities without rewriting the dispatcher. The examples and counterexamples are designed to be easy to verify, not to promise universal correctness.
+
+## Verify a business rule / 开箱即验
+
+```bash
+python3 prototype/query_extensions.py
 ```
 
 **One business question / 一个最小案例：** Count loan records that have a
@@ -52,21 +55,6 @@ discover an internally consistent but wrong authoritative business definition
 without independent evidence.
 
 ## Architecture / 职责分离
-
-```mermaid
-flowchart TD
-    K[Versioned knowledge / 知识] --> P[Prepare]
-    K --> I[Inspect]
-    G[MainGuide / SubGuide] --> D[Dispatcher]
-    D --> P
-    P --> L[Logic: person or model]
-    L --> I
-    I --> A[Independent access and execution guard]
-    A --> T[Registered Tool implementation]
-    T --> R[Receipt]
-    I -->|Missing or ambiguous| H[Clarification or repair]
-    T -->|Unknown or exception| H
-```
 
 | Read these four files / 四个核心入口 | Responsibility |
 | --- | --- |
@@ -124,7 +112,7 @@ python -m unittest discover -s prototype -p "test_*.py" -q
 python benchmarks/run.py --help
 ```
 
-The standard-library core has 172 regression tests. Large studies have
+The standard-library core has 189 regression tests. Large studies have
 separate workloads, denominators and optional dependencies. The benchmark
 runner isolates every replay; historical observations stay at pinned commits
 in the [evidence index](benchmarks/EVIDENCE.md), not overwritten by new runs.

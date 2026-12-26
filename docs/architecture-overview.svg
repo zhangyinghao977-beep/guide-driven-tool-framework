@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-labelledby="title desc">
+  <title id="title">Guide-Driven Tool Framework: trust boundary and layered architecture</title>
+  <desc id="desc">An optional client or model drafts a request. Across the trust boundary, the service admits, verifies, executes and returns an explicit receipt. Registered business workflows compose reusable capabilities above a shared deterministic core.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#2563a7"/>
+    </marker>
+    <marker id="green-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#26785c"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="460" rx="22" fill="#f5f7fa"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" fill="#172b45">
+    <text x="28" y="36" font-size="23" font-weight="700">Propose freely. Execute only under checked rules.</text>
+    <text x="28" y="58" font-size="14" fill="#52647b">One shared runtime  ·  independently registered capabilities  ·  explicit business workflows</text>
+    <!-- client -->
+    <rect x="28" y="84" width="226" height="350" rx="16" fill="#fff" stroke="#c6d0de" stroke-width="1.5"/>
+    <text x="45" y="111" font-size="16" font-weight="700">CLIENT / AGENT</text>
+    <text x="45" y="131" font-size="13" fill="#a24c34">Not an authorization source</text>
+    <rect x="45" y="151" width="192" height="70" rx="10" fill="#eff4ff" stroke="#b5c8ea"/>
+    <text x="141" y="173" text-anchor="middle" font-size="14" font-weight="600">Human or optional LLM</text>
+    <text x="141" y="195" text-anchor="middle" font-size="13">Interpret and draft</text>
+    <text x="141" y="211" text-anchor="middle" font-size="12" fill="#52647b">No execution authority</text>
+    <rect x="45" y="327" width="192" height="77" rx="10" fill="#edf8f3" stroke="#b1d9c7"/>
+    <text x="141" y="351" text-anchor="middle" font-size="14" font-weight="600">Explain / clarify</text>
+    <text x="141" y="372" text-anchor="middle" font-size="13">Receipts, results or next step</text>
+    <text x="141" y="389" text-anchor="middle" font-size="12" fill="#52647b">Unknown stays unknown</text>
+    <!-- boundary -->
+    <line x1="292" y1="85" x2="292" y2="434" stroke="#b36b53" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="282" y="276" text-anchor="middle" transform="rotate(-90 282 276)" font-size="12" font-weight="600" fill="#a24c34">TRUST BOUNDARY</text>
+    <text x="300" y="158" text-anchor="start" font-size="11" fill="#2563a7">request</text>
+    <path d="M346 371 H237" fill="none" stroke="#26785c" stroke-width="2.5" marker-end="url(#green-arrow)"/>
+    <text x="309" y="361" text-anchor="middle" font-size="11" fill="#26785c">receipt</text>
+    <!-- service -->
+    <rect x="346" y="84" width="626" height="350" rx="16" fill="#fff" stroke="#b0c2d7" stroke-width="1.5"/>
+    <path d="M237 186 H320 V168 H361" fill="none" stroke="#2563a7" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text x="365" y="111" font-size="16" font-weight="700">SERVICE / REGISTERED RUNTIME</text>
+    <text x="365" y="127" font-size="12" fill="#52647b">Checks authority independently of client drafting</text>
+    <!-- execution pipeline -->
+    <g font-size="13" font-weight="600" text-anchor="middle">
+      <rect x="365" y="140" width="132" height="56" rx="9" fill="#eaf1fb" stroke="#9cb8db"/>
+      <text x="431" y="161">1 · Admit</text><text x="431" y="180" font-weight="400" font-size="12">Server request ID</text>
+      <rect x="518" y="140" width="132" height="56" rx="9" fill="#eaf1fb" stroke="#9cb8db"/>
+      <text x="584" y="161">2 · Verify</text><text x="584" y="180" font-weight="400" font-size="12">Scope + permission</text>
+      <rect x="671" y="140" width="132" height="56" rx="9" fill="#eaf1fb" stroke="#9cb8db"/>
+      <text x="737" y="161">3 · Execute</text><text x="737" y="180" font-weight="400" font-size="12">Registered Tool</text>
+      <rect x="824" y="140" width="129" height="56" rx="9" fill="#edf8f3" stroke="#a7cfbd"/>
+      <text x="888" y="161">4 · Receipt</text><text x="888" y="180" font-weight="400" font-size="12">Explicit outcome</text>
+    </g>
+    <path d="M497 168 H514" stroke="#2563a7" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M650 168 H667" stroke="#2563a7" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M803 168 H820" stroke="#2563a7" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <!-- layers -->
+    <rect x="365" y="215" width="588" height="56" rx="10" fill="#edf4ff" stroke="#a4bee1"/>
+    <text x="380" y="235" font-size="14" font-weight="700">SHARED CORE · Base</text>
+    <text x="380" y="253" font-size="13">Guide state machine  ·  knowledge graph &amp; scoped index  ·  request ledger</text>
+    <rect x="365" y="283" width="588" height="48" rx="10" fill="#f2effb" stroke="#c4b6e4"/>
+    <text x="380" y="302" font-size="14" font-weight="700">PLUGGABLE CAPABILITIES · DLC</text>
+    <text x="380" y="319" font-size="13">Query compilation / checking  ·  routing  ·  write and readback adapters</text>
+    <rect x="365" y="343" width="588" height="62" rx="10" fill="#edf8f3" stroke="#a7cfbd"/>
+    <text x="380" y="362" font-size="14" font-weight="700">BUSINESS WORKFLOWS · Expansions</text>
+    <text x="380" y="379" font-size="13">Registered knowledge + Guides + existing Tools</text>
+    <text x="380" y="395" font-size="12" fill="#52647b">Library query, invoice usage, reservation, document routing</text>
+    <text x="365" y="423" font-size="11.5" fill="#52647b">Reference prototype: trusted identity fixture; no production authentication or universal SQL proof.</text>
+  </g>
+</svg>

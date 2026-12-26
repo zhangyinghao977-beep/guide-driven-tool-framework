@@ -9,9 +9,10 @@ import hashlib
 import json
 from pathlib import Path
 from typing import Callable
+from types import MappingProxyType
 from framework import MainGuide
 from graph_query import Graph
-from knowledge_catalog import load_catalog
+from knowledge_catalog import load_catalog, merge_scene_patches, SCENE_PATCH_FIELDS
 
 @dataclass(frozen=True)
 class Session:
@@ -52,11 +53,19 @@ class RuntimeRegistry:
 
 REQUIRED = {"scene_id","aliases","capability","catalog","release","guide","context"}
 
+@dataclass(frozen=True)
+class AdditiveSource:
+    """Trusted format binding; the manifest cannot select a base or grant a Tool."""
+    catalog: str
+    capability: str
+
+
 class Publications:
-    def __init__(self, published_dir, catalog_dir, runtime):
+    def __init__(self, published_dir, catalog_dir, runtime, additive_sources=None):
         self.published_dir = Path(published_dir)
         self.catalog_dir = Path(catalog_dir).resolve()
         self.runtime = runtime
+        self.additive_sources = MappingProxyType(dict(additive_sources or {}))
         self.active = None
         self.fingerprint = None
         self.last_error = None
@@ -71,23 +80,79 @@ class Publications:
             raise ValueError("catalog outside publication root")
         return load_catalog(path)
 
+    def _materials(self, manifests):
+        """Normalize both registered scene formats into one publication candidate.
+
+        One raw catalog per reference coordinate, not one copy per scene. The
+        full snapshot and additive source are separate coordinates even when
+        they start from the same base.
+        """
+        base_cache = {}
+        def read(name):
+            if name not in base_cache:
+                base_cache[name] = self._catalog(name)
+            return base_cache[name]
+
+        materials, catalogs, groups = [], {}, {}
+        for m in manifests:
+            if not isinstance(m, dict):
+                raise ValueError("invalid publication shape")
+            if set(m) == REQUIRED:
+                key = ("full", m["capability"], m["catalog"])
+                if key not in catalogs:
+                    catalogs[key] = read(m["catalog"])
+                materials.append((m, key))
+            elif set(m) == SCENE_PATCH_FIELDS:
+                source = m["capability"]
+                if source not in self.additive_sources:
+                    raise ValueError("unregistered additive source")
+                groups.setdefault(source, []).append(m)
+            else:
+                raise ValueError("invalid publication shape")
+
+        for source, patches in groups.items():
+            binding = self.additive_sources[source]
+            # Runtime registration is required independently of scene publication.
+            self.runtime.get(binding.capability)
+            raw, scenes, _ = merge_scene_patches(read(binding.catalog), patches, {source})
+            key = ("additive", source, binding.catalog, binding.capability)
+            catalogs[key] = raw
+            # Derive Guide from the active registered relationship; the scene
+            # does not get to invent an execution target.
+            entries = {}
+            for edge in raw["edges"]:
+                if edge["relation"] == "entry_guide":
+                    entries.setdefault(edge["from"], set()).add(edge["to"])
+            for patch in scenes.values():
+                scenario = patch["scenario"]
+                guides = entries.get(scenario, set())
+                if len(guides) != 1:
+                    raise ValueError("expected one entry_guide")
+                manifest = {"scene_id":patch["scene_id"], "aliases":patch["aliases"],
+                            "capability":binding.capability, "catalog":binding.catalog,
+                            "release":raw["release"], "guide":next(iter(guides)),
+                            "context":{"scenario":scenario}}
+                materials.append((manifest, key))
+        return materials, catalogs
+
     def refresh(self):
         try:
             manifests = [json.loads(p.read_text(encoding="utf-8"))
                          for p in sorted(self.published_dir.glob("*.json"))]
-            materials = []
-            for m in manifests:
-                if set(m) != REQUIRED:
-                    raise ValueError("invalid publication shape")
-                materials.append((m,self._catalog(m["catalog"])))
-            fingerprint = hashlib.sha256(json.dumps([self.runtime.revision,materials],
-                         sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+            materials, catalogs = self._materials(manifests)
+            # Include raw sources once per coordinate; independently include
+            # every manifest and registry revision. Old head stays intact on
+            # any validation failure.
+            fingerprint = hashlib.sha256(json.dumps(
+                [self.runtime.revision, materials, sorted(catalogs.items())],
+                sort_keys=True, ensure_ascii=False).encode()).hexdigest()
             if fingerprint == self.fingerprint:
                 self.last_error = None
                 return True
             active = {}
             graphs = {}
-            for m, raw in materials:
+            for m, key in materials:
+                raw = catalogs[key]
                 scene_id = m["scene_id"]
                 if (not isinstance(scene_id,str) or not scene_id or scene_id in active
                         or not isinstance(m["aliases"],list) or not m["aliases"]
@@ -96,7 +161,6 @@ class Publications:
                         or not isinstance(m["context"],dict) or raw["release"] != m["release"]):
                     raise ValueError("invalid scene identity, aliases or release")
                 cap = self.runtime.get(m["capability"])
-                key = (m["capability"],m["catalog"])
                 if key not in graphs:
                     graphs[key] = Graph(raw, relation_types=cap.relation_types)
                 graph = graphs[key]

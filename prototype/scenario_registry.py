@@ -3,20 +3,17 @@
 Trusted, local, additive JSON manifests only. New executable capabilities require
 a separately approved adapter and binding; declaring a scene never grants access.
 """
-import copy
-import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from knowledge_catalog import load_catalog
+from knowledge_catalog import load_catalog, merge_scene_patches, SCENE_PATCH_FIELDS
+from capability_adapters import validate_query_scene, QUERY_IDS as QUERY_TOOL_IDS
 from graph_query import Graph, QueryService, client_order
 from query_extensions import EXT_GRANTS, fixture
 
-QUERY_TOOL_IDS = frozenset({"tool.prepare", "tool.inspect", "tool.access", "tool.plan",
-                            "tool.verify", "tool.execute"})
 CAPABILITIES = {"library.query.read": QUERY_TOOL_IDS}
 CAPABILITY_GRANTS = {actor: frozenset({"library.query.read"}) for actor in EXT_GRANTS}
-REQUIRED_FIELDS = {"base_release","scene_id","aliases","scenario","capability","objects","edges"}
+REQUIRED_FIELDS = SCENE_PATCH_FIELDS  # Compatibility for older callers.
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -35,36 +32,10 @@ class Registry:
         """Load complete candidate snapshot; publish in memory only after all checks."""
         try:
             manifests = [read_json(p) for p in sorted(self.directory.glob("*.json"))]
-            snapshot = json.dumps({"base": self.base, "manifests": manifests}, sort_keys=True, ensure_ascii=False)
-            fingerprint = hashlib.sha256(snapshot.encode("utf-8")).hexdigest()
+            raw, scenes, fingerprint = merge_scene_patches(self.base, manifests, CAPABILITIES)
             if self.fingerprint == fingerprint:
                 self.last_error = None
                 return True
-            raw = copy.deepcopy(self.base)
-            scenes = {}
-            scenario_refs = set()
-            for m in manifests:
-                if set(m) != REQUIRED_FIELDS or m["base_release"] != self.base["release"]:
-                    raise ValueError("unknown manifest schema or base version")
-                if (not isinstance(m["scene_id"], str) or not m["scene_id"] or m["scene_id"] in scenes
-                        or not isinstance(m["aliases"], list) or not m["aliases"]
-                        or any(not isinstance(a, str) or not a for a in m["aliases"])
-                        or len(m["aliases"]) != len(set(m["aliases"])) or m["scenario"] in scenario_refs):
-                    raise ValueError("invalid or duplicate scene or alias")
-                if m["capability"] not in CAPABILITIES:
-                    raise ValueError("unregistered executable capability")
-                objects, edges = m["objects"], m["edges"]
-                if set(objects) & set(raw["objects"]):
-                    raise ValueError("additive manifest cannot overwrite existing knowledge")
-                # Every patch edge must originate from a newly registered object.
-                # A new scene can reference existing definitions, but cannot edit them.
-                if any(e["from"] not in objects for e in edges):
-                    raise ValueError("manifest cannot amend existing object's relations")
-                raw["objects"].update(copy.deepcopy(objects))
-                raw["edges"].extend(copy.deepcopy(edges))
-                scenario_refs.add(m["scenario"])
-                scenes[m["scene_id"]] = m
-            raw["release"] += "+" + fingerprint[:16]
             graph = Graph(raw)
             for m in scenes.values():
                 scenario = m["scenario"]
@@ -73,13 +44,7 @@ class Registry:
                 # Static binding and transition validation: no handler executes here.
                 bindings = {id_: (lambda c: None) for id_ in CAPABILITIES[m["capability"]]}
                 graph.build_guide(guide, bindings)
-                metric_ids = graph.related(scenario,"allows_metric")
-                dimension_ids = graph.related(scenario,"allows_dimension")
-                if not metric_ids or not dimension_ids:
-                    raise ValueError("scene has no declared query scope")
-                for metric in metric_ids:
-                    for dimension in dimension_ids:
-                        graph.requirements(metric, dimension, scenario=scenario)
+                validate_query_scene({"context":{"scenario":scenario}, "guide":guide}, graph)
             # Single-process snapshot replacement, not a distributed publication transaction.
             self.graph, self.scenes, self.fingerprint = graph, scenes, fingerprint
             self.last_error = None

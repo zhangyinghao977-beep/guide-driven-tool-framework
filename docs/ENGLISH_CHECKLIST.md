@@ -24,7 +24,8 @@ authority merely because a reasoning actor proposes an operation.
 - [x] Reuse of existing knowledge and registered relationships. New scene
   declarations do not grant access or rewrite existing definitions.
 - [x] Explicit runtime capability registration, publication validation, and
-  independent caller authorization.
+  independent caller authorization. [Full and additive scene publication share
+  the generic Host](SCENE_PUBLICATION_MERGE.md).
 - [x] Cross-tool composition by exact scene reference, with distinct child
   question IDs, pinned publication snapshot, and independent grants.
 - [x] Audit and receipt separation. Missing receipts do not establish success;
@@ -42,7 +43,7 @@ cd prototype
 python -m unittest discover -s . -p 'test_*.py' -q
 ```
 
-**Current core regression suite: 154 tests.** The neural benchmark has
+**Current core regression suite: 163 tests.** The neural benchmark has
 separate optional dependencies and public model files.
 
 | Demonstration | Evidence and scope |

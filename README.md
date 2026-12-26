@@ -71,10 +71,20 @@ duplicate edge, or object overwrite rejects publication. This publisher-approved
 release delta is **not** a business user's scene patch. Scene registration and
 data access retain their existing independent restrictions.
 
-[Scenario publication](prototype/scenario_registry.py) demonstrates adding an
-authorized scenario by declarations alone; [unified host](prototype/unified_host.py)
-also supports independently installed capabilities. An unavailable Tool still
-needs real implementation.
+[Scenario publication](prototype/scenario_registry.py) is the retained legacy
+reference. [Unified Host](prototype/unified_host.py) now accepts its original
+additive scene format directly, alongside full-catalog scene manifests, through
+an explicitly configured `AdditiveSource` binding. Both paths use the same
+additive knowledge compiler and query scene validator. The generic Host still
+validates every resulting scene against the installed capability and current
+caller grants. No new executable Tool is installed by a manifest. An
+unavailable Tool still needs real implementation.
+
+The demo registers the legacy source `library.query.read` against the trusted
+v3 base and existing `library.query` capability. Then it activates an unchanged
+north-return manifest in the same Host, while full-catalog and other Tool
+scenes remain available. See [merge validation](docs/SCENE_PUBLICATION_MERGE.md).
+
 
 | Example | Mechanism |
 | --- | --- |

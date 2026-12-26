@@ -12,26 +12,33 @@ ROUTING_IDS = frozenset({"tool.routing.prepare","tool.routing.inspect","tool.rou
 RESERVATION_IDS = frozenset({"tool.reservation.prepare","tool.reservation.propose","tool.reservation.inspect",
                              "tool.reservation.execute","tool.reservation.receipt","tool.reservation.cleanup"})
 
+def validate_query_scene(scene, graph):
+    scenario = scene["context"]["scenario"]
+    graph.node(scenario, "scenario")
+    if graph.one(scenario, "entry_guide") != scene["guide"]:
+        raise ValueError("query guide differs from registered scenario")
+    metrics = graph.related(scenario, "allows_metric")
+    dimensions = graph.related(scenario, "allows_dimension")
+    if not metrics or not dimensions:
+        raise ValueError("scene has no declared query scope")
+    for metric in metrics:
+        for dimension in dimensions:
+            graph.requirements(metric, dimension, scenario=scenario)
+
+
 class DemoAdapters:
-    def __init__(self, runtime):
+    def __init__(self, runtime, query_grants=None):
         self.query_db = fixture()
+        self.query_grants = EXT_GRANTS if query_grants is None else query_grants
         self.reservation_db = sqlite3.connect(":memory:")
         self.reservation_rules = Rules("v1",frozenset({"alice"}),frozenset({"09:00","10:00"}))
-        def validate_query(scene, graph):
-            scenario = scene["context"]["scenario"]
-            graph.node(scenario,"scenario")
-            if graph.one(scenario,"entry_guide") != scene["guide"]:
-                raise ValueError("query guide differs from registered scenario")
-            for metric in graph.related(scenario,"allows_metric"):
-                for dimension in graph.related(scenario,"allows_dimension"):
-                    graph.requirements(metric,dimension,scenario=scenario)
 
         def open_query(qid, actor, request, scene, graph):
             scenario = scene["context"]["scenario"]
-            if actor not in EXT_GRANTS:
+            if actor not in self.query_grants:
                 raise PermissionError("actor not authorized")
             order = client_order(qid,request,graph,scenario)
-            service = QueryService(self.query_db,graph,grants=EXT_GRANTS,allowed_scenarios={scenario})
+            service = QueryService(self.query_db,graph,grants=self.query_grants,allowed_scenarios={scenario})
             bindings, finish = service.bind_query(qid,order,actor,scenario)
             def wrap(receipt):
                 reply = finish(receipt)
@@ -75,7 +82,7 @@ class DemoAdapters:
                 return {"question_id":qid,"status":status,"next_action":action},{"cleanup_count":sub.cleaned}
             return Session(req,bindings,finish,{"DispatchTimeout":DispatchTimeout})
 
-        runtime.register("library.query",Capability(QUERY_IDS,open_query,validate_query))
+        runtime.register("library.query",Capability(QUERY_IDS,open_query,validate_query_scene))
         runtime.register("document.routing",Capability(ROUTING_IDS,open_routing,validate_routing,
                          relation_types={"supports_category":("phrase","category")}))
         runtime.register("device.reservation",Capability(RESERVATION_IDS,open_reservation,validate_reservation,

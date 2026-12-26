@@ -19,3 +19,5 @@ Python 3.12.16；标准库。随附仓库三个未经修改的源码文件。
 PYTHONHASHSEED=0 python continuous.py
 ```
 continuous_results.json: 最终运行记录；原仓库 148 项回归另行通过。原始实验运行时未修改公开仓库。
+
+Original recorded output / 原始观测：[continuous_results.json](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/benchmarks/reference_frames/20261224/continuous/continuous_results.json)。

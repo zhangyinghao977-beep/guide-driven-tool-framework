@@ -121,6 +121,11 @@ class LoopTests(unittest.TestCase):
         self.convert()
         self.assertEqual(self.host.audit[-1],{"question_id":"C","status":"NOT_AVAILABLE"})
 
+    def test_malformed_routing_request_stops_with_receipt(self):
+        reply = self.host.dispatch("ERR","analyst","单据类别建议",{})
+        self.assertEqual(reply, {"question_id":"ERR","status":"GUIDE_EXCEPTION","next_action":"manual_review"})
+        self.assertEqual(self.host.audit[-1]["status"],"GUIDE_EXCEPTION")
+
     def test_routing_review_and_query_guard(self):
         result = self.host.dispatch("D","analyst","单据类别建议",
           {"lines":[{"field":"description","text":"Book repair"},{"field":"item_name","text":"Device repair"}]})

@@ -8,6 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from knowledge_catalog import load_catalog
 from graph_query import Graph, QueryService, client_order
 from query_extensions import EXT_GRANTS, fixture
 
@@ -23,7 +24,7 @@ def read_json(path):
 class Registry:
     def __init__(self, directory, base_path=None):
         self.directory = Path(directory)
-        self.base = read_json(base_path or Path(__file__).with_name("query_graph_v3.json"))
+        self.base = load_catalog(base_path or Path(__file__).with_name("query_graph_v3.json"))
         self.graph = None
         self.scenes = {}
         self.fingerprint = None

@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Callable
 from framework import MainGuide
 from graph_query import Graph
+from knowledge_catalog import load_catalog
 
 @dataclass(frozen=True)
 class Session:
@@ -68,7 +69,7 @@ class Publications:
         path = (self.catalog_dir / name).resolve()
         if path.parent != self.catalog_dir:
             raise ValueError("catalog outside publication root")
-        return json.loads(path.read_text(encoding="utf-8"))
+        return load_catalog(path)
 
     def refresh(self):
         try:
@@ -175,7 +176,7 @@ class UnifiedHost:
             if reply.get("question_id") != question_id or "status" not in reply:
                 raise ValueError("invalid receipt")
         except (ValueError,TypeError,KeyError,AttributeError,PermissionError):
-            reply = simple("GUIDE_EXCEPTION","manual_review")
+            reply = {"question_id":question_id,"status":"GUIDE_EXCEPTION","next_action":"manual_review"}
         self.audit.append({"question_id":question_id,"scene_id":scene["scene_id"],
                            "capability":scene["capability"],"knowledge_release":graph.release,
                            "status":reply["status"],"trace":recorded_trace,"domain":domain_audit})

@@ -36,3 +36,5 @@ Python 3.12.16 / SQLite 3.55.0，3000 个虚构业务域，每域实际建立 in
 每组各自分母；错误包含与独立业务预期的完整结果不一致（不累计历史实验）。附件 JOIN 只在具有多有效附件且金额非零等条件时产生错误；无差异不能证明写法正确。示例：某域混合统计应得金额9000、单据数13，误把金额启用条件作用于整表后得9000、7。另一域有效附件关联应得3280，错误JOIN得6560。表级规则既不能缺失，也不能越过参考系普遍套用；同一字段的用途、多个指标的条件归属及JOIN禁忌是必须保留的语义。
 
 原始 JSON 含每轮统计、完整规则树、各消融抽样及域0的 SQL/结果。原型仅处理事先登记的有限用法，不证明任意 SQL 的等价性、真实授权安全、自动知识抽象或实际企业性能。
+
+Original recorded output / 原始观测：[results.json](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/benchmarks/reference_frames/20261225/usage_tree/results.json)。

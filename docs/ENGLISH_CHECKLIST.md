@@ -1,6 +1,6 @@
 # English technical checklist and roadmap
 
-Guide-Driven Tool Framework | 2026-12-24 | Research prototype
+Guide-Driven Tool Framework | 2026-12-26 | Research prototype
 
 ## 1. What the framework is
 
@@ -42,7 +42,7 @@ cd prototype
 python -m unittest discover -s . -p 'test_*.py' -q
 ```
 
-**Current verified result: 148/148 tests passed.** The neural benchmark has
+**Current core regression suite: 154 tests.** The neural benchmark has
 separate optional dependencies and public model files.
 
 | Demonstration | Evidence and scope |
@@ -67,6 +67,8 @@ separate optional dependencies and public model files.
 | Retrieval comparison | BM25, actual quantized MiniLM/FAISS, and symbolic retrieval, with separately reported global and scoped results |
 | Matched-reference comparison | 112 authored questions, same knowledge and scope; registered cases and unknown paraphrases evaluated separately |
 | Cost measurement | Model weights/tokenizer, vector payload and measured whole-process memory reported separately; no production latency claim |
+
+Original detailed observations: [pinned evidence index](../benchmarks/EVIDENCE.md).
 
 Key reports:
 - [Semantic table constraints](../benchmarks/reference_frames/TABLE_CONSTRAINTS.md)

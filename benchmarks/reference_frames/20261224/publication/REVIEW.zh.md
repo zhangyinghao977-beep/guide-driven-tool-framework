@@ -36,3 +36,5 @@ Python 3.12.16，SQLite 3.55.0，标准库。随附上游三个源文件未经�
 PYTHONHASHSEED=0 python durable.py
 ```
 脚本生成新的测试目录与 SQLite 文件；不改变其他文件。原仓库 148 项回归另行通过。
+
+Original recorded output / 原始观测：[durable_results.json](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/benchmarks/reference_frames/20261224/publication/durable_results.json)。

@@ -2,10 +2,11 @@
 from dataclasses import replace
 import json
 from pathlib import Path
+from knowledge_catalog import load_catalog
 from graph_query import Graph, QueryService, GRANTS, fixture as base_fixture, client_order
 
 def load_graph():
-    return Graph(json.loads(Path(__file__).with_name("query_graph_v3.json").read_text(encoding="utf-8")))
+    return Graph(load_catalog(Path(__file__).with_name("query_graph_v3.json")))
 
 def fixture():
     db = base_fixture()

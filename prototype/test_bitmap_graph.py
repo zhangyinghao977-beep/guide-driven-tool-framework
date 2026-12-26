@@ -1,5 +1,5 @@
 import copy
-import json
+from knowledge_catalog import load_catalog
 import unittest
 from pathlib import Path
 from dataclasses import replace
@@ -18,7 +18,7 @@ def negate(arg):
 
 class BitmapGraphTests(unittest.TestCase):
     def setUp(self):
-        self.raw=json.loads(Path(__file__).with_name("query_graph_v3.json").read_text(encoding="utf-8"))
+        self.raw=load_catalog(Path(__file__).with_name("query_graph_v3.json"))
         self.graph=Graph(self.raw)
         self.scope=("table.loans","table.books","table.loan_notes")
         self.req={"metric_term":"归还笔数","dimension_term":"总计","month":"2026-01"}

@@ -87,3 +87,7 @@ core suite passed 148 tests separately. The hot-scope regression passed four
 tests, including all 32 valid query outputs and the 10,000-key unknown flood;
 the expensive repeated-load timing batch was not rerun during integration.
 The historical raw measurement files are unchanged.
+
+## Historical record / 原始证据
+
+Large recorded outputs remain accessible at the exact pre-refactor revision through the [evidence index](../../EVIDENCE.md). Current replays use the shared `python benchmarks/run.py <experiment>` entry point; the dated runner is a compatibility wrapper. Timing observations are not overwritten.

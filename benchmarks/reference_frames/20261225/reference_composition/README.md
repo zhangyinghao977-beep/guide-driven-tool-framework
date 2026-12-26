@@ -50,4 +50,4 @@ Python 3.12.16、SQLite 3.55.0；3000域，3表/域，共9000张物理表、1620
 python3 benchmark.py --domains 3000
 ```
 
-results.json记录各组、宽松判定反例、完整SQL、抽样输出及计时。
+[results.json](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/benchmarks/reference_frames/20261225/reference_composition/results.json)记录各组、宽松判定反例、完整SQL、抽样输出及计时。

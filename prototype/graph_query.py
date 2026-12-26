@@ -12,6 +12,7 @@ from pathlib import Path
 import sqlite3
 from framework import Guide, MainGuide, Node, Step
 from bitmap_graph import BitmapGraph, UnknownConstraint
+from knowledge_catalog import load_catalog
 
 RELATIONS = {
     "belongs_to": ("field", "table"),
@@ -54,7 +55,7 @@ class Graph:
 
     @classmethod
     def load(cls):
-        return cls(json.loads(Path(__file__).with_name("query_graph_v2.json").read_text(encoding="utf-8")))
+        return cls(load_catalog(Path(__file__).with_name("query_graph_v2.json")))
 
     def node(self, id_, kind=None):
         node = self.objects[id_]

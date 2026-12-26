@@ -1,0 +1,3 @@
+# This immutable base is referenced by its exact file digest; preserve LF on
+# Windows checkouts as well.
+prototype/query_graph_v2.json text eol=lf

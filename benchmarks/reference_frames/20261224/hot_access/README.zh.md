@@ -23,3 +23,9 @@ PYTHONHASHSEED=0 python coded_driver.py
 BENCH_WORKERS=1 PYTHONHASHSEED=0 python serial_driver.py
 ```
 warm_results.json 四路主结果；optimized_results.json 两路编码额外对照；serial_results.json 单线程诊断，各自 32/32。queries.json 记录请求条件。未测写并发、实际物理 IO、缓存失效和运行时跨版本更换。查询本身使用冻结已登记的原文及回执，没有测自然语义生成或权限。
+
+Original recorded output / 原始观测：[optimized_results.json](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/benchmarks/reference_frames/20261224/hot_access/optimized_results.json)。
+
+Original recorded output / 原始观测：[serial_results.json](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/benchmarks/reference_frames/20261224/hot_access/serial_results.json)。
+
+Original recorded output / 原始观测：[warm_results.json](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/benchmarks/reference_frames/20261224/hot_access/warm_results.json)。

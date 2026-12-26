@@ -48,3 +48,5 @@ python3 benchmark.py --domains 3000
 ```
 
 结果JSON保存每组审核/执行次数、外部判定、错误SQL反例及抽样。代码只演示有限混合统计场景、信任内存源和同一进程的独立逻辑；未测异构任意SQL、真实身份与撤权并发、数据库持久化/阶段崩溃、生产性能或实际不同实现的组织隔离。不把复用、重建和审核等同：同一个坏翻译器可以在两条路径上生成同样错误。
+
+Original recorded output / 原始观测：[results.json](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/benchmarks/reference_frames/20261225/independent_fallback/results.json)。

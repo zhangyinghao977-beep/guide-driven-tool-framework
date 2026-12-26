@@ -1,4 +1,4 @@
-import json
+from knowledge_catalog import load_catalog
 import unittest
 from dataclasses import replace
 from pathlib import Path
@@ -7,7 +7,7 @@ from query_extensions import fixture, EXT_GRANTS
 
 class ExtensionTests(unittest.TestCase):
     def setUp(self):
-        self.raw = json.loads(Path(__file__).with_name("query_graph_v3.json").read_text(encoding="utf-8"))
+        self.raw = load_catalog(Path(__file__).with_name("query_graph_v3.json"))
         self.db = fixture()
         self.reqs = {"metric_term": "曾催还的借阅笔数", "dimension_term": "总计", "month": "2026-01"}
     def tearDown(self):

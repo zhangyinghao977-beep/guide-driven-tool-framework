@@ -54,4 +54,4 @@ python permission_control.py
 python make_report.py
 ```
 
-公开快照保留 `recorded_summary.json`（重复观测相同字段及中位数、极值），`construction_sweep_summary.json` 和 `permission_control.json`；运行脚本可重新生成完整原始观测，不覆盖公开快照。
+公开快照保留 [`recorded_summary.json`](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/benchmarks/reference_frames/20261225/sql_reuse/recorded_summary.json)（重复观测相同字段及中位数、极值），`construction_sweep_summary.json` 和 `permission_control.json`；运行脚本可重新生成完整原始观测，不覆盖公开快照。

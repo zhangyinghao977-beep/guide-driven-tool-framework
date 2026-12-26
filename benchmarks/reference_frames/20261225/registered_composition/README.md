@@ -38,3 +38,5 @@ python3 benchmark.py --domains 3000
 ```
 
 Python 3.12.16、SQLite 3.55.0。JSON保存分项结果、故障合同、抽样SQL。闭合语法和有限两指标单分组；未证明任意关联、任意SQL、实际权限撤销并发或真实业务知识正确性。关系撤销是进程内确定性的故障注入。
+
+Original recorded output / 原始观测：[results.json](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/benchmarks/reference_frames/20261225/registered_composition/results.json)。

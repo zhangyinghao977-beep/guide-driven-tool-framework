@@ -66,3 +66,7 @@ revocation between precheck and execute under the local mock lock.
   inconclusive. A retry requires a remote native idempotency key (or an
   authoritative proof of non-dispatch); a locally assigned key alone is not
   enough. Keep UNKNOWN distinct from confirmed failure.
+
+## Historical record / 原始证据
+
+Large recorded outputs remain accessible at the exact pre-refactor revision through the [evidence index](../../EVIDENCE.md). Current replays use the shared `python benchmarks/run.py <experiment>` entry point; the dated runner is a compatibility wrapper. Timing observations are not overwritten.

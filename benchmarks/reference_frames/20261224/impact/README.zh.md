@@ -19,4 +19,4 @@ Python 3.12.16，标准库。直接用附带的 3 份未改源码即可。
 ```bash
 PYTHONHASHSEED=0 python impact_test.py
 ```
-impact_results.json 包含最终独立运行的 7 个核心变更场景以及 8 个规模梯度、计时、抽样及边界。原仓库 unittest discover 148 项另行通过，不能与本试验累计。
+[impact_results.json](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/benchmarks/reference_frames/20261224/impact/impact_results.json) 包含最终独立运行的 7 个核心变更场景以及 8 个规模梯度、计时、抽样及边界。原仓库 unittest discover 148 项另行通过，不能与本试验累计。

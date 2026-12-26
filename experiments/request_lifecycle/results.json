@@ -1,0 +1,39 @@
+{
+  "query_with_mutating_tool_and_replay": {
+    "cases": 3000,
+    "actual_sql": 3000
+  },
+  "changed_request_cross_owner_forged_id": {
+    "cases": 3000,
+    "actual_sql": 0
+  },
+  "payload_cannot_grant_access": {
+    "cases": 3000,
+    "actual_sql": 0
+  },
+  "revoke_before_first_check": {
+    "cases": 3000,
+    "actual_sql": 0
+  },
+  "write_committed_reply_lost_restart": {
+    "cases": 3000,
+    "dispatches": 3000,
+    "rows": 3000,
+    "duplicate_writes": 0
+  },
+  "absent_not_permission_to_retry": {
+    "cases": 3000,
+    "dispatches": 3000,
+    "rows": 0,
+    "automatic_retries": 0
+  },
+  "two_connection_dispatch_race": {
+    "cases": 300,
+    "exactly_one_sql": 300
+  },
+  "unfinished_claim_after_restart": {
+    "cases": 1,
+    "redispatches": 0,
+    "state": "RUNNING"
+  }
+}

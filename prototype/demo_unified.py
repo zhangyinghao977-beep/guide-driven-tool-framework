@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 from unified_host import AdditiveSource,RuntimeRegistry,Publications,UnifiedHost
 from capability_adapters import DemoAdapters
 from carton_tool import register as register_carton
+from invoice_example import register as register_invoice
 
 def demo():
     root = Path(__file__).parent
@@ -16,6 +17,7 @@ def demo():
         adapters = DemoAdapters(runtime)
         grants = {"analyst":frozenset({"library.query","document.routing"}),
                   "alice":frozenset({"device.reservation","carton.convert"})}
+        invoice_db=None
         try:
             host = UnifiedHost(runtime,Publications(directory,root,runtime,
                 additive_sources={"library.query.read":AdditiveSource("query_graph_v3.json","library.query")}),grants)
@@ -41,9 +43,21 @@ def demo():
             print("registered:",request("C2","alice","纸箱数量换算",{"cartons":3}))
             print("original:",request("Q2","analyst","月度借阅查询",
                 {"metric_term":"归还笔数","dimension_term":"总计","month":"2026-01"}))
+            # New expansion: registered query Tool, different catalog/rules.
+            invoice_db=register_invoice(runtime)
+            grants["alice"] |= {"invoice.query"}  # trusted app authorizes the capability
+            for name in ("04_invoice_stats.json","05_invoice_refund.json"):
+                (directory/name).write_bytes((samples/name).read_bytes())
+            for nonce,alias,measure in (("I1","示例单据统计","有效金额"),
+                                        ("I2","示例单据统计","单据笔数"),
+                                        ("I3","示例退款核对","退款金额")):
+                print("invoice:", request(nonce,"alice",alias,
+                    {"metric_term":measure,"dimension_term":"总计","month":"2026-01"}))
         finally:
             if "host" in locals():
                 host.requests.close()
+            if invoice_db is not None:
+                invoice_db.close()
             adapters.close()
 
 if __name__=="__main__":

@@ -1,0 +1,13 @@
+{
+  "scene_id": "invoice_refund",
+  "aliases": [
+    "示例退款核对"
+  ],
+  "capability": "invoice.query",
+  "catalog": "invoice_usage_knowledge.json",
+  "release": "invoice-usage-v1",
+  "guide": "guide.query.main",
+  "context": {
+    "scenario": "scenario.invoice.refund"
+  }
+}

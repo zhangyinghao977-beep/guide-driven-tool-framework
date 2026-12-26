@@ -117,9 +117,13 @@ class Reader:
             self.expect("AS")
             self.expect("group_key")
             self.expect(",")
-        self.expect("COUNT")
-        self.expect("(")
-        operation = "count_distinct" if self.take("DISTINCT") else "count"
+        if self.take("COUNT"):
+            self.expect("(")
+            operation = "count_distinct" if self.take("DISTINCT") else "count"
+        else:
+            self.expect("SUM")
+            self.expect("(")
+            operation = "sum"
         measure = self.field()
         self.expect(")")
         self.expect("AS")
@@ -145,11 +149,29 @@ class Reader:
         return (operation, measure, dim, base, tuple(joins), filters, group, order)
 
 
+def registered_query_scope(graph,scenario):
+    """Root and access field are registered together. The library sample's
+    original identifiers remain a deliberate legacy compatibility contract.
+    New schemas must explicitly register both references.
+    """
+    roots=graph.related(scenario,"query_root")
+    access=graph.related(scenario,"query_access_field")
+    if not roots and not access and graph.node(scenario).get("frame") is None:
+        root,field="table.loans","field.loans.branch"
+        graph.node(root,"table");graph.node(field,"field")
+    elif len(roots)==len(access)==1:
+        root,field=roots[0],access[0]
+    else:
+        raise ScopeViolation("incomplete query scope registration")
+    if graph.one(field,"belongs_to")!=root:
+        raise ScopeViolation("access field is not on the registered root")
+    return root,field
+
 def expected_contract(order, graph, grant):
     """Read registered facts; retain predicate ownership/placement separately.
 
-    The current prototype has a declared loans-root, one measure and at most
-    one grouping field. These restrictions are intentional, not inferred SQL.
+    One registered root, one measure and at most one grouping field.
+    These restrictions are intentional, not inferred SQL.
     """
     refs = graph.requirements(order["metric"], order["dimension"], order["scenario"])
 
@@ -179,7 +201,8 @@ def expected_contract(order, graph, grant):
     def owner(key):
         return graph.one(graph.one(key, "predicate_field"), "belongs_to")
 
-    visible, existence = {"table.loans"}, set()
+    root,_=registered_query_scope(graph,order["scenario"])
+    visible, existence = {root}, set()
     joins, exists_clauses, placed = [], [], set()
     for key in refs["join"]:
         j = graph.node(key, "join")
@@ -221,7 +244,7 @@ def expected_contract(order, graph, grant):
         raise ScopeViolation("where rule outside visible scope")
     filters = [predicate(r) for r in where] + exists_clauses
     metric = graph.node(order["metric"], "metric")
-    if metric["operation"] not in ("count", "count_distinct"):
+    if metric["operation"] not in ("count", "count_distinct","sum"):
         raise ScopeViolation("unsupported registered measure")
     dims = graph.related(order["dimension"], "uses_field")
     if len(dims) > 1:
@@ -231,7 +254,7 @@ def expected_contract(order, graph, grant):
         raise ScopeViolation("projection outside visible scope")
     dim = field(dims[0]) if dims else None
     return (metric["operation"], field(measure), dim,
-            table("table.loans"), tuple(joins), conjunction(filters), dim, dim)
+            table(root), tuple(joins), conjunction(filters), dim, dim)
 
 
 def verify_sql_scope(sql, params, order, graph, grant):

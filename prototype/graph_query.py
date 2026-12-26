@@ -13,7 +13,7 @@ import sqlite3
 from framework import Guide, MainGuide, Node, Step
 from bitmap_graph import BitmapGraph, UnknownConstraint
 from knowledge_catalog import load_catalog
-from sql_scope import ScopeViolation, verify_sql_scope
+from sql_scope import ScopeViolation, verify_sql_scope, registered_query_scope
 
 # Historical imports remain available for existing examples and tests.
 from knowledge_graph import Graph, Conflict, RELATIONS, DEPENDENCIES
@@ -100,12 +100,15 @@ def check_access(order, graph, grant):
     if grant is None or not grant.branches:
         return False
     expected = graph.requirements(order["metric"], order["dimension"], scenario=order["scenario"])
-    # The caller cannot remove the authoritative scope predicate via the proposal.
+    # Exact authorized branch predicate on the registered scope field.
+    # A requested or similarly named field cannot select the access boundary.
+    _,scope_field=registered_query_scope(graph,order["scenario"])
+    branch_rules=[r for r in expected["predicate"]
+                  if graph.one(r,"predicate_field")==scope_field and
+                  graph.node(r)=={"kind":"predicate","operator":"in",
+                                 "parameter":"authorized_branches","placement":"where"}]
     if (order["requirements"] != expected or order["metric"] not in grant.metrics or
-            order["dimension"] not in grant.dimensions or "rule.branch_scope" not in expected["predicate"] or
-            graph.one("rule.branch_scope", "predicate_field") != "field.loans.branch" or
-            graph.node("rule.branch_scope") != {"kind": "predicate", "operator": "in",
-                                               "parameter": "authorized_branches", "placement": "where"}):
+            order["dimension"] not in grant.dimensions or len(branch_rules)!=1):
         return False
     required = set(expected["field"])
     return required <= grant.fields and not required & grant.banned
@@ -139,15 +142,16 @@ def compiler(plan, graph, grant):
         raise ValueError("unsupported predicate")
     metric = graph.node(plan["metric"], "metric")
     measure = sql_field(graph.one(plan["metric"], "uses_field"))
-    aggregate = {"count": f"COUNT({measure})", "count_distinct": f"COUNT(DISTINCT {measure})"}[metric["operation"]]
+    aggregate = {"count": f"COUNT({measure})", "count_distinct": f"COUNT(DISTINCT {measure})", "sum": f"SUM({measure})"}[metric["operation"]]
     dims = graph.related(plan["dimension"], "uses_field")
     if len(dims) > 1:
         raise ValueError("unsupported dimension")
     dim = sql_field(dims[0]) if dims else None
     projection = f"{dim} AS group_key, {aggregate} AS value" if dim else f"{aggregate} AS value"
-    base = graph.node("table.loans", "table")
+    root,_=registered_query_scope(graph,plan["scenario"])
+    base = graph.node(root, "table")
     sql = f"SELECT {projection} FROM {identifier(base['physical'])} {identifier(base['alias'])}"
-    params, join_predicates, tables = [], set(), {"table.loans"}
+    params, join_predicates, tables = [], set(), {root}
     existence_tables, existence_filters = set(), []
     for id_ in requirements["join"]:
         j = graph.node(id_, "join")

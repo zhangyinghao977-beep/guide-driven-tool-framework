@@ -2,12 +2,14 @@
 
 The base must be playable: it implements a common mechanism once, rather than
 asking each business expansion to invent a dispatcher, knowledge graph or FSM.
+The evidence directory is a fourth, non-runtime layer: experimental controls
+may deliberately implement alternate algorithms, but are not installable engines.
 
 | Layer | Current reference implementation |
 | --- | --- |
-| Base | `knowledge_graph.py`, `bitmap_graph.py`, `knowledge_catalog.py`: explicit knowledge, dependency and Guide/Tool contracts. `framework.py`: MainGuide transitions, exception, cleanup and detached node input. `unified_host.py`: registered runtime, publication and dispatch. `recovery_ledger.py` + `request_ledger.py`: one event/transition ledger with request admission. |
+| Base | `knowledge_graph.py`, `bitmap_graph.py`, `knowledge_catalog.py`: explicit knowledge, dependency, reference-scoped usage and Guide/Tool contracts. `framework.py`: MainGuide transitions, exception, cleanup and detached node input. `unified_host.py`: registered runtime, publication and dispatch. `recovery_ledger.py` + `request_ledger.py`: one event/transition ledger with request admission. |
 | Reusable DLC | Actual Tool implementations and optional optimizations: SQL parsing/execution, OCR or routing, compact indexes, specialized policies. A capability is installed independently of publication or authorization. |
-| Expansion | Business knowledge, field-use constraints, permissions, declared Guides and recovery evidence; e.g. library query, document routing, reservation and receiving. `graph_query.py` is the bounded library-query implementation (including its compatibility import of Graph), not a second knowledge runtime. |
+| Expansion | Business knowledge, field-use constraints, permissions, declared Guides and recovery evidence; e.g. library query, document routing, reservation and receiving. `graph_query.py` implements the bounded query Tool, reused by the library and invoice scenes (including its compatibility import of Graph), not a second knowledge runtime. |
 
 ## Request lifecycle
 
@@ -38,6 +40,40 @@ clarification revision/resume, external evidence truth, sensitive request
 retention and item-level receipt integration need separate design/verification.
 A RUNNING request lacking proof of worker termination is not rerun.
 
+## Knowledge usage and fixed reference frames
+
+`usage_of` attaches a leaf to its field or table. A metric or dimension chooses
+an explicit `uses_usage` leaf; operation and scenario frame must agree. Table
+leaves supply mandatory rules only within their registered frame. Unknown scope
+and missing field use are rejected, not substituted with every adjacent rule.
+Dependency edges are typed, and a trusted capability may separately declare
+which additional types are dependencies. Published graphs expose detached
+node reads and sealed relation maps; changing the source requires a new
+publication. This is protection from ordinary incidental edits, not Python
+sandboxing.
+
+The additive `invoice_usage_knowledge.json` reuses the existing query Guide
+and Tool contracts. Its scenarios declare their root and access field; the
+independent SQL reader checks the actual bound SQL against that registered
+scope. The original library sample retains its legacy root contract.
+One query selects one measure (COUNT, COUNT DISTINCT or SUM) and at most one
+grouping field. The example uses synthetic invoice rows: valid amount 100,
+non-refund count 2, refund-audit amount 400. A field-local active condition
+must not leak into the count or audit reference. The catalog is not a universal
+SQL compiler; multi-measure SQL with separate local predicates and arbitrary
+multi-table composition still need verified support.
+
+Reproduce the same registered Host demonstration:
+```bash
+python prototype/demo_unified.py
+USAGE_SCOPE_DOMAINS=3000 python -m unittest discover -s prototype -p test_usage_rules.py -v
+```
+The larger test uses 9,000 actual physical tables (45,000 synthetic rows),
+3,000 domain coordinates, and four independent cohorts of 3,000 requests.
+Three authorized cohorts execute 9,000 real SQL queries through the existing
+QueryService with independent Python oracles; wrong-frame requests execute
+none. One Host demonstration independently checks publication and dispatch.
+
 ## Evidence and subtraction rule
 
 The independent request-lifecycle experiment is preserved on the
@@ -50,10 +86,9 @@ LIFECYCLE_CASES=3000 LIFECYCLE_RACES=300 python -m unittest discover -s prototyp
 ```
 Earlier `benchmarks/` are isolated diagnostics and comparison evidence, not
 additional runtimes. Some still have local resolvers and compilers; those are
-not proof that the current base implements every feature. In particular the
-table-level/field-use tree and multiple metric scopes, complete multi-table
-composition, durable publication and branch governance, and item receipt
-semantics are independently verified concepts, not all integrated in this
-runtime. Promote a common primitive once and re-test it through a registered
+not proof that the current base implements every feature. Scoped table/field usage is now integrated for single-measure queries. The
+previous experiments covering mixed measures, complete multi-table composition,
+durable publication and branch governance, and item-receipt semantics remain
+independently verified concepts, not all integrated in this runtime. Promote a common primitive once and re-test it through a registered
 expansion before claiming it is part of the base. Keep historical counterexamples
 and independent test oracles independent.

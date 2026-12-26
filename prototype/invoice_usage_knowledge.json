@@ -1,0 +1,324 @@
+{
+  "release": "invoice-usage-v1",
+  "base": "query_graph_v2.json",
+  "base_release": "library-graph-v2",
+  "base_sha256": "9b542fcf20f0e30beb82d2fc554379ff752f6696359fa8aa0b5f840442c70a64",
+  "objects": {
+    "table.invoice": {
+      "kind": "table",
+      "physical": "invoice",
+      "alias": "i"
+    },
+    "field.invoice.invoice_id": {
+      "kind": "field",
+      "physical": "invoice_id",
+      "type": "integer",
+      "nullable": false
+    },
+    "field.invoice.amount": {
+      "kind": "field",
+      "physical": "amount",
+      "type": "integer",
+      "nullable": false
+    },
+    "field.invoice.active": {
+      "kind": "field",
+      "physical": "active",
+      "type": "integer",
+      "nullable": false
+    },
+    "field.invoice.refund": {
+      "kind": "field",
+      "physical": "refund",
+      "type": "integer",
+      "nullable": false
+    },
+    "field.invoice.branch": {
+      "kind": "field",
+      "physical": "branch",
+      "type": "text",
+      "nullable": false
+    },
+    "field.invoice.month": {
+      "kind": "field",
+      "physical": "month",
+      "type": "text",
+      "nullable": false
+    },
+    "rule.invoice.invoice_month": {
+      "kind": "predicate",
+      "operator": "eq",
+      "placement": "where",
+      "parameter": "month"
+    },
+    "rule.invoice.invoice_access": {
+      "kind": "predicate",
+      "operator": "in",
+      "placement": "where",
+      "parameter": "authorized_branches"
+    },
+    "rule.invoice.nonrefund": {
+      "kind": "predicate",
+      "operator": "eq",
+      "placement": "where",
+      "value": 0
+    },
+    "rule.invoice.refund_only": {
+      "kind": "predicate",
+      "operator": "eq",
+      "placement": "where",
+      "value": 1
+    },
+    "rule.invoice.active": {
+      "kind": "predicate",
+      "operator": "eq",
+      "placement": "where",
+      "value": 1
+    },
+    "usage.invoice.stats": {
+      "kind": "usage",
+      "frame": "statistics"
+    },
+    "usage.invoice.audit": {
+      "kind": "usage",
+      "frame": "refund_audit"
+    },
+    "usage.invoice.valid_amount": {
+      "kind": "usage",
+      "frame": "statistics",
+      "operation": "sum"
+    },
+    "usage.invoice.refund_amount": {
+      "kind": "usage",
+      "frame": "refund_audit",
+      "operation": "sum"
+    },
+    "metric.invoice.valid_amount": {
+      "kind": "metric",
+      "aliases": [
+        "有效金额"
+      ],
+      "operation": "sum"
+    },
+    "metric.invoice.document_count": {
+      "kind": "metric",
+      "aliases": [
+        "单据笔数"
+      ],
+      "operation": "count"
+    },
+    "metric.invoice.refund_amount": {
+      "kind": "metric",
+      "aliases": [
+        "退款金额"
+      ],
+      "operation": "sum"
+    },
+    "dimension.invoice.total": {
+      "kind": "dimension",
+      "aliases": [
+        "总计"
+      ]
+    },
+    "scenario.invoice.stats": {
+      "kind": "scenario",
+      "frame": "statistics"
+    },
+    "scenario.invoice.refund": {
+      "kind": "scenario",
+      "frame": "refund_audit"
+    }
+  },
+  "edges": [
+    {
+      "from": "field.invoice.invoice_id",
+      "relation": "belongs_to",
+      "to": "table.invoice"
+    },
+    {
+      "from": "field.invoice.amount",
+      "relation": "belongs_to",
+      "to": "table.invoice"
+    },
+    {
+      "from": "field.invoice.active",
+      "relation": "belongs_to",
+      "to": "table.invoice"
+    },
+    {
+      "from": "field.invoice.refund",
+      "relation": "belongs_to",
+      "to": "table.invoice"
+    },
+    {
+      "from": "field.invoice.branch",
+      "relation": "belongs_to",
+      "to": "table.invoice"
+    },
+    {
+      "from": "field.invoice.month",
+      "relation": "belongs_to",
+      "to": "table.invoice"
+    },
+    {
+      "from": "rule.invoice.invoice_month",
+      "relation": "predicate_field",
+      "to": "field.invoice.month"
+    },
+    {
+      "from": "rule.invoice.invoice_access",
+      "relation": "predicate_field",
+      "to": "field.invoice.branch"
+    },
+    {
+      "from": "rule.invoice.nonrefund",
+      "relation": "predicate_field",
+      "to": "field.invoice.refund"
+    },
+    {
+      "from": "rule.invoice.refund_only",
+      "relation": "predicate_field",
+      "to": "field.invoice.refund"
+    },
+    {
+      "from": "rule.invoice.active",
+      "relation": "predicate_field",
+      "to": "field.invoice.active"
+    },
+    {
+      "from": "usage.invoice.stats",
+      "relation": "usage_of",
+      "to": "table.invoice"
+    },
+    {
+      "from": "usage.invoice.stats",
+      "relation": "requires_rule",
+      "to": "rule.invoice.nonrefund"
+    },
+    {
+      "from": "usage.invoice.audit",
+      "relation": "usage_of",
+      "to": "table.invoice"
+    },
+    {
+      "from": "usage.invoice.audit",
+      "relation": "requires_rule",
+      "to": "rule.invoice.refund_only"
+    },
+    {
+      "from": "usage.invoice.valid_amount",
+      "relation": "usage_of",
+      "to": "field.invoice.amount"
+    },
+    {
+      "from": "usage.invoice.valid_amount",
+      "relation": "requires_rule",
+      "to": "rule.invoice.active"
+    },
+    {
+      "from": "usage.invoice.refund_amount",
+      "relation": "usage_of",
+      "to": "field.invoice.amount"
+    },
+    {
+      "from": "metric.invoice.valid_amount",
+      "relation": "uses_field",
+      "to": "field.invoice.amount"
+    },
+    {
+      "from": "metric.invoice.valid_amount",
+      "relation": "uses_usage",
+      "to": "usage.invoice.valid_amount"
+    },
+    {
+      "from": "metric.invoice.document_count",
+      "relation": "uses_field",
+      "to": "field.invoice.invoice_id"
+    },
+    {
+      "from": "metric.invoice.refund_amount",
+      "relation": "uses_field",
+      "to": "field.invoice.amount"
+    },
+    {
+      "from": "metric.invoice.refund_amount",
+      "relation": "uses_usage",
+      "to": "usage.invoice.refund_amount"
+    },
+    {
+      "from": "scenario.invoice.stats",
+      "relation": "allows_metric",
+      "to": "metric.invoice.valid_amount"
+    },
+    {
+      "from": "scenario.invoice.stats",
+      "relation": "allows_metric",
+      "to": "metric.invoice.document_count"
+    },
+    {
+      "from": "scenario.invoice.stats",
+      "relation": "allows_dimension",
+      "to": "dimension.invoice.total"
+    },
+    {
+      "from": "scenario.invoice.stats",
+      "relation": "entry_guide",
+      "to": "guide.query.main"
+    },
+    {
+      "from": "scenario.invoice.stats",
+      "relation": "query_root",
+      "to": "table.invoice"
+    },
+    {
+      "from": "scenario.invoice.stats",
+      "relation": "query_access_field",
+      "to": "field.invoice.branch"
+    },
+    {
+      "from": "scenario.invoice.stats",
+      "relation": "requires_rule",
+      "to": "rule.invoice.invoice_month"
+    },
+    {
+      "from": "scenario.invoice.stats",
+      "relation": "requires_rule",
+      "to": "rule.invoice.invoice_access"
+    },
+    {
+      "from": "scenario.invoice.refund",
+      "relation": "allows_metric",
+      "to": "metric.invoice.refund_amount"
+    },
+    {
+      "from": "scenario.invoice.refund",
+      "relation": "allows_dimension",
+      "to": "dimension.invoice.total"
+    },
+    {
+      "from": "scenario.invoice.refund",
+      "relation": "entry_guide",
+      "to": "guide.query.main"
+    },
+    {
+      "from": "scenario.invoice.refund",
+      "relation": "query_root",
+      "to": "table.invoice"
+    },
+    {
+      "from": "scenario.invoice.refund",
+      "relation": "query_access_field",
+      "to": "field.invoice.branch"
+    },
+    {
+      "from": "scenario.invoice.refund",
+      "relation": "requires_rule",
+      "to": "rule.invoice.invoice_month"
+    },
+    {
+      "from": "scenario.invoice.refund",
+      "relation": "requires_rule",
+      "to": "rule.invoice.invoice_access"
+    }
+  ]
+}

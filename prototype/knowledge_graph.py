@@ -4,6 +4,8 @@ own query compilation and execution.
 """
 import copy
 from collections import defaultdict
+from collections.abc import Mapping
+from types import MappingProxyType
 from pathlib import Path
 import sqlite3
 from framework import Guide, Node, Step
@@ -13,7 +15,11 @@ from knowledge_catalog import load_catalog
 RELATIONS = {
     "belongs_to": ("field", "table"),
     "predicate_field": ("predicate", "field"),
-    "requires_rule": (("field", "join", "scenario"), "predicate"),
+    "requires_rule": (("field", "join", "scenario", "usage"), "predicate"),
+    "usage_of": ("usage", ("field", "table")),
+    "uses_usage": (("metric", "dimension"), "usage"),
+    "query_root": ("scenario", "table"),
+    "query_access_field": ("scenario", "field"),
     "join_left": ("join", "field"), "join_right": ("join", "field"),
     "uses_field": (("metric", "dimension"), "field"),
     "requires_join": (("dimension", "metric"), "join"),
@@ -23,20 +29,38 @@ RELATIONS = {
     "calls": ("guide", "tool"), "includes": ("guide", "guide"),
 }
 DEPENDENCIES = {"belongs_to", "predicate_field", "requires_rule", "join_left",
-                "join_right", "uses_field", "requires_join"}
+                "join_right", "uses_field", "requires_join", "usage_of", "uses_usage"}
 
 class Conflict(ValueError):
     pass
 
+class CatalogView(Mapping):
+    """Detached per-object reads, without copying the whole catalog per lookup."""
+    def __init__(self,objects):
+        self._objects=objects
+    def __iter__(self): return iter(self._objects)
+    def __len__(self): return len(self._objects)
+    def __contains__(self,key): return key in self._objects
+    def __getitem__(self,key): return copy.deepcopy(self._objects[key])
+    def __deepcopy__(self,memo): return copy.deepcopy(self._objects,memo)
+
 class Graph:
-    def __init__(self, data, relation_types=None):
-        self.relation_types = {**RELATIONS, **(relation_types or {})}
+    def __init__(self, data, relation_types=None, dependency_relations=()):
+        custom=relation_types or {}
+        if any(key in RELATIONS and RELATIONS[key]!=value for key,value in custom.items()):
+            raise ValueError("cannot change an existing relation type")
+        self.relation_types = {**RELATIONS, **custom}
+        if not set(dependency_relations) <= set(self.relation_types):
+            raise ValueError("dependency relation has no registered type")
+        self.dependency_relations=frozenset(DEPENDENCIES | set(dependency_relations))
+        self._sealed=False
         self.release = data["release"]
-        self.objects = copy.deepcopy(data["objects"])
+        self._objects = copy.deepcopy(data["objects"])
+        self.objects = CatalogView(self._objects)
         self.out, self.back = defaultdict(list), defaultdict(list)
         self.aliases = defaultdict(set)
         self._bitmap = None
-        for id_, node in self.objects.items():
+        for id_, node in self._objects.items():
             for word in node.get("aliases", []):
                 self.aliases[(node["kind"], word)].add(id_)
             if node["kind"] == "guide":
@@ -48,21 +72,44 @@ class Graph:
                         self.add_edge(id_, "calls", step["finally_tool"])
         for edge in data["edges"]:
             self.add_edge(edge["from"], edge["relation"], edge["to"])
+        for id_,node in self._objects.items():
+            if node["kind"]=="usage":
+                owner=self.one(id_,"usage_of")
+                kind=self.node(owner)["kind"]
+                if not isinstance(node.get("frame"),str) or not node["frame"]:
+                    raise ValueError("usage must declare a reference frame")
+                if kind=="field" and (not isinstance(node.get("operation"),str) or not node["operation"]):
+                    raise ValueError("field usage must declare an operation")
+                if kind=="table" and "operation" in node:
+                    raise ValueError("table usage is frame scoped, not a single operation")
+
+    def seal(self):
+        """Activate a snapshot. Edits require a new graph/publication."""
+        if not self._sealed:
+            self.out=MappingProxyType({key:tuple(value) for key,value in self.out.items()})
+            self.back=MappingProxyType({key:tuple(value) for key,value in self.back.items()})
+            self.aliases=MappingProxyType({key:frozenset(value) for key,value in self.aliases.items()})
+            self.relation_types=MappingProxyType(self.relation_types)
+            self._sealed=True
+        return self
 
     @classmethod
     def load(cls):
         return cls(load_catalog(Path(__file__).with_name("query_graph_v2.json")))
 
     def node(self, id_, kind=None):
-        node = self.objects[id_]
+        node = self._objects[id_]
         if kind and node["kind"] != kind:
             raise ValueError("wrong knowledge object type")
-        return node
+        return copy.deepcopy(node)
 
     def add_edge(self, source, relation, target):
+        if self._sealed:
+            raise ValueError("published snapshot is immutable")
         left, right = self.relation_types[relation]
-        actual_left = self.node(source)["kind"]
-        if actual_left not in ((left,) if isinstance(left, str) else left) or self.node(target)["kind"] != right:
+        actual_left,actual_right=self._objects[source]["kind"],self._objects[target]["kind"]
+        if (actual_left not in ((left,) if isinstance(left,str) else left)
+                or actual_right not in ((right,) if isinstance(right,str) else right)):
             raise ValueError("invalid edge types")
         if (relation, target) not in self.out[source]:
             self.out[source].append((relation, target))
@@ -70,7 +117,7 @@ class Graph:
             self._bitmap = None
 
     def related(self, id_, relation):
-        return tuple(sorted(t for rel, t in self.out[id_] if rel == relation))
+        return tuple(sorted(t for rel, t in self.out.get(id_,()) if rel == relation))
 
     def one(self, id_, relation):
         matches = self.related(id_, relation)
@@ -89,7 +136,7 @@ class Graph:
 
     def tool_guides(self, tool_id):
         self.node(tool_id, "tool")
-        return tuple(sorted(g for rel, g in self.back[tool_id] if rel == "calls"))
+        return tuple(sorted(g for rel, g in self.back.get(tool_id,()) if rel == "calls"))
 
     def guide_tools(self, guide_id):
         self.node(guide_id, "guide")
@@ -102,19 +149,65 @@ class Graph:
             id_ = todo.pop()
             if id_ in ret:
                 continue
-            self.node(id_)
+            if id_ not in self._objects:
+                raise KeyError(id_)
             ret.add(id_)
-            todo.extend(t for rel, t in self.out[id_] if rel in DEPENDENCIES)
+            todo.extend(t for rel, t in self.out.get(id_,()) if rel in self.dependency_relations)
         return tuple(sorted(ret))
+
+    def usages(self, owner):
+        return tuple(sorted(u for rel,u in self.back.get(owner,()) if rel=="usage_of"))
+
+    def scoped_dependencies(self,seeds,frame):
+        """A table-global rule applies only in its explicitly declared frame."""
+        resolved=set(self.dependency_closure(seeds))
+        while True:
+            selected=set()
+            for key in resolved:
+                kind=self._objects[key]["kind"]
+                if kind=="usage":
+                    if self._objects[key]["frame"]!=frame:
+                        raise ValueError("usage reference frame mismatch")
+                if kind=="table":
+                    options=self.usages(key)
+                    if options:
+                        applicable={u for u in options if self._objects[u]["frame"]==frame}
+                        if not applicable:
+                            raise ValueError("table usage not registered for reference frame")
+                        selected.update(applicable)
+            new=set(self.dependency_closure(selected))-resolved
+            if not new:
+                return tuple(sorted(resolved))
+            resolved.update(new)
 
     def requirements(self, metric, dimension, scenario="scenario.monthly"):
         self.node(scenario, "scenario")
         if metric not in self.related(scenario, "allows_metric") or dimension not in self.related(scenario, "allows_dimension"):
             raise ValueError("selection outside scenario")
+        frame=self.node(scenario).get("frame")
+        # A field may have many use leaves. Explicitly select a leaf, never
+        # inherit all neighboring uses or promote one to a table-wide rule.
+        for consumer in (metric,dimension):
+            fields=self.related(consumer,"uses_field")
+            choices=self.related(consumer,"uses_usage")
+            owners={}
+            for usage in choices:
+                obj=self.node(usage,"usage")
+                owner=self.one(usage,"usage_of")
+                if owner not in fields or obj["frame"]!=frame or owner in owners:
+                    raise ValueError("invalid or ambiguous field usage")
+                operation=self.node(consumer).get("operation","group")
+                if obj["operation"]!=operation:
+                    raise ValueError("field usage operation mismatch")
+                owners[owner]=usage
+            if any(self.usages(f) and f not in owners for f in fields):
+                raise ValueError("field usage must be explicitly registered")
         seeds = [metric, dimension, *self.related(scenario, "requires_rule")]
-        dep = self.dependency_closure(seeds)
-        result = {kind: [id_ for id_ in dep if self.node(id_)["kind"] == kind]
+        dep = self.scoped_dependencies(seeds,frame)
+        result = {kind: [id_ for id_ in dep if self._objects[id_]["kind"] == kind]
                   for kind in ("field", "predicate", "join", "table")}
+        if any(self._objects[id_]["kind"]=="usage" for id_ in dep):
+            result["usage"]=[id_ for id_ in dep if self._objects[id_]["kind"]=="usage"]
         # Keep all dependency tables; intersecting fields across different join
         # roles would incorrectly discard required tables.
         owners = self.bitmap.decode(self.bitmap.owners(result["field"]))

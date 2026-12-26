@@ -30,6 +30,7 @@ class Capability:
     relation_types: dict = field(default_factory=dict)
     exceptions: dict = field(default_factory=dict)
     open_recovery_session: Callable | None = None
+    dependency_relations: frozenset = frozenset()
 
 class RuntimeRegistry:
     def __init__(self):
@@ -156,7 +157,7 @@ class Publications:
                     raise ValueError("invalid scene identity, aliases or release")
                 cap = self.runtime.get(m["capability"])
                 if key not in graphs:
-                    graphs[key] = Graph(raw, relation_types=cap.relation_types)
+                    graphs[key] = Graph(raw, relation_types=cap.relation_types, dependency_relations=cap.dependency_relations).seal()
                 graph = graphs[key]
                 if key[0] == "additive":
                     m = {**m, "guide": graph.one(m["context"]["scenario"], "entry_guide")}

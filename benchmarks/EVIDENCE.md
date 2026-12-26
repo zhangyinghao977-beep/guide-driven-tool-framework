@@ -14,6 +14,27 @@ python benchmarks/reference_frames/20261225/run.py registered_composition
 
 To reproduce against the current branch use `python benchmarks/run.py --help`. New output is independent and written to a temporary directory, never substituted for these recordings. See the [December 24](reference_frames/20261224/README.md) and [December 25](reference_frames/20261225/README.md) summaries.
 
+## Evidence ➜ runtime map (current)
+
+Historical diagnostics are not additional installable engines. When a
+mechanism is promoted, test the registered runtime independently and preserve
+the original diagnostic as an oracle or comparison; do not merge every script
+or add historical denominators.
+
+| Family | Destination / state |
+| --- | --- |
+| GeoQuery registered template, path and candidate intent | Public-data expansion / comparison; exact source and limits in [GeoQuery](geoquery/README.md). |
+| Symbolic index, collision, hot access, vector and address comparisons | Base `BitmapGraph` and sealed `Graph` provide exact scope; optimized alternative paths remain optional diagnostics. |
+| Impact, continuous, durable publication, branches | Base catalog and atomic candidate activation exist; incremental/durable/branch governance remains independent evidence. |
+| Usage tree | Field/table usage leaves and scoped traversal now run inside the real query Tool; mixed-measure and arbitrary composition remain independent evidence. |
+| Registered composition, composition policy | Pair registrations exist; an explicit n-way permission contract is not yet integrated. Common frame-only is a superseded authority control. |
+| SQL reuse and independent fallback | Actual independent bounded SQL-scope validation exists; cache strategies and fresh reconstruction are experimental alternatives. |
+| Client contract, item receipt, new directions A/B/C | Server-generated ID, lifecycle, explicit registered readback exist; clarification revisions, per-item delivery axes, tuple authorization and remote native idempotency remain independently tested. |
+| OCR/query workflow | Business expansion candidate; reuses Graph/MainGuide but has not yet been mounted through the current host and shared query scope. |
+
+See [base/DLC/expansion boundaries](../docs/ARCHITECTURE_LAYERS.md) for the
+current runtime contract. Earlier recorded results retain their own scope.
+
 ## Archived result files
 
 | Original file (pinned commit) | Bytes | SHA-256 |

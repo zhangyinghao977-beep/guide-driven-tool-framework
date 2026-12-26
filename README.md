@@ -99,7 +99,10 @@ See [scope verification and reproducible controls](docs/SQL_SCOPE_VALIDATION.md)
 python prototype/demo_unified.py
 ```
 
-One Host issues request IDs and handles query, document routing and reservation. Publishing an unchanged
+One Host issues request IDs and handles query, document routing and reservation.
+A new invoice expansion reuses the registered query Tool and Guide: valid amount
+100, non-refund count 2, refund-audit amount 400, using field/table usage leaves
+and explicit reference frames. See [knowledge usage](docs/ARCHITECTURE_LAYERS.md#knowledge-usage-and-fixed-reference-frames). Publishing an unchanged
 additive north-return scene makes it available (result 1), while the original
 monthly query still returns 3. The carton Tool remains unavailable until its
 executable capability is independently registered. See [scene merge and

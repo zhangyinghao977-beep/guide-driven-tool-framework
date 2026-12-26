@@ -71,9 +71,14 @@ flowchart TD
 | Read these four files / 四个核心入口 | Responsibility |
 | --- | --- |
 | [query_graph_v3.json](prototype/query_graph_v3.json) | Knowledge objects and explicit relations; additive v3 release over immutable [v2](prototype/query_graph_v2.json) |
-| [graph_query.py](prototype/graph_query.py) | Index graph, field and JOIN dependencies, Prepare/Inspect, independent grants and bounded SQL |
+| [knowledge_graph.py](prototype/knowledge_graph.py) | Shared index graph, dependency traversal and Guide/Tool contracts; [graph_query.py](prototype/graph_query.py) implements the query example |
 | [framework.py](prototype/framework.py) | MainGuide transitions, exceptions, cleanup and terminal receipts |
 | [unified_host.py](prototype/unified_host.py) | Register capabilities, publish knowledge/scenes, resolve scope and dispatch |
+
+**Base / DLC / Expansion:** the base provides running mechanisms, not just empty
+interfaces; DLC supplies optional reusable capabilities; expansions register
+business rules and Guides using that same runtime. See [layer boundaries and
+request lifecycle](docs/ARCHITECTURE_LAYERS.md).
 
 索引命中不是执行授权；A-B、B-C 分别成立也不代表 A-B-C 可用。MainGuide
 和 SubGuide 负责流程，缺少的 Tool 能力仍需独立开发。Prepare 与 Inspect
@@ -94,7 +99,7 @@ See [scope verification and reproducible controls](docs/SQL_SCOPE_VALIDATION.md)
 python prototype/demo_unified.py
 ```
 
-One Host handles query, document routing and reservation. Publishing an unchanged
+One Host issues request IDs and handles query, document routing and reservation. Publishing an unchanged
 additive north-return scene makes it available (result 1), while the original
 monthly query still returns 3. The carton Tool remains unavailable until its
 executable capability is independently registered. See [scene merge and

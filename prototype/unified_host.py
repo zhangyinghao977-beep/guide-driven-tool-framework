@@ -11,7 +11,8 @@ from pathlib import Path
 from typing import Callable
 from types import MappingProxyType
 from framework import MainGuide
-from graph_query import Graph
+from knowledge_graph import Graph
+from request_ledger import RequestLedger
 from knowledge_catalog import load_catalog, merge_scene_patches, SCENE_PATCH_FIELDS
 
 @dataclass(frozen=True)
@@ -28,6 +29,7 @@ class Capability:
     validate_scene: Callable
     relation_types: dict = field(default_factory=dict)
     exceptions: dict = field(default_factory=dict)
+    open_recovery_session: Callable | None = None
 
 class RuntimeRegistry:
     def __init__(self):
@@ -100,7 +102,7 @@ class Publications:
         for m in manifests:
             if not isinstance(m, dict):
                 raise ValueError("invalid publication shape")
-            if set(m) == REQUIRED:
+            if set(m) in (REQUIRED, REQUIRED | {"recovery_guide"}):
                 key = ("full", m["capability"], m["catalog"])
                 if key not in catalogs:
                     catalogs[key] = read(m["catalog"])
@@ -161,6 +163,10 @@ class Publications:
                 # Validate the registered graph against the separately installed runtime.
                 dummy = {id_: (lambda c: None) for id_ in cap.tool_ids}
                 graph.build_guide(m["guide"],dummy,exception_bindings=cap.exceptions)
+                if "recovery_guide" in m:
+                    if cap.open_recovery_session is None:
+                        raise ValueError("recovery guide has no registered session")
+                    graph.build_guide(m["recovery_guide"],dummy,exception_bindings=cap.exceptions)
                 cap.validate_scene(m,graph)
                 active[scene_id] = (m,graph)
             self.active,self.fingerprint,self.last_error = active,fingerprint,None
@@ -185,13 +191,60 @@ class Publications:
 
 
 class UnifiedHost:
-    def __init__(self, runtime, publications, capability_grants):
+    def __init__(self, runtime, publications, capability_grants, request_ledger=None):
         if publications.runtime is not runtime:
             raise ValueError("different runtime registry")
         self.runtime,self.publications,self.capability_grants = runtime,publications,capability_grants
         self.audit = []
+        self.requests = request_ledger if request_ledger is not None else RequestLedger()
+
+    def begin(self, actor, nonce, scene_term, request):
+        return self.requests.begin(actor,nonce,scene_term,request)
+
+    def request_status(self, actor, question_id):
+        return self.requests.receipt(actor,question_id)
+
+    def execute_request(self, actor, question_id):
+        term,request = self.requests.materials(actor,question_id)
+        checkpoint = self.requests.claim(actor,question_id)
+        if checkpoint is None:
+            return self.request_status(actor,question_id)
+        selection = {}
+        def selected(scene):
+            selection.update(scene_id=scene["scene_id"],capability=scene["capability"],
+                             snapshot=self.publications.fingerprint)
+        reply = self._dispatch(question_id,actor,term,request,selected)
+        self.requests.finish(checkpoint,reply,selection or None)
+        return reply
+
+    def reconcile_request(self,actor,question_id):
+        _,request = self.requests.materials(actor,question_id)
+        selection = self.requests.selected(actor,question_id)
+        checkpoint = self.requests.claim(actor,question_id,recovery=True)
+        if checkpoint is None:
+            return self.request_status(actor,question_id)
+        status,action="UNKNOWN","reconcile_or_handoff"
+        try:
+            self.publications.refresh()
+            if selection and selection["snapshot"]==self.publications.fingerprint:
+                scene,graph=self.publications.active[selection["scene_id"]]
+                capability=selection["capability"]
+                if scene["capability"]==capability and capability in self.capability_grants.get(actor,frozenset()):
+                    if "recovery_guide" in scene:
+                        recovered=self._dispatch_selected(question_id,actor,request,scene,graph,recovery=True)
+                        if recovered["status"]=="CONFIRMED":
+                            status,action="CONFIRMED",None
+        except (KeyError,ValueError,TypeError,PermissionError,OSError):
+            pass
+        reply={"question_id":question_id,"status":status,"next_action":action}
+        self.requests.finish(checkpoint,reply,selection)
+        return reply
 
     def dispatch(self, question_id, actor, scene_term, request):
+        """Trusted compatibility entry point; external callers use begin/execute_request."""
+        return self._dispatch(question_id,actor,scene_term,request)
+
+    def _dispatch(self, question_id, actor, scene_term, request, on_selected=None):
         self.publications.refresh()
         granted = self.capability_grants.get(actor,frozenset())
         matches = self.publications.matching_scenes(scene_term, granted)
@@ -200,6 +253,8 @@ class UnifiedHost:
         if len(matches) != 1:
             return self._stop(question_id,"NEEDS_CLARIFICATION","confirm_scene")
         scene,graph = matches[0]
+        if on_selected is not None:
+            on_selected(scene)
         return self._dispatch_selected(question_id,actor,request,scene,graph)
 
     def dispatch_pinned(self, question_id, actor, scene_id, expected_capability, snapshot, request):
@@ -224,15 +279,16 @@ class UnifiedHost:
         self.audit.append({"question_id":question_id,"status":status})
         return {"question_id":question_id,"status":status,"next_action":action}
 
-    def _dispatch_selected(self, question_id, actor, request, scene, graph):
+    def _dispatch_selected(self, question_id, actor, request, scene, graph, recovery=False):
         cap = self.runtime.get(scene["capability"])
         recorded_trace = ()
         domain_audit = {}
         try:
-            session = cap.open_session(question_id,actor,request,scene,graph)
+            opener = cap.open_recovery_session if recovery else cap.open_session
+            session = opener(question_id,actor,request,scene,graph)
             if not set(session.bindings) <= cap.tool_ids or session.exceptions != cap.exceptions:
                 raise ValueError("session differs from approved binding contract")
-            guide = graph.build_guide(scene["guide"],session.bindings,exception_bindings=session.exceptions)
+            guide = graph.build_guide(scene["recovery_guide" if recovery else "guide"],session.bindings,exception_bindings=session.exceptions)
             receipt = MainGuide(guide).run(question_id,session.request)
             recorded_trace = receipt.trace
             reply,domain_audit = session.finish(receipt)
@@ -242,6 +298,7 @@ class UnifiedHost:
             reply = {"question_id":question_id,"status":"GUIDE_EXCEPTION","next_action":"manual_review"}
         self.audit.append({"question_id":question_id,"scene_id":scene["scene_id"],
                            "capability":scene["capability"],"knowledge_release":graph.release,
-                           "status":reply["status"],"trace":recorded_trace,"domain":domain_audit})
+                           "status":reply["status"],"trace":recorded_trace,"domain":domain_audit,
+                           **({"phase":"recovery"} if recovery else {})})
         return reply
 

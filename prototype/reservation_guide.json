@@ -1,5 +1,5 @@
 {
-  "release": "synthetic-reservation-guide-v1",
+  "release": "synthetic-reservation-guide-v2",
   "objects": {
     "tool.reservation.prepare": {
       "kind": "tool",
@@ -153,6 +153,48 @@
       ],
       "outputs": {
         "done": []
+      }
+    },
+    "tool.reservation.readback": {
+      "kind": "tool",
+      "inputs": [
+        "request",
+        "operation_id"
+      ],
+      "outputs": {
+        "confirmed": [],
+        "unconfirmed": [],
+        "denied": []
+      }
+    },
+    "guide.reservation.reconcile": {
+      "kind": "guide",
+      "guide_type": "main",
+      "entry": "readback",
+      "includes": [],
+      "nodes": {
+        "readback": {
+          "tool": "tool.reservation.readback",
+          "next": {
+            "confirmed": "confirmed",
+            "unconfirmed": "unknown",
+            "denied": "denied"
+          }
+        }
+      },
+      "terminals": {
+        "confirmed": [
+          "CONFIRMED",
+          null
+        ],
+        "unknown": [
+          "UNKNOWN",
+          "reconcile_or_handoff"
+        ],
+        "denied": [
+          "DENIED",
+          null
+        ]
       }
     }
   },

@@ -1,6 +1,7 @@
 """Trusted, independently registered adapters for the existing synthetic domains."""
 import sqlite3
 from unified_host import Capability, Session
+from framework import Step
 from graph_query import QueryService, client_order
 from query_extensions import EXT_GRANTS, fixture
 from routing_example import RoutingService
@@ -10,7 +11,7 @@ from reservation import ReservationSubGuide, Rules, DispatchTimeout
 QUERY_IDS = frozenset({"tool.prepare","tool.inspect","tool.access","tool.plan","tool.verify","tool.execute"})
 ROUTING_IDS = frozenset({"tool.routing.prepare","tool.routing.inspect","tool.routing.propose","tool.routing.verify"})
 RESERVATION_IDS = frozenset({"tool.reservation.prepare","tool.reservation.propose","tool.reservation.inspect",
-                             "tool.reservation.execute","tool.reservation.receipt","tool.reservation.cleanup"})
+                             "tool.reservation.execute","tool.reservation.receipt","tool.reservation.cleanup","tool.reservation.readback"})
 
 def validate_query_scene(scene, graph):
     scenario = scene["context"]["scenario"]
@@ -51,6 +52,7 @@ class DemoAdapters:
         self.query_db = fixture()
         self.query_grants = EXT_GRANTS if query_grants is None else query_grants
         self.reservation_db = sqlite3.connect(":memory:")
+        self.reservation_fault = None  # synthetic fault injection only
         self.reservation_rules = Rules("v1",frozenset({"alice"}),frozenset({"09:00","10:00"}))
 
         def validate_routing(scene, graph):
@@ -63,13 +65,14 @@ class DemoAdapters:
             return Session({"lines":request["lines"]},bindings,lambda receipt:(finish(receipt),{}))
 
         def validate_reservation(scene, graph):
-            if scene["guide"] != "guide.reservation.main" or scene["context"]:
+            if (scene["guide"] != "guide.reservation.main" or scene["context"]
+                    or scene.get("recovery_guide") not in (None,"guide.reservation.reconcile")):
                 raise ValueError("unsupported reservation contract")
 
         def open_reservation(qid, actor, request, scene, graph):
             # Authenticated actor in this toy is supplied independently of the proposal.
             req = {"actor":actor,"slot":request.get("slot")}
-            sub = ReservationSubGuide(self.reservation_rules,self.reservation_db)
+            sub = ReservationSubGuide(self.reservation_rules,self.reservation_db,fault=self.reservation_fault)
             bindings = reservation_bindings(sub)
             execute,check = bindings["tool.reservation.execute"],bindings["tool.reservation.receipt"]
             observed = {"confirmed":False}
@@ -90,11 +93,26 @@ class DemoAdapters:
                 return {"question_id":qid,"status":status,"next_action":action},{"cleanup_count":sub.cleaned}
             return Session(req,bindings,finish,{"DispatchTimeout":DispatchTimeout})
 
+        def reconcile_reservation(qid,actor,request,scene,graph):
+            sub=ReservationSubGuide(self.reservation_rules,self.reservation_db)
+            observed={"confirmed":False}
+            def readback(c):
+                outcome=sub.readback(c["operation_id"],actor,c["request"].get("slot"))
+                observed["confirmed"]=outcome=="CONFIRMED"
+                return Step(outcome.lower())
+            def finish(receipt):
+                status,action=receipt.status,receipt.next_action
+                if status=="CONFIRMED" and not observed["confirmed"]:
+                    status,action="UNKNOWN","reconcile_or_handoff"
+                return {"question_id":qid,"status":status,"next_action":action},{}
+            return Session({"slot":request.get("slot")},{"tool.reservation.readback":readback},finish,
+                           {"DispatchTimeout":DispatchTimeout})
+
         runtime.register("library.query",query_capability(lambda: (self.query_db,self.query_grants)))
         runtime.register("document.routing",Capability(ROUTING_IDS,open_routing,validate_routing,
                          relation_types={"supports_category":("phrase","category")}))
         runtime.register("device.reservation",Capability(RESERVATION_IDS,open_reservation,validate_reservation,
-                         exceptions={"DispatchTimeout":DispatchTimeout}))
+                         exceptions={"DispatchTimeout":DispatchTimeout},open_recovery_session=reconcile_reservation))
 
     def close(self):
         self.query_db.close()

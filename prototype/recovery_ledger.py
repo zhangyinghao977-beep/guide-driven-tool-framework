@@ -51,7 +51,7 @@ class Ledger:
         self.db.execute("INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?)",
                         (c.qid,c.revision,c.owner,c.state,c.reference,c.policy,actor,action,canonical(proof)))
         return c
-    def create(self,qid,owner,reference,policy):
+    def _create_in_transaction(self,qid,owner,reference,policy):
         if owner not in self.actors: raise Rejected("owner not authorized")
         if policy["initial"] not in policy["states"]: raise Rejected("invalid initial state")
         for actions in policy["states"].values():
@@ -59,10 +59,13 @@ class Ledger:
                 if set(rule)!={"evidence","next","same_reference"} or rule["next"] not in policy["states"]:
                     raise Rejected("invalid declaration")
         raw=canonical(policy);digest=hashlib.sha256(raw.encode()).hexdigest()
+        self.db.execute("INSERT OR IGNORE INTO policies VALUES (?,?)",(digest,raw))
+        return self._append(Checkpoint(qid,0,owner,policy["initial"],reference,digest),owner,"create",{})
+
+    def create(self,qid,owner,reference,policy):
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
-            self.db.execute("INSERT OR IGNORE INTO policies VALUES (?,?)",(digest,raw))
-            return self._append(Checkpoint(qid,0,owner,policy["initial"],reference,digest),owner,"create",{})
+            return self._create_in_transaction(qid,owner,reference,policy)
     def _at(self,qid,revision):
         c=self._latest(qid)
         if c.revision!=revision: raise Rejected("stale checkpoint revision")

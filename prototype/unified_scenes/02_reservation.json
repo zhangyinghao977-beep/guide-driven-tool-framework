@@ -5,7 +5,8 @@
   ],
   "capability": "device.reservation",
   "catalog": "reservation_guide.json",
-  "release": "synthetic-reservation-guide-v1",
+  "release": "synthetic-reservation-guide-v2",
   "guide": "guide.reservation.main",
-  "context": {}
+  "context": {},
+  "recovery_guide": "guide.reservation.reconcile"
 }

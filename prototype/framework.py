@@ -1,5 +1,6 @@
 """A small synchronous MainGuide runner, independent of business objects."""
 from dataclasses import dataclass, field
+from copy import deepcopy
 from typing import Callable, Mapping, Any
 
 @dataclass(frozen=True)
@@ -44,19 +45,19 @@ class MainGuide:
         self.guide, self.max_steps = guide, max_steps
 
     def run(self, operation_id: str, request: Mapping[str, Any]) -> Receipt:
-        context = {"request": dict(request), "operation_id": operation_id}
+        context = {"request": deepcopy(dict(request)), "operation_id": operation_id}
         trace = []
         current = self.guide.start
         for _ in range(self.max_steps):
             node = self.guide.nodes[current]
             try:
-                step = node.run(context)
+                step = node.run(deepcopy(context))
                 if not isinstance(step, Step) or step.outcome not in node.next:
                     outcome = "undefined_outcome"
                 elif {"request", "operation_id"} & set(step.updates):
                     outcome = "reserved_context_key"
                 else:
-                    context.update(step.updates)
+                    context.update(deepcopy(dict(step.updates)))
                     outcome = step.outcome
             except Exception as exc:
                 outcome = next(
@@ -66,7 +67,7 @@ class MainGuide:
             finally:
                 if node.finally_run:
                     try:
-                        node.finally_run(context)
+                        node.finally_run(deepcopy(context))
                     except Exception:
                         outcome = "cleanup_failed"
             trace.append((current, outcome))

@@ -3,6 +3,7 @@ import sqlite3
 from unified_host import Capability, Session
 from framework import Step
 from graph_query import QueryService, client_order
+from knowledge_graph import JoinFieldConflict
 from query_extensions import EXT_GRANTS, fixture
 from routing_example import RoutingService
 from registered_reservation import reservation_bindings
@@ -24,7 +25,14 @@ def validate_query_scene(scene, graph):
         raise ValueError("scene has no declared query scope")
     for metric in metrics:
         for dimension in dimensions:
-            graph.requirements(metric, dimension, scenario=scenario)
+            try:
+                graph.requirements(metric, dimension, scenario=scenario)
+            except JoinFieldConflict:
+                # A declared candidate may be intentionally incompatible with
+                # another candidate. Publish knowledge of the conflict, not
+                # permission to execute that combination. Inspect reports it
+                # against the actual request; malformed declarations still fail.
+                pass
 
 
 def query_capability(dependencies):

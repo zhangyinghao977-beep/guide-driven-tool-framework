@@ -27,7 +27,8 @@ or add historical denominators.
 | Symbolic index, collision, hot access, vector and address comparisons | Base `BitmapGraph` and sealed `Graph` provide exact scope; optimized alternative paths remain optional diagnostics. |
 | Impact, continuous, durable publication, branches | Base catalog and atomic candidate activation exist; incremental/durable/branch governance remains independent evidence. |
 | Usage tree | Field/table usage leaves and scoped traversal now run inside the real query Tool; mixed-measure and arbitrary composition remain independent evidence. |
-| Registered composition, composition policy | Pair registrations exist; an explicit n-way permission contract is not yet integrated. Common frame-only is a superseded authority control. |
+| Registered composition, composition policy | Pair registrations and scoped field-use composition are integrated; an arbitrary n-way permission/cardinality contract is not yet integrated. Common frame-only is a superseded authority control. |
+| [JOIN field-use sets and neural retrieval](reference_frames/20261227/README.md) | Base mask conjunction + registered query expansion; independent retrieval and exact row-cardinality comparison remain diagnostics. |
 | SQL reuse and independent fallback | Actual independent bounded SQL-scope validation exists; cache strategies and fresh reconstruction are experimental alternatives. |
 | Client contract, item receipt, new directions A/B/C | Server-generated ID, lifecycle, explicit registered readback exist; clarification revisions, per-item delivery axes, tuple authorization and remote native idempotency remain independently tested. |
 | OCR/query workflow | Business expansion candidate; reuses Graph/MainGuide but has not yet been mounted through the current host and shared query scope. |

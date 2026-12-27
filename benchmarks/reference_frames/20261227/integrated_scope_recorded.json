@@ -1,0 +1,39 @@
+{
+  "run_date": "2026-12-27",
+  "suite_tests": 5,
+  "suite_seconds": 57.211,
+  "results": [
+    {
+      "logic_only_cases": 4096,
+      "independent_boolean_oracle": {
+        "allowed": 2048,
+        "conflict": 2048
+      },
+      "mismatches": 0,
+      "registration_order_mismatches": 0
+    },
+    {
+      "physical_tables": 9000,
+      "rows": 36000,
+      "cohorts": {
+        "a_only": 3000,
+        "c_only": 3000,
+        "hard_conflict": 3000,
+        "hard_conflict_y": 3000,
+        "intersection_y": 3000,
+        "intersection_x": 3000,
+        "intersection_z": 3000,
+        "exclude_y_x": 3000,
+        "exclude_y_y": 3000,
+        "filter_x": 3000,
+        "missing_required_filter": 3000,
+        "other_scope": 3000,
+        "empty_allow": 3000,
+        "independent_access_denied": 3000,
+        "forged_sql": 3000
+      },
+      "actual_query_statements": 18000,
+      "elapsed_seconds": 46.209
+    }
+  ]
+}

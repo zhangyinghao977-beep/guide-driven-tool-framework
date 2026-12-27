@@ -5,6 +5,7 @@ results are retained. Trusted service code calls these methods; not an auth API.
 """
 import hashlib
 import json
+import re
 import uuid
 from recovery_ledger import Ledger, Rejected, canonical
 
@@ -66,7 +67,8 @@ class RequestLedger(Ledger):
                               (qid,c.revision)).fetchone()
         proof=json.loads(event[0])
         return {"question_id":qid,"status":proof.get("status",c.state),
-                "next_action":proof.get("next_action"),"lifecycle":c.state}
+                "next_action":proof.get("next_action"),"lifecycle":c.state,
+                **({"reason":proof["reason"]} if "reason" in proof else {})}
 
     def _transition(self,c,action,kind,**data):
         return self.advance(c.qid,c.revision,WORKER,action,
@@ -102,5 +104,9 @@ class RequestLedger(Ledger):
             action="pause"
         else:
             action="finish"
+        reason=reply.get("reason")
+        # Preserve bounded machine-readable disposition codes, never result
+        # rows, source values or unrestricted diagnostic text.
+        metadata={"reason":reason} if isinstance(reason,str) and re.fullmatch(r"[A-Z][A-Z0-9_]{0,63}",reason) else {}
         return self._transition(checkpoint,action,"receipt",status=status,
-                                next_action=reply.get("next_action"),selection=selection)
+                                next_action=reply.get("next_action"),selection=selection,**metadata)

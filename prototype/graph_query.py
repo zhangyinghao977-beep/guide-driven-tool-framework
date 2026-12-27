@@ -16,7 +16,7 @@ from knowledge_catalog import load_catalog
 from sql_scope import ScopeViolation, verify_sql_scope, registered_query_scope
 
 # Historical imports remain available for existing examples and tests.
-from knowledge_graph import Graph, Conflict, RELATIONS, DEPENDENCIES
+from knowledge_graph import Graph, Conflict, JoinFieldConflict, RELATIONS, DEPENDENCIES
 
 def prepare_table_candidates(req, graph, scenario="scenario.monthly"):
     """Internal measure-owner candidates, before JOIN closure, never an access grant.
@@ -275,6 +275,9 @@ class QueryService:
         def insp(c):
             try:
                 rebuilt = inspect(c["request"], c["candidates"], graph, scenario)
+            except JoinFieldConflict:
+                result["constraint_error"] = "REGISTERED_JOIN_FIELD_CONFLICT"
+                return Step("conflict")
             except Conflict:
                 return Step("conflict")
             if rebuilt is None:
@@ -328,8 +331,11 @@ class QueryService:
             self.audit.append({"question_id": qid, "version": graph.release, "status": status,
                                "sql": result.get("sql"), "trace": receipt.trace,
                                **({"verification_error":result["verification_error"]}
-                                  if "verification_error" in result else {})})
+                                  if "verification_error" in result else {}),
+                               **({"constraint_error":result["constraint_error"]} if "constraint_error" in result else {})})
             reply = {"question_id": qid, "status": status, "next_action": next_action}
+            if "constraint_error" in result:
+                reply["reason"] = result["constraint_error"]
             if status == "CONFIRMED":
                 reply["rows"] = result["rows"]
             return reply

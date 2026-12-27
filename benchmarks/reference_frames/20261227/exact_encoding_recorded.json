@@ -1,0 +1,18 @@
+{
+  "atoms": 44,
+  "rule_contracts": 8,
+  "bitmap_payload_bits": 1056,
+  "dense_boolean_payload_bytes": 1056,
+  "results": {
+    "integer_bitmap": {
+      "seconds": 0.06690923400003612,
+      "cases_per_scene": 3000,
+      "mismatches": 0
+    },
+    "boolean_vector": {
+      "seconds": 0.832808683000053,
+      "cases_per_scene": 3000,
+      "mismatches": 0
+    }
+  }
+}

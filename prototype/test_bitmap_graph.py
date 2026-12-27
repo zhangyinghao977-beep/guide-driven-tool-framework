@@ -109,6 +109,33 @@ class BitmapGraphTests(unittest.TestCase):
         self.assertEqual(prepare_table_candidates(req,self.graph),((),()))
         self.assertIsNone(client_order("q",req,self.graph))
 
+class MaskConstraintTests(unittest.TestCase):
+    def test_reference_universe_and_order(self):
+        from bitmap_graph import MaskConstraints
+        root=MaskConstraints.unrestricted(0b1111)
+        a=root.conjoin(allow=0b0111,require=0b0010,deny=0b0100)
+        b=a.conjoin(allow=0b1010,deny=0b1000)
+        self.assertEqual(b.feasible,0b0010)
+        self.assertTrue(b.accepts(0b0010))
+        self.assertFalse(b.accepts(0))
+        self.assertFalse(b.accepts(0b0011))
+        self.assertEqual(root.conjoin(allow=0b1010,deny=0b1000)
+                         .conjoin(allow=0b0111,require=0b0010,deny=0b0100),b)
+        contradiction=b.conjoin(deny=0b0010)
+        self.assertEqual(contradiction.feasible,0)
+        self.assertFalse(contradiction.accepts(0))
+
+    def test_empty_allow_is_not_omitted(self):
+        from bitmap_graph import MaskConstraints
+        root=MaskConstraints.unrestricted(0b111)
+        self.assertTrue(root.conjoin().accepts(0b010))
+        empty=root.conjoin(allow=0)
+        self.assertTrue(empty.accepts(0))
+        self.assertFalse(empty.accepts(0b010))
+        for wrong in (-1,0b1000,True):
+            with self.assertRaises(ValueError): root.conjoin(deny=wrong)
+            with self.assertRaises(ValueError): root.accepts(wrong)
+
 if __name__=="__main__":
     unittest.main()
 

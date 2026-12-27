@@ -5,6 +5,7 @@ from unified_host import AdditiveSource,RuntimeRegistry,Publications,UnifiedHost
 from capability_adapters import DemoAdapters
 from carton_tool import register as register_carton
 from invoice_example import register as register_invoice
+from join_field_example import register as register_join_fields
 
 def demo():
     root = Path(__file__).parent
@@ -18,6 +19,7 @@ def demo():
         grants = {"analyst":frozenset({"library.query","document.routing"}),
                   "alice":frozenset({"device.reservation","carton.convert"})}
         invoice_db=None
+        join_db=None
         try:
             host = UnifiedHost(runtime,Publications(directory,root,runtime,
                 additive_sources={"library.query.read":AdditiveSource("query_graph_v3.json","library.query")}),grants)
@@ -53,11 +55,21 @@ def demo():
                                         ("I3","示例退款核对","退款金额")):
                 print("invoice:", request(nonce,"alice",alias,
                     {"metric_term":measure,"dimension_term":"总计","month":"2026-01"}))
+            # Same query capability implementation; only a new registered
+            # relationship-use catalog and physical fixture.
+            join_db=register_join_fields(runtime)
+            grants["alice"] |= {"joinfield.query"}
+            (directory/"06_join_field.json").write_bytes((samples/"06_join_field.json").read_bytes())
+            for dim in ("y","x"):
+                print("join field:",request("J"+dim,"alice","示例关联字段统计",
+                      {"metric_term":"金额","dimension_term":dim,"month":"2026-01"}))
         finally:
             if "host" in locals():
                 host.requests.close()
             if invoice_db is not None:
                 invoice_db.close()
+            if join_db is not None:
+                join_db.close()
             adapters.close()
 
 if __name__=="__main__":

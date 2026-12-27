@@ -8,7 +8,7 @@
 python3 -m unittest discover -s prototype -p "test_*.py"
 ```
 
-**189/189 tests passed** (3.107 s in a local run; timing varies) · **108 relative Markdown links, 0 missing paths** · **Python standard library only** (core; optional benchmarks add dependencies).
+**196/196 tests passed** (2.228 s in a local run; timing varies) · **115 relative Markdown links, 0 missing paths** · **Python standard library only** (core; optional benchmarks add dependencies).
 
 [Architecture and request lifecycle](docs/ARCHITECTURE_LAYERS.md) · [Reproducible evidence](benchmarks/EVIDENCE.md)
 
@@ -90,7 +90,7 @@ python prototype/demo_unified.py
 One Host issues request IDs and handles query, document routing and reservation.
 A new invoice expansion reuses the registered query Tool and Guide: valid amount
 100, non-refund count 2, refund-audit amount 400, using field/table usage leaves
-and explicit reference frames. See [knowledge usage](docs/ARCHITECTURE_LAYERS.md#knowledge-usage-and-fixed-reference-frames). Publishing an unchanged
+and explicit reference frames. The JOIN field-use expansion permits y in the combined scope (amount 300) and rejects x before SQL, with a conflict reason. See [relationship field-use composition](docs/ARCHITECTURE_LAYERS.md#relationship-field-use-composition) and [knowledge usage](docs/ARCHITECTURE_LAYERS.md#knowledge-usage-and-fixed-reference-frames). Publishing an unchanged
 additive north-return scene makes it available (result 1), while the original
 monthly query still returns 3. The carton Tool remains unavailable until its
 executable capability is independently registered. See [scene merge and

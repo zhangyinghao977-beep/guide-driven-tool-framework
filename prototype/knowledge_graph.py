@@ -9,7 +9,7 @@ from types import MappingProxyType
 from pathlib import Path
 import sqlite3
 from framework import Guide, Node, Step
-from bitmap_graph import BitmapGraph
+from bitmap_graph import BitmapGraph, MaskConstraints
 from knowledge_catalog import load_catalog
 
 RELATIONS = {
@@ -32,6 +32,9 @@ DEPENDENCIES = {"belongs_to", "predicate_field", "requires_rule", "join_left",
                 "join_right", "uses_field", "requires_join", "usage_of", "uses_usage"}
 
 class Conflict(ValueError):
+    pass
+
+class JoinFieldConflict(Conflict):
     pass
 
 class CatalogView(Mapping):
@@ -82,6 +85,29 @@ class Graph:
                     raise ValueError("field usage must declare an operation")
                 if kind=="table" and "operation" in node:
                     raise ValueError("table usage is frame scoped, not a single operation")
+
+        for id_, node in self._objects.items():
+            if node["kind"] != "join" or "field_use_rules" not in node:
+                continue
+            rules = node["field_use_rules"]
+            if not isinstance(rules, list):
+                raise ValueError("invalid relationship field-use rules")
+            endpoints = {self.one(self.one(id_, side), "belongs_to") for side in ("join_left", "join_right")}
+            for rule in rules:
+                if (not isinstance(rule, dict) or not {"table", "operation"} <= set(rule)
+                        or set(rule) - {"table", "operation", "allow", "require", "deny"}
+                        or rule["table"] not in endpoints
+                        or rule["operation"] not in {"project", "aggregate", "filter", "join"}):
+                    raise ValueError("invalid relationship field-use scope")
+                for name in ("allow", "require", "deny"):
+                    values = rule.get(name, [])
+                    if (not isinstance(values, list) or any(not isinstance(f, str) for f in values)
+                            or len(values) != len(set(values))):
+                        raise ValueError("invalid relationship field set")
+                    for f in values:
+                        self.node(f, "field")
+                        if self.one(f, "belongs_to") != rule["table"]:
+                            raise ValueError("field outside relationship-rule scope")
 
     def seal(self):
         """Activate a snapshot. Edits require a new graph/publication."""
@@ -180,6 +206,40 @@ class Graph:
                 return tuple(sorted(resolved))
             resolved.update(new)
 
+    def join_field_constraints(self, metric, dimension, refs):
+        """Registered relationship-local constraints on field-use atoms.
+
+        Restrict only the named table and operation; intersect allowed sets,
+        union required and forbidden sets, and subtract forbidden bits in the
+        declared universe. These are business-use rules, never user grants.
+        """
+        operation = self.node(metric, "metric")["operation"]
+        uses = {
+            "aggregate": set(self.related(metric, "uses_field")),
+            "project": set(self.related(dimension, "uses_field")),
+            "filter": {self.one(r, "predicate_field") for r in refs["predicate"]},
+            "join": {self.one(j, end) for j in refs["join"] for end in ("join_left", "join_right")},
+        }
+        # Current grammar has only aggregated measures, not arbitrary SQL.
+        if operation not in ("sum", "count", "count_distinct"):
+            raise ValueError("unsupported field-use operation")
+        idx = self.bitmap
+        combined = {}
+        for j in refs["join"]:
+            for rule in self.node(j, "join").get("field_use_rules", []):
+                scope, purpose = rule["table"], rule["operation"]
+                key = (scope, purpose)
+                if key not in combined:
+                    universe = idx.mask(f for rel, f in self.back.get(scope, ()) if rel == "belongs_to")
+                    combined[key] = MaskConstraints.unrestricted(universe)
+                combined[key] = combined[key].conjoin(
+                    allow=idx.mask(rule["allow"]) if "allow" in rule else None,
+                    require=idx.mask(rule.get("require", [])), deny=idx.mask(rule.get("deny", [])))
+        for (_, purpose), constraint in combined.items():
+            actual = idx.mask(uses[purpose]) & constraint.universe
+            if not constraint.accepts(actual):
+                raise JoinFieldConflict("registered JOIN field-use constraints have no solution for this plan")
+
     def requirements(self, metric, dimension, scenario="scenario.monthly"):
         self.node(scenario, "scenario")
         if metric not in self.related(scenario, "allows_metric") or dimension not in self.related(scenario, "allows_dimension"):
@@ -222,6 +282,8 @@ class Graph:
                 if key in equality and equality[key] != rule["value"]:
                     raise Conflict("incompatible mandatory predicates")
                 equality[key] = rule["value"]
+        if any("field_use_rules" in self._objects[j] for j in result["join"]):
+            self.join_field_constraints(metric, dimension, result)
         return result
 
     def build_guide(self, root, bindings, exception_bindings=None):

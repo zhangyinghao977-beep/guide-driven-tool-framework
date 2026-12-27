@@ -4,10 +4,56 @@ All masks use the same release-local object universe. This is a retrieval
 constraint, not an access grant. Never expose internal candidate masks to callers.
 """
 from collections import defaultdict
+from dataclasses import dataclass
 from types import MappingProxyType
 
 class UnknownConstraint(ValueError):
     """Unregistered or malformed expression, never treated as an empty set."""
+
+@dataclass(frozen=True)
+class MaskConstraints:
+    """Conjoin explicit permissions and obligations in one finite universe.
+
+    None is an omitted allow constraint; zero is an explicitly empty allow.
+    The mask is a representation of a set, not an execution grant.
+    """
+    universe: int
+    allowed: int
+    required: int = 0
+    denied: int = 0
+
+    def __post_init__(self):
+        if type(self.universe) is not int or self.universe < 0:
+            raise ValueError("invalid constraint universe")
+        for mask in (self.allowed, self.required, self.denied):
+            self._validate(mask)
+
+    def _validate(self, mask):
+        if type(mask) is not int or mask < 0 or mask & ~self.universe:
+            raise ValueError("constraint outside reference universe")
+
+    @classmethod
+    def unrestricted(cls, universe):
+        return cls(universe, universe)
+
+    def conjoin(self, allow=None, require=0, deny=0):
+        if allow is not None:
+            self._validate(allow)
+        self._validate(require)
+        self._validate(deny)
+        return MaskConstraints(self.universe,
+                               self.allowed if allow is None else self.allowed & allow,
+                               self.required | require, self.denied | deny)
+
+    @property
+    def feasible(self):
+        return self.allowed & (self.universe & ~self.denied)
+
+    def accepts(self, actual):
+        self._validate(actual)
+        return not ((self.required & ~self.feasible) |
+                    (actual & ~self.feasible) | (self.required & ~actual))
+
 
 class BitmapGraph:
     def __init__(self, graph):

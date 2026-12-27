@@ -1,0 +1,60 @@
+{
+  "phase": "complete",
+  "physical_domains": 3000,
+  "business_requests": 3000,
+  "rule_queries": 5538,
+  "rule_cards": 24000,
+  "vector_model": "Xenova/all-MiniLM-L6-v2 quantized ONNX 384d",
+  "model_bytes": 23684031,
+  "vectors_bytes": 36864000,
+  "symbol_bitmap_bytes": 5052824,
+  "model_load_s": 0.5146799400000077,
+  "doc_embedding_s": 143.01079287499994,
+  "query_embedding_s": 10.616902643999993,
+  "bitmap_build_s": 0.034833558999991965,
+  "symbol_lookup_s": 0.004694907000043713,
+  "cosine_global_search_s": 3.476104738999993,
+  "cosine_scope_search_s": 0.04551923499991517,
+  "retrieval": {
+    "global": {
+      "all_required_top1": 124,
+      "all_required_top5": 362,
+      "top1_proposal_correct": 2839,
+      "top1_false_allow": 31,
+      "top1_false_refuse": 130,
+      "verified_hybrid_unresolved": 2638,
+      "verified_hybrid_correct": 362,
+      "relation_hit_top1": 476,
+      "relation_hit_top5": 1142
+    },
+    "scope": {
+      "all_required_top1": 2478,
+      "all_required_top5": 3000,
+      "top1_proposal_correct": 2829,
+      "top1_false_allow": 49,
+      "top1_false_refuse": 122,
+      "verified_hybrid_unresolved": 0,
+      "verified_hybrid_correct": 3000,
+      "relation_hit_top1": 5016,
+      "relation_hit_top5": 5538
+    }
+  },
+  "physical_tables": 9000,
+  "physical_rows": 36000,
+  "physical_control": {
+    "field_set_correct": 3000,
+    "pairwise_cardinality_pass": 3000,
+    "prior_correct": 1385,
+    "prior_false_allow": 1615
+  },
+  "physical_query_seconds": {
+    "field_set_s": 7.153235947995427,
+    "pairwise_cardinality_old_query_s": 10.455978027999777
+  },
+  "max_process_rss_kib_combined": 555312,
+  "recorded_on": "2026-12-27 experimental version, base 0d8eb7b4",
+  "model_sha256": {
+    "model.onnx": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    "tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+  }
+}

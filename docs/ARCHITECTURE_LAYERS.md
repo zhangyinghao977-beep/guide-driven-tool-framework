@@ -7,9 +7,9 @@ may deliberately implement alternate algorithms, but are not installable engines
 
 | Layer | Current reference implementation |
 | --- | --- |
-| Base | `knowledge_graph.py`, `bitmap_graph.py`, `knowledge_catalog.py`: explicit knowledge, dependency, reference-scoped usage and Guide/Tool contracts. `framework.py`: MainGuide transitions, exception, cleanup and detached node input. `unified_host.py`: registered runtime, publication and dispatch. `recovery_ledger.py` + `request_ledger.py`: one event/transition ledger with request admission. |
+| Base | `knowledge_graph.py`, `bitmap_graph.py`, `knowledge_catalog.py`: explicit knowledge, dependency, reference-scoped usage, bounded set-constraint composition (`MaskConstraints`) and Guide/Tool contracts. `framework.py`: MainGuide transitions, exception, cleanup and detached node input. `unified_host.py`: registered runtime, publication and dispatch. `recovery_ledger.py` + `request_ledger.py`: one event/transition ledger with request admission. |
 | Reusable DLC | Actual Tool implementations and optional optimizations: SQL parsing/execution, OCR or routing, compact indexes, specialized policies. A capability is installed independently of publication or authorization. |
-| Expansion | Business knowledge, field-use constraints, permissions, declared Guides and recovery evidence; e.g. library query, document routing, reservation and receiving. `graph_query.py` implements the bounded query Tool, reused by the library and invoice scenes (including its compatibility import of Graph), not a second knowledge runtime. |
+| Expansion | Business knowledge, field-use constraints, permissions, declared Guides and recovery evidence; e.g. library query, document routing, reservation and receiving. `graph_query.py` implements the bounded query Tool, reused by the library, invoice and JOIN field-use scenes (including its compatibility import of Graph), not a second knowledge runtime. |
 
 ## Six shared runtime primitives: current implementation vs. design
 
@@ -19,7 +19,7 @@ may deliberately implement alternate algorithms, but are not installable engines
 | Registration | Typed Guide/Tool and capability registration, append-only request events; distributed durable publication and item-level orchestration remain separate experiments. |
 | Error handling | Explicit transitions, exception and cleanup outcomes, and bounded step budget. Unsupported SQL scope is rejected in the implemented grammar. |
 | Identity and versions | Server-assigned request ID, bound requester, immutable admitted request and selected publication snapshot for recovery. Authentication is a trusted fixture input, not an implemented network service. |
-| Receipts and evidence | Business outcome and lifecycle state are distinguishable; query result values are not stored in the request ledger. Materials repair vs. business clarification and delivery completeness need fuller integration. |
+| Receipts and evidence | Business outcome and lifecycle state are distinguishable; query result values are not stored in the request ledger; bounded machine-readable conflict codes survive replay. Materials repair vs. business clarification and delivery completeness need fuller integration. |
 | Continuation and handoff | Reservation has a registered readback-only recovery Guide; unknown outcome does not authorize redispatch. Complete clarification-revision protocol and worker-loss supervision are not yet implemented. |
 
 The client can propose a plan but cannot grant itself permission. The service's
@@ -92,6 +92,44 @@ Three authorized cohorts execute 9,000 real SQL queries through the existing
 QueryService with independent Python oracles; wrong-frame requests execute
 none. One Host demonstration independently checks publication and dispatch.
 
+## Relationship field-use composition
+
+A registered pairwise JOIN may constrain the shared table role and operation
+(projection, aggregate, filter, JOIN key). Its `field_use_rules` are children of
+the registered relationship, referencing existing field IDs. For each
+(table role, operation), the base `MaskConstraints` combines allowed sets by
+intersection, required and forbidden sets by union, and subtracts forbidden
+bits within that known universe. The request's actual uses must be contained
+in the feasible set and include the required set. An omitted allow set means
+unrestricted within the universe; an explicit empty set does not.
+
+The Query Tool derives the actual field-use atoms from the selected metric,
+dimension, predicates and JOIN keys. The
+[additive JOIN field catalog](../prototype/join_field_knowledge.json)
+registers the particular business rules. A contradictory candidate is
+legitimate knowledge of an infeasible combination: the published expansion
+can offer x, y and z as candidate fields, while Inspect confirms only the
+combined use of y. Selecting x or z yields `CONSTRAINT_CONFLICT`,
+`REGISTERED_JOIN_FIELD_CONFLICT`, no SQL; replays preserve the reason code.
+Invalid field identifiers or malformed rule scopes still reject publication.
+The caller's independent checked grant and final SQL scope verifier remain
+mandatory; a business-rule allow mask is not a grant.
+
+The example uses two explicitly registered relationships rooted in B. A-B
+allows x/y and C-B allows y/z: their projection intersection is y. A separate
+use requires x and forbids x after composition. A projection prohibition on x
+does not by itself ban an explicitly permitted WHERE use of x. Rules on other
+table roles do not intersect B's universe. The same installed Query Tool and
+Guide execute the lawful plan; no alternative runtime or general automatic
+query-route invention is introduced.
+
+Semantic vectors can suggest a mapping for an unregistered phrase or local
+jargon, but do not prove its meaning, infer an unknown erroneous fact, or
+authorize the retrieved relationship. A confirmed alias may be registered in
+a new knowledge revision. The learned retrieval and exact Boolean-vector
+comparisons are [separate evidence](../benchmarks/reference_frames/20261227/README.md),
+not core dependencies or general LLM-agent results.
+
 ## Evidence and subtraction rule
 
 The independent request-lifecycle experiment is preserved on the
@@ -105,7 +143,7 @@ LIFECYCLE_CASES=3000 LIFECYCLE_RACES=300 python -m unittest discover -s prototyp
 Earlier `benchmarks/` are isolated diagnostics and comparison evidence, not
 additional runtimes. Some still have local resolvers and compilers; those are
 not proof that the current base implements every feature. Scoped table/field usage is now integrated for single-measure queries. The
-previous experiments covering mixed measures, complete multi-table composition,
+previous experiments covering mixed measures, arbitrary multi-table composition and row-cardinality contracts,
 durable publication and branch governance, and item-receipt semantics remain
 independently verified concepts, not all integrated in this runtime. Promote a common primitive once and re-test it through a registered
 expansion before claiming it is part of the base. Keep historical counterexamples

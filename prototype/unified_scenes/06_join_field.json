@@ -1,0 +1,11 @@
+{
+  "scene_id": "join_fields",
+  "aliases": ["示例关联字段统计"],
+  "capability": "joinfield.query",
+  "catalog": "join_field_knowledge.json",
+  "release": "join-field-v1",
+  "guide": "guide.query.main",
+  "context": {
+    "scenario": "scenario.join_combined"
+  }
+}

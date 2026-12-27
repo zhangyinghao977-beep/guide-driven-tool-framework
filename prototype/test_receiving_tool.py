@@ -92,6 +92,23 @@ class ReceivingTests(unittest.TestCase):
         self.assertEqual(out["status"],"NOT_AVAILABLE")
         self.assertNotIn("items",out)
 
+    def test_internal_scene_is_only_addressable_by_trusted_parent(self):
+        self.publish()
+        path=self.p/"01_routing.json"
+        manifest=json.loads(path.read_text())
+        manifest["visibility"]="internal"
+        path.write_text(json.dumps(manifest))
+        q=self.host.begin("warehouse","direct","单据类别建议",{"lines":self.req["lines"]})
+        self.assertEqual(self.host.execute_request("warehouse",q)["status"],"NOT_AVAILABLE")
+        self.assertEqual(self.receive()["status"],"READY_FOR_RECEIVING_REVIEW")
+        self.grants["warehouse"]-=frozenset({"document.routing"})
+        self.assertEqual(self.receive()["status"],"NEEDS_REVIEW")
+        old=self.host.publications.fingerprint
+        manifest["visibility"]="unsupported"
+        path.write_text(json.dumps(manifest))
+        self.assertFalse(self.host.publications.refresh())
+        self.assertEqual(self.host.publications.fingerprint,old)
+
 if __name__=="__main__":
     unittest.main()
 

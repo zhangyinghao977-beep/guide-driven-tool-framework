@@ -1,0 +1,75 @@
+{
+  "physical_tables": 9000,
+  "rows": 126000,
+  "independent_cohorts": {
+    "a_jan": 3000,
+    "a_feb": 3000,
+    "month_changed_only": 3000,
+    "b_summary": 3000,
+    "a_summary": 3000,
+    "wrong_tuple": 3000,
+    "wrong_material": 3000,
+    "bad_ocr": 3000,
+    "jargon_conflict": 3000,
+    "unknown_jargon": 3000,
+    "amount_mismatch": 3000,
+    "direct_child_denied": 3000
+  },
+  "business_selects": 18000,
+  "seconds": 207.012,
+  "sample": {
+    "query": "SELECT SUM(\"i\".\"amount\") AS value FROM \"expense_invoice_0000\" \"i\" WHERE \"i\".\"company\" IN ('A') AND \"i\".\"month\" = '2026-01' AND \"i\".\"status\" = 'paid' AND EXISTS (SELECT 1 FROM \"expense_approval_0000\" \"p\" WHERE \"i\".\"invoice_id\" = \"p\".\"invoice_id\" AND \"p\".\"state\" = 'accepted') AND EXISTS (SELECT 1 FROM \"expense_attachment_0000\" \"a\" WHERE \"i\".\"invoice_id\" = \"a\".\"invoice_id\" AND \"a\".\"tag\" = 'receipt')",
+    "parent_trace": [
+      [
+        "scope",
+        "selected"
+      ],
+      [
+        "extract",
+        "extracted"
+      ],
+      [
+        "resolve",
+        "resolved"
+      ],
+      [
+        "query",
+        "confirmed"
+      ]
+    ],
+    "child_trace": [
+      [
+        "prepare",
+        "ready"
+      ],
+      [
+        "inspect",
+        "accepted"
+      ],
+      [
+        "access",
+        "allowed"
+      ],
+      [
+        "plan",
+        "proposed"
+      ],
+      [
+        "verify",
+        "verified"
+      ],
+      [
+        "execute",
+        "done"
+      ]
+    ],
+    "result": 159
+  },
+  "test_entry": "EXPENSE_DOMAINS=3000 python3 -m unittest discover -s prototype -p test_expense_recon.py -k test_physical_scale -v",
+  "boundary": "Final independent scale replay. One physical database, one real Host per coordinate, no cumulative counts. SQL sample is synthetic; timings include setup, publications, ledger and queries, not per-query latency.",
+  "default_regression": {
+    "tests": 205,
+    "passed": 205,
+    "total_seconds": 6.008
+  }
+}

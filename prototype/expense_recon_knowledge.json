@@ -1,0 +1,656 @@
+{
+  "release": "expense-recon-v1",
+  "base": "query_graph_v2.json",
+  "base_release": "library-graph-v2",
+  "base_sha256": "9b542fcf20f0e30beb82d2fc554379ff752f6696359fa8aa0b5f840442c70a64",
+  "objects": {
+    "table.expense.invoice": {
+      "kind": "table",
+      "physical": "expense_invoice_0000",
+      "alias": "i"
+    },
+    "field.expense.invoice.invoice_id": {
+      "kind": "field",
+      "physical": "invoice_id",
+      "type": "integer",
+      "nullable": false
+    },
+    "field.expense.invoice.amount": {
+      "kind": "field",
+      "physical": "amount",
+      "type": "integer",
+      "nullable": false
+    },
+    "field.expense.invoice.company": {
+      "kind": "field",
+      "physical": "company",
+      "type": "text",
+      "nullable": false
+    },
+    "field.expense.invoice.month": {
+      "kind": "field",
+      "physical": "month",
+      "type": "text",
+      "nullable": false
+    },
+    "field.expense.invoice.status": {
+      "kind": "field",
+      "physical": "status",
+      "type": "text",
+      "nullable": false
+    },
+    "table.expense.attachment": {
+      "kind": "table",
+      "physical": "expense_attachment_0000",
+      "alias": "a"
+    },
+    "field.expense.attachment.invoice_id": {
+      "kind": "field",
+      "physical": "invoice_id",
+      "type": "integer",
+      "nullable": false
+    },
+    "field.expense.attachment.tag": {
+      "kind": "field",
+      "physical": "tag",
+      "type": "text",
+      "nullable": false
+    },
+    "table.expense.approval": {
+      "kind": "table",
+      "physical": "expense_approval_0000",
+      "alias": "p"
+    },
+    "field.expense.approval.invoice_id": {
+      "kind": "field",
+      "physical": "invoice_id",
+      "type": "integer",
+      "nullable": false
+    },
+    "field.expense.approval.state": {
+      "kind": "field",
+      "physical": "state",
+      "type": "text",
+      "nullable": false
+    },
+    "rule.expense.month": {
+      "kind": "predicate",
+      "operator": "eq",
+      "placement": "where",
+      "parameter": "month"
+    },
+    "rule.expense.company": {
+      "kind": "predicate",
+      "operator": "in",
+      "placement": "where",
+      "parameter": "authorized_branches"
+    },
+    "rule.expense.paid": {
+      "kind": "predicate",
+      "operator": "eq",
+      "placement": "where",
+      "value": "paid"
+    },
+    "rule.expense.attachment": {
+      "kind": "predicate",
+      "operator": "eq",
+      "placement": "exists",
+      "value": "receipt"
+    },
+    "rule.expense.approval": {
+      "kind": "predicate",
+      "operator": "eq",
+      "placement": "exists",
+      "value": "accepted"
+    },
+    "join.expense.attachment": {
+      "kind": "join",
+      "operator": "eq",
+      "cardinality": "one_to_many",
+      "join_type": "exists"
+    },
+    "join.expense.approval": {
+      "kind": "join",
+      "operator": "eq",
+      "cardinality": "one_to_many",
+      "join_type": "exists"
+    },
+    "metric.expense.paid": {
+      "kind": "metric",
+      "aliases": [
+        "已过账金额"
+      ],
+      "operation": "sum"
+    },
+    "metric.expense.verified": {
+      "kind": "metric",
+      "aliases": [
+        "有附件及审核的过账金额"
+      ],
+      "operation": "sum"
+    },
+    "dimension.expense.total": {
+      "kind": "dimension",
+      "aliases": [
+        "总计"
+      ]
+    },
+    "scenario.expense.summary": {
+      "kind": "scenario"
+    },
+    "scenario.expense.reconcile": {
+      "kind": "scenario"
+    },
+    "scope.expense.a.summary": {
+      "kind": "expense_scope",
+      "company": "A",
+      "action": "summary",
+      "scene": "expense_a_summary",
+      "capability": "expense.query.a.summary",
+      "scenario": "scenario.expense.summary"
+    },
+    "alias.expense.a.summary": {
+      "kind": "expense_alias",
+      "aliases": [
+        "有效金额"
+      ],
+      "source": "fictional reviewed scope definition v1"
+    },
+    "alias.expense.a.summary.canonical": {
+      "kind": "expense_alias",
+      "aliases": [
+        "已过账金额"
+      ],
+      "source": "fictional reviewed scope definition v1"
+    },
+    "scope.expense.a.reconcile": {
+      "kind": "expense_scope",
+      "company": "A",
+      "action": "reconcile",
+      "scene": "expense_a_reconcile",
+      "capability": "expense.query.a.reconcile",
+      "scenario": "scenario.expense.reconcile"
+    },
+    "alias.expense.a.reconcile": {
+      "kind": "expense_alias",
+      "aliases": [
+        "有效金额"
+      ],
+      "source": "fictional reviewed scope definition v1"
+    },
+    "alias.expense.a.reconcile.canonical": {
+      "kind": "expense_alias",
+      "aliases": [
+        "有附件及审核的过账金额"
+      ],
+      "source": "fictional reviewed scope definition v1"
+    },
+    "scope.expense.b.summary": {
+      "kind": "expense_scope",
+      "company": "B",
+      "action": "summary",
+      "scene": "expense_b_summary",
+      "capability": "expense.query.b.summary",
+      "scenario": "scenario.expense.summary"
+    },
+    "alias.expense.b.summary": {
+      "kind": "expense_alias",
+      "aliases": [
+        "有效金额"
+      ],
+      "source": "fictional reviewed scope definition v1"
+    },
+    "alias.expense.b.summary.canonical": {
+      "kind": "expense_alias",
+      "aliases": [
+        "已过账金额"
+      ],
+      "source": "fictional reviewed scope definition v1"
+    },
+    "scope.expense.b.reconcile": {
+      "kind": "expense_scope",
+      "company": "B",
+      "action": "reconcile",
+      "scene": "expense_b_reconcile",
+      "capability": "expense.query.b.reconcile",
+      "scenario": "scenario.expense.reconcile"
+    },
+    "alias.expense.b.reconcile": {
+      "kind": "expense_alias",
+      "aliases": [
+        "有效金额"
+      ],
+      "source": "fictional reviewed scope definition v1"
+    },
+    "alias.expense.b.reconcile.canonical": {
+      "kind": "expense_alias",
+      "aliases": [
+        "有附件及审核的过账金额"
+      ],
+      "source": "fictional reviewed scope definition v1"
+    },
+    "tool.expense.scope": {
+      "kind": "tool",
+      "inputs": [
+        "request"
+      ],
+      "outputs": {
+        "selected": [
+          "scope_id"
+        ],
+        "clarify": [],
+        "denied": [],
+        "stale": []
+      }
+    },
+    "tool.expense.extract": {
+      "kind": "tool",
+      "inputs": [
+        "request",
+        "scope_id"
+      ],
+      "outputs": {
+        "extracted": [
+          "extracted"
+        ],
+        "review": [],
+        "denied": []
+      }
+    },
+    "tool.expense.resolve": {
+      "kind": "tool",
+      "inputs": [
+        "request",
+        "scope_id",
+        "extracted"
+      ],
+      "outputs": {
+        "resolved": [
+          "metric_id"
+        ],
+        "clarify": []
+      }
+    },
+    "tool.expense.query": {
+      "kind": "tool",
+      "inputs": [
+        "scope_id",
+        "extracted",
+        "metric_id"
+      ],
+      "outputs": {
+        "confirmed": [],
+        "denied": [],
+        "clarify": [],
+        "stale": [],
+        "review": []
+      }
+    },
+    "guide.expense.main": {
+      "kind": "guide",
+      "guide_type": "main",
+      "entry": "scope",
+      "includes": [
+        "guide.expense.readonly"
+      ],
+      "nodes": {
+        "scope": {
+          "tool": "tool.expense.scope",
+          "next": {
+            "selected": "extract",
+            "clarify": "confirm_scope",
+            "denied": "denied",
+            "stale": "stale"
+          }
+        },
+        "extract": {
+          "tool": "tool.expense.extract",
+          "next": {
+            "extracted": "resolve",
+            "review": "review_material",
+            "denied": "denied"
+          }
+        }
+      },
+      "terminals": {
+        "confirm_scope": [
+          "NEEDS_CLARIFICATION",
+          "confirm_authorized_scope"
+        ],
+        "denied": [
+          "DENIED",
+          null
+        ],
+        "stale": [
+          "NEEDS_REVIEW",
+          "refresh_knowledge"
+        ],
+        "review_material": [
+          "NEEDS_REVIEW",
+          "review_extracted_material"
+        ]
+      }
+    },
+    "guide.expense.readonly": {
+      "kind": "guide",
+      "guide_type": "sub",
+      "entry": "resolve",
+      "includes": [],
+      "nodes": {
+        "resolve": {
+          "tool": "tool.expense.resolve",
+          "next": {
+            "resolved": "query",
+            "clarify": "confirm_term"
+          }
+        },
+        "query": {
+          "tool": "tool.expense.query",
+          "next": {
+            "confirmed": "confirmed",
+            "denied": "denied",
+            "clarify": "confirm_term",
+            "stale": "stale",
+            "review": "review_query"
+          }
+        }
+      },
+      "terminals": {
+        "confirm_term": [
+          "NEEDS_CLARIFICATION",
+          "confirm_scoped_term"
+        ],
+        "confirmed": [
+          "CONFIRMED",
+          null
+        ],
+        "review_query": [
+          "NEEDS_REVIEW",
+          "review_query_receipt"
+        ]
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "field.expense.invoice.invoice_id",
+      "relation": "belongs_to",
+      "to": "table.expense.invoice"
+    },
+    {
+      "from": "field.expense.invoice.amount",
+      "relation": "belongs_to",
+      "to": "table.expense.invoice"
+    },
+    {
+      "from": "field.expense.invoice.company",
+      "relation": "belongs_to",
+      "to": "table.expense.invoice"
+    },
+    {
+      "from": "field.expense.invoice.month",
+      "relation": "belongs_to",
+      "to": "table.expense.invoice"
+    },
+    {
+      "from": "field.expense.invoice.status",
+      "relation": "belongs_to",
+      "to": "table.expense.invoice"
+    },
+    {
+      "from": "field.expense.attachment.invoice_id",
+      "relation": "belongs_to",
+      "to": "table.expense.attachment"
+    },
+    {
+      "from": "field.expense.attachment.tag",
+      "relation": "belongs_to",
+      "to": "table.expense.attachment"
+    },
+    {
+      "from": "field.expense.approval.invoice_id",
+      "relation": "belongs_to",
+      "to": "table.expense.approval"
+    },
+    {
+      "from": "field.expense.approval.state",
+      "relation": "belongs_to",
+      "to": "table.expense.approval"
+    },
+    {
+      "from": "rule.expense.month",
+      "relation": "predicate_field",
+      "to": "field.expense.invoice.month"
+    },
+    {
+      "from": "rule.expense.company",
+      "relation": "predicate_field",
+      "to": "field.expense.invoice.company"
+    },
+    {
+      "from": "rule.expense.paid",
+      "relation": "predicate_field",
+      "to": "field.expense.invoice.status"
+    },
+    {
+      "from": "rule.expense.attachment",
+      "relation": "predicate_field",
+      "to": "field.expense.attachment.tag"
+    },
+    {
+      "from": "rule.expense.approval",
+      "relation": "predicate_field",
+      "to": "field.expense.approval.state"
+    },
+    {
+      "from": "join.expense.attachment",
+      "relation": "join_left",
+      "to": "field.expense.invoice.invoice_id"
+    },
+    {
+      "from": "join.expense.attachment",
+      "relation": "join_right",
+      "to": "field.expense.attachment.invoice_id"
+    },
+    {
+      "from": "join.expense.attachment",
+      "relation": "requires_rule",
+      "to": "rule.expense.attachment"
+    },
+    {
+      "from": "join.expense.approval",
+      "relation": "join_left",
+      "to": "field.expense.invoice.invoice_id"
+    },
+    {
+      "from": "join.expense.approval",
+      "relation": "join_right",
+      "to": "field.expense.approval.invoice_id"
+    },
+    {
+      "from": "join.expense.approval",
+      "relation": "requires_rule",
+      "to": "rule.expense.approval"
+    },
+    {
+      "from": "metric.expense.paid",
+      "relation": "uses_field",
+      "to": "field.expense.invoice.amount"
+    },
+    {
+      "from": "metric.expense.verified",
+      "relation": "uses_field",
+      "to": "field.expense.invoice.amount"
+    },
+    {
+      "from": "metric.expense.verified",
+      "relation": "requires_join",
+      "to": "join.expense.attachment"
+    },
+    {
+      "from": "metric.expense.verified",
+      "relation": "requires_join",
+      "to": "join.expense.approval"
+    },
+    {
+      "from": "scenario.expense.summary",
+      "relation": "allows_metric",
+      "to": "metric.expense.paid"
+    },
+    {
+      "from": "scenario.expense.summary",
+      "relation": "allows_dimension",
+      "to": "dimension.expense.total"
+    },
+    {
+      "from": "scenario.expense.summary",
+      "relation": "entry_guide",
+      "to": "guide.query.main"
+    },
+    {
+      "from": "scenario.expense.summary",
+      "relation": "query_root",
+      "to": "table.expense.invoice"
+    },
+    {
+      "from": "scenario.expense.summary",
+      "relation": "query_access_field",
+      "to": "field.expense.invoice.company"
+    },
+    {
+      "from": "scenario.expense.summary",
+      "relation": "requires_rule",
+      "to": "rule.expense.month"
+    },
+    {
+      "from": "scenario.expense.summary",
+      "relation": "requires_rule",
+      "to": "rule.expense.company"
+    },
+    {
+      "from": "scenario.expense.summary",
+      "relation": "requires_rule",
+      "to": "rule.expense.paid"
+    },
+    {
+      "from": "scenario.expense.reconcile",
+      "relation": "allows_metric",
+      "to": "metric.expense.verified"
+    },
+    {
+      "from": "scenario.expense.reconcile",
+      "relation": "allows_dimension",
+      "to": "dimension.expense.total"
+    },
+    {
+      "from": "scenario.expense.reconcile",
+      "relation": "entry_guide",
+      "to": "guide.query.main"
+    },
+    {
+      "from": "scenario.expense.reconcile",
+      "relation": "query_root",
+      "to": "table.expense.invoice"
+    },
+    {
+      "from": "scenario.expense.reconcile",
+      "relation": "query_access_field",
+      "to": "field.expense.invoice.company"
+    },
+    {
+      "from": "scenario.expense.reconcile",
+      "relation": "requires_rule",
+      "to": "rule.expense.month"
+    },
+    {
+      "from": "scenario.expense.reconcile",
+      "relation": "requires_rule",
+      "to": "rule.expense.company"
+    },
+    {
+      "from": "scenario.expense.reconcile",
+      "relation": "requires_rule",
+      "to": "rule.expense.paid"
+    },
+    {
+      "from": "alias.expense.a.summary",
+      "relation": "expense_alias_scope",
+      "to": "scope.expense.a.summary"
+    },
+    {
+      "from": "alias.expense.a.summary",
+      "relation": "expense_alias_metric",
+      "to": "metric.expense.paid"
+    },
+    {
+      "from": "alias.expense.a.summary.canonical",
+      "relation": "expense_alias_scope",
+      "to": "scope.expense.a.summary"
+    },
+    {
+      "from": "alias.expense.a.summary.canonical",
+      "relation": "expense_alias_metric",
+      "to": "metric.expense.paid"
+    },
+    {
+      "from": "alias.expense.a.reconcile",
+      "relation": "expense_alias_scope",
+      "to": "scope.expense.a.reconcile"
+    },
+    {
+      "from": "alias.expense.a.reconcile",
+      "relation": "expense_alias_metric",
+      "to": "metric.expense.verified"
+    },
+    {
+      "from": "alias.expense.a.reconcile.canonical",
+      "relation": "expense_alias_scope",
+      "to": "scope.expense.a.reconcile"
+    },
+    {
+      "from": "alias.expense.a.reconcile.canonical",
+      "relation": "expense_alias_metric",
+      "to": "metric.expense.verified"
+    },
+    {
+      "from": "alias.expense.b.summary",
+      "relation": "expense_alias_scope",
+      "to": "scope.expense.b.summary"
+    },
+    {
+      "from": "alias.expense.b.summary",
+      "relation": "expense_alias_metric",
+      "to": "metric.expense.paid"
+    },
+    {
+      "from": "alias.expense.b.summary.canonical",
+      "relation": "expense_alias_scope",
+      "to": "scope.expense.b.summary"
+    },
+    {
+      "from": "alias.expense.b.summary.canonical",
+      "relation": "expense_alias_metric",
+      "to": "metric.expense.paid"
+    },
+    {
+      "from": "alias.expense.b.reconcile",
+      "relation": "expense_alias_scope",
+      "to": "scope.expense.b.reconcile"
+    },
+    {
+      "from": "alias.expense.b.reconcile",
+      "relation": "expense_alias_metric",
+      "to": "metric.expense.verified"
+    },
+    {
+      "from": "alias.expense.b.reconcile.canonical",
+      "relation": "expense_alias_scope",
+      "to": "scope.expense.b.reconcile"
+    },
+    {
+      "from": "alias.expense.b.reconcile.canonical",
+      "relation": "expense_alias_metric",
+      "to": "metric.expense.verified"
+    }
+  ]
+}

@@ -148,3 +148,16 @@ durable publication and branch governance, and item-receipt semantics remain
 independently verified concepts, not all integrated in this runtime. Promote a common primitive once and re-test it through a registered
 expansion before claiming it is part of the base. Keep historical counterexamples
 and independent test oracles independent.
+
+## Internal-only scene entry (shared runtime)
+
+A complete business Guide may need an installed child capability without permitting
+ordinary callers to skip the parent workflow. Optional manifest
+`visibility: "internal"` excludes the scene from public alias matching;
+omitted/public retains existing behavior. A trusted parent adapter still uses
+`dispatch_pinned` with the exact registered scene address, checked capability,
+actor and snapshot. This is an entry-policy boundary, not a second runtime or
+an untrusted-code sandbox. The [connected three-act invoice expansion](EXPENSE_RECON_READONLY.zh.md)
+uses the existing capability-grant sets as exact scope coordinates and the
+Query Tool's checked row scope. A PAUSED request remains non-resumable in the
+current ledger; per-item evidence and external-write recovery are later work.

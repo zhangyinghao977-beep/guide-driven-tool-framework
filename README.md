@@ -8,9 +8,9 @@
 python3 -m unittest discover -s prototype -p "test_*.py"
 ```
 
-**196/196 tests passed** (3.096 s in a local run; timing varies) · **153 relative Markdown links, 0 missing paths** · **Python standard library only** (core; optional benchmarks add dependencies).
+**205/205 tests passed** (6.008 s in a local run; timing varies) · **163 relative Markdown links, 0 missing paths** · **Python standard library only** (core; optional benchmarks add dependencies).
 
-[Architecture and request lifecycle](docs/ARCHITECTURE_LAYERS.md) · [Architecture tour / 中文大资料片](docs/ARCHITECTURE_TOUR.zh.md) · [Reproducible evidence](benchmarks/EVIDENCE.md)
+[Architecture and request lifecycle](docs/ARCHITECTURE_LAYERS.md) · [Architecture tour / 中文大资料片](docs/ARCHITECTURE_TOUR.zh.md) · [Connected read-only invoice expansion / 发票核对](docs/EXPENSE_RECON_READONLY.zh.md) · [Reproducible evidence](benchmarks/EVIDENCE.md)
 
 ![Client/server trust boundary and shared core, pluggable capabilities, business workflows](docs/architecture-overview.svg)
 
@@ -98,6 +98,8 @@ compatibility validation](docs/SCENE_PUBLICATION_MERGE.md).
 The old callable entry is a research compatibility view of the same runtime,
 not another maintained dispatcher or a stable production API.
 
+The [connected invoice expansion](docs/EXPENSE_RECON_READONLY.zh.md) runs a registered parent Guide and the same actual Query Tool under one admitted question ID. It distinguishes authorized company/action scope and jargon ambiguity, verifies extracted material, and compares the reported total against a fanout-safe result. It does not perform real OCR or write to external systems.
+
 Other runnable examples:
 [document routing](prototype/routing_example.py),
 [reservation](prototype/registered_reservation.py),
@@ -112,7 +114,7 @@ python -m unittest discover -s prototype -p "test_*.py" -q
 python benchmarks/run.py --help
 ```
 
-The standard-library core has 196 regression tests. Large studies have
+The default standard-library suite has 205 regression tests. Large studies have
 separate workloads, denominators and optional dependencies. The benchmark
 runner isolates every replay; historical observations stay at pinned commits
 in the [evidence index](benchmarks/EVIDENCE.md), not overwritten by new runs.

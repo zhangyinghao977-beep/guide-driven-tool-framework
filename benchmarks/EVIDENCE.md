@@ -31,7 +31,7 @@ or add historical denominators.
 | [JOIN field-use sets and neural retrieval](reference_frames/20261227/README.md) | Base mask conjunction + registered query expansion; independent retrieval and exact row-cardinality comparison remain diagnostics. |
 | SQL reuse and independent fallback | Actual independent bounded SQL-scope validation exists; cache strategies and fresh reconstruction are experimental alternatives. |
 | Client contract, item receipt, new directions A/B/C | Server-generated ID, lifecycle, explicit registered readback exist; clarification revisions, per-item delivery axes, tuple authorization and remote native idempotency remain independently tested. |
-| OCR/query workflow | Business expansion candidate; reuses Graph/MainGuide but has not yet been mounted through the current host and shared query scope. |
+| OCR/query workflow | Earlier real-OCR experiment remains separate; the [connected invoice expansion](../docs/EXPENSE_RECON_READONLY.zh.md) uses a synthetic extracted-material fixture, actual registered child Query Tool and parent Host. The full real-OCR and external-write pipeline is not integrated. |
 
 See [base/DLC/expansion boundaries](../docs/ARCHITECTURE_LAYERS.md) for the
 current runtime contract. Earlier recorded results retain their own scope.

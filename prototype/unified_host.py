@@ -103,7 +103,7 @@ class Publications:
         for m in manifests:
             if not isinstance(m, dict):
                 raise ValueError("invalid publication shape")
-            if set(m) in (REQUIRED, REQUIRED | {"recovery_guide"}):
+            if REQUIRED <= set(m) <= REQUIRED | {"recovery_guide", "visibility"}:
                 key = ("full", m["capability"], m["catalog"])
                 if key not in catalogs:
                     catalogs[key] = read(m["catalog"])
@@ -153,7 +153,8 @@ class Publications:
                         or not isinstance(m["aliases"],list) or not m["aliases"]
                         or any(not isinstance(a,str) or not a for a in m["aliases"])
                         or len(set(m["aliases"])) != len(m["aliases"])
-                        or not isinstance(m["context"],dict) or raw["release"] != m["release"]):
+                        or not isinstance(m["context"],dict) or raw["release"] != m["release"]
+                        or m.get("visibility","public") not in {"public","internal"}):
                     raise ValueError("invalid scene identity, aliases or release")
                 cap = self.runtime.get(m["capability"])
                 if key not in graphs:
@@ -188,7 +189,8 @@ class Publications:
 
     def matching_scenes(self, term, granted):
         return [(m,g) for m,g in self.active.values()
-                if term in m["aliases"] and m["capability"] in granted]
+                if m.get("visibility","public") == "public"
+                   and term in m["aliases"] and m["capability"] in granted]
 
 
 class UnifiedHost:

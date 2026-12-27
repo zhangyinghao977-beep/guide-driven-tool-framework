@@ -8,15 +8,30 @@
 python3 -m unittest discover -s prototype -p "test_*.py"
 ```
 
-**205/205 tests passed** (6.008 s in a local run; timing varies) · **163 relative Markdown links, 0 missing paths** · **Python standard library only** (core; optional benchmarks add dependencies).
+**205/205 tests passed** (3.220 s in a local run; timing varies) · **179 relative Markdown links, 0 missing paths** · **Python standard library only** (core; optional benchmarks add dependencies).
 
-[Architecture and request lifecycle](docs/ARCHITECTURE_LAYERS.md) · [Architecture tour / 中文大资料片](docs/ARCHITECTURE_TOUR.zh.md) · [Connected read-only invoice expansion / 发票核对](docs/EXPENSE_RECON_READONLY.zh.md) · [Reproducible evidence](benchmarks/EVIDENCE.md)
+[Architecture and request lifecycle](docs/ARCHITECTURE_LAYERS.md) · [Architecture tour / 中文大资料片](docs/ARCHITECTURE_TOUR.zh.md) · [Flagship showcase / 旗舰资料片](docs/FLAGSHIP_SHOWCASE.zh.md) · [Reproducible evidence](benchmarks/EVIDENCE.md)
 
 ![Client/server trust boundary and shared core, pluggable capabilities, business workflows](docs/architecture-overview.svg)
 
 指南驱动工具框架：模型负责理解与拟稿，服务端依据已登记的知识、流程、权限与实际访问范围独立校验，执行并返回明确回执。
 
 This is an **executable research prototype**, not a production MCP server. New business workflows should reuse the same core and registered capabilities without rewriting the dispatcher. The examples and counterexamples are designed to be easy to verify, not to promise universal correctness.
+
+## Flagship showcase / 旗舰资料片
+
+```bash
+python3 prototype/expense_recon_example.py
+```
+
+One admitted question ID flows through registered company/action scope,
+extracted-material checks, scoped terminology, and the actual verified Query
+Tool. The [showcase](docs/FLAGSHIP_SHOWCASE.zh.md) links the original
+[read-only expansion](docs/EXPENSE_RECON_READONLY.zh.md), optional Wren-backed
+execution DLC, independent LangGraph/Wren comparisons, and the separately
+reviewed five-act demonstration. The optional Wren adapter independently
+checks the transformed artifact before database execution; arbitrary semantic
+plan equivalence and the final two write/recovery acts are not claimed.
 
 ## Verify a business rule / 开箱即验
 

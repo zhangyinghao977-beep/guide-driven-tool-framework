@@ -1,0 +1,193 @@
+{
+  "native": {
+    "arm": "native",
+    "physical_tables": 9000,
+    "rows": 126000,
+    "independent_requests": 3000,
+    "correct": 3000,
+    "cohorts": {
+      "a_jan": 250,
+      "a_feb": 250,
+      "month_changed_only": 250,
+      "b_summary": 250,
+      "a_summary": 250,
+      "wrong_tuple": 250,
+      "wrong_material": 250,
+      "invalid_confidence": 250,
+      "jargon_conflict": 250,
+      "unknown_jargon": 250,
+      "amount_mismatch": 250,
+      "direct_child_denied": 250
+    },
+    "business_selects": 1500,
+    "db_setup_s": 17.1156,
+    "request_execution_s": 21.3024,
+    "whole_test_s": 79.4763,
+    "peak_rss_mib": 457.97,
+    "sample": {
+      "outcome": 159,
+      "parent_trace": [
+        [
+          "scope",
+          "selected"
+        ],
+        [
+          "extract",
+          "extracted"
+        ],
+        [
+          "resolve",
+          "resolved"
+        ],
+        [
+          "query",
+          "confirmed"
+        ]
+      ],
+      "child_trace": [
+        [
+          "prepare",
+          "ready"
+        ],
+        [
+          "inspect",
+          "accepted"
+        ],
+        [
+          "access",
+          "allowed"
+        ],
+        [
+          "plan",
+          "proposed"
+        ],
+        [
+          "verify",
+          "verified"
+        ],
+        [
+          "execute",
+          "done"
+        ]
+      ],
+      "actual_sql": "SELECT SUM(\"i\".\"amount\") AS value FROM \"expense_invoice_0000\" \"i\" WHERE \"i\".\"company\" IN (?) AND \"i\".\"month\" = ? AND \"i\".\"status\" = ? AND EXISTS (SELECT 1 FROM \"expense_approval_0000\" \"p\" WHERE \"i\".\"invoice_id\" = \"p\".\"invoice_id\" AND \"p\".\"state\" = ?) AND EXISTS (SELECT 1 FROM \"expense_attachment_0000\" \"a\" WHERE \"i\".\"invoice_id\" = \"a\".\"invoice_id\" AND \"a\".\"tag\" = ?)",
+      "bound_parameters": [
+        "A",
+        "2026-01",
+        "paid",
+        "accepted",
+        "receipt"
+      ]
+    }
+  },
+  "optional_wren": {
+    "arm": "wren",
+    "physical_tables": 9000,
+    "rows": 126000,
+    "independent_requests": 3000,
+    "correct": 3000,
+    "cohorts": {
+      "a_jan": 250,
+      "a_feb": 250,
+      "month_changed_only": 250,
+      "b_summary": 250,
+      "a_summary": 250,
+      "wrong_tuple": 250,
+      "wrong_material": 250,
+      "invalid_confidence": 250,
+      "jargon_conflict": 250,
+      "unknown_jargon": 250,
+      "amount_mismatch": 250,
+      "direct_child_denied": 250
+    },
+    "business_selects": 1500,
+    "db_setup_s": 16.6746,
+    "request_execution_s": 41.6119,
+    "whole_test_s": 92.7317,
+    "peak_rss_mib": 546.25,
+    "sample": {
+      "outcome": 159,
+      "parent_trace": [
+        [
+          "scope",
+          "selected"
+        ],
+        [
+          "extract",
+          "extracted"
+        ],
+        [
+          "resolve",
+          "resolved"
+        ],
+        [
+          "query",
+          "confirmed"
+        ]
+      ],
+      "child_trace": [
+        [
+          "prepare",
+          "ready"
+        ],
+        [
+          "inspect",
+          "accepted"
+        ],
+        [
+          "access",
+          "allowed"
+        ],
+        [
+          "plan",
+          "proposed"
+        ],
+        [
+          "verify",
+          "verified"
+        ],
+        [
+          "execute",
+          "done"
+        ]
+      ],
+      "actual_sql": "SELECT authorized_read.\"value\" FROM (SELECT authorized_read.\"value\" FROM (SELECT __source.\"value\" AS \"value\" FROM (SELECT SUM(\"i\".\"amount\") AS value FROM \"expense_invoice_0000\" \"i\" WHERE \"i\".\"company\" IN (?) AND \"i\".\"month\" = ? AND \"i\".\"status\" = ? AND EXISTS (SELECT 1 FROM \"expense_approval_0000\" \"p\" WHERE \"i\".\"invoice_id\" = \"p\".\"invoice_id\" AND \"p\".\"state\" = ?) AND EXISTS (SELECT 1 FROM \"expense_attachment_0000\" \"a\" WHERE \"i\".\"invoice_id\" = \"a\".\"invoice_id\" AND \"a\".\"tag\" = ?)) AS __source) AS authorized_read) AS authorized_read",
+      "bound_parameters": [
+        "A",
+        "2026-01",
+        "paid",
+        "accepted",
+        "receipt"
+      ]
+    }
+  },
+  "independent_small_controls": {
+    "tests": 3,
+    "passed": 3,
+    "sample_cases": 12,
+    "negative_transforms": [
+      "change_inner_scope",
+      "wrong_projection",
+      "outer_filter",
+      "outer_limit",
+      "outer_distinct",
+      "extra_statement",
+      "remove_wrapper"
+    ],
+    "canonical_scope_forgery_rejected_before_wren": true,
+    "native_wren_mdl_plan_not_proven_by_wrapper_verifier": true
+  },
+  "default_regression": {
+    "tests": 205,
+    "passed": 205,
+    "seconds": 3.22
+  },
+  "v2_replay": {
+    "source_sha256": "2f0398f67fac1579af6a36fc4d53a87d43a47d8aa186606dd9bd82b51e60955d",
+    "original_tests_passed": 7,
+    "independent_cases_per_observation": 3000,
+    "record_sha256": "a0e5000256aec181000635230ed46318a6110b9f87e91cbecdff2fe9a85ead5d",
+    "replayed_identical": true
+  },
+  "boundary": "Each arm independently generated 9,000 actual DuckDB tables and selected one request per known domain. No LLM, vector or real OCR; no cumulative historical denominators. Wren refSql transforms canonical verified plan, not unrestricted native MDL planner. Peak RSS includes DB, time includes actual scope, query, ledger and adapter."
+}

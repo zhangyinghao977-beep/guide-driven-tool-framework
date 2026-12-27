@@ -1,0 +1,152 @@
+{
+  "cases_per_control": 3000,
+  "original_results_match": true,
+  "observed": {
+    "original_snapshot_fixed": 3000,
+    "unrelated_actor_rejected": 3000,
+    "client_can_resume_business_axis": 3000,
+    "finish_from_paused_by_client": 3000,
+    "same_id_restart_fixed": 3000,
+    "denied_sql_fixed": 3000,
+    "receipt_not_bound_to_authenticated_caller": 3000,
+    "stale_alias_version_fixed": 3000,
+    "cross_scope_definition_redacted": 3000,
+    "hidden_scope_name_still_exposed": 3000,
+    "prior_local_alias_not_retained": 3000,
+    "nan_rejected_fixed": 3000,
+    "duplicate_receipt_fixed": 3000,
+    "readback_hash_fixed": 3000,
+    "same_qid_distinct_operations_conflated": 3000
+  },
+  "samples": {
+    "original_snapshot_fixed": {
+      "rev": 0,
+      "question_id": "q-0",
+      "actor": "finance_b",
+      "event": "START",
+      "detail": {
+        "workorder": {
+          "company": "CompanyB"
+        }
+      }
+    },
+    "unrelated_actor_rejected": "AUTH_DENIED",
+    "client_can_resume_business_axis": {
+      "rev": 2,
+      "question_id": "q-0",
+      "actor": "client",
+      "event": "RESUME",
+      "detail": {
+        "axis": "reconcile",
+        "workorder": {
+          "company": "CompanyA"
+        },
+        "rev": 2
+      }
+    },
+    "finish_from_paused_by_client": {
+      "rev": 4,
+      "question_id": "q-0",
+      "actor": "client",
+      "event": "FINISH",
+      "detail": {
+        "status": "FINISHED",
+        "rev": 4
+      }
+    },
+    "same_id_restart_fixed": "QUESTION_ID_ALREADY_EXISTS",
+    "denied_sql_fixed": {
+      "status": "AUTH_DENIED",
+      "reason": "MISSING_RECEIPT",
+      "sql_executed": 0,
+      "naive_join_sum": null,
+      "exists_safe_sum": null
+    },
+    "receipt_not_bound_to_authenticated_caller": {
+      "status": "OK",
+      "company": "CompanyB",
+      "sql_executed": 2,
+      "naive_join_sum": 477,
+      "exists_safe_sum": 159
+    },
+    "stale_alias_version_fixed": {
+      "status": "VERSION_CONFLICT",
+      "scope": "team_a",
+      "term": "有效订单",
+      "expected_version": 0,
+      "current_version": 1
+    },
+    "cross_scope_definition_redacted": {
+      "status": "JARGON_CONFLICT",
+      "term": "有效订单",
+      "candidates": [
+        {
+          "scope": "team_a",
+          "term": "有效订单",
+          "version": 1,
+          "definition": "paid",
+          "evidence_ref": "ev-a",
+          "author": "owner_a",
+          "status": "SCOPED_ALIAS"
+        },
+        {
+          "scope": "team_b",
+          "redacted": true
+        }
+      ],
+      "next_action": "explicit_disambiguation_required"
+    },
+    "hidden_scope_name_still_exposed": {
+      "status": "JARGON_CONFLICT",
+      "term": "有效订单",
+      "candidates": [
+        {
+          "scope": "team_a",
+          "term": "有效订单",
+          "version": 1,
+          "definition": "paid",
+          "evidence_ref": "ev-a",
+          "author": "owner_a",
+          "status": "SCOPED_ALIAS"
+        },
+        {
+          "scope": "team_b",
+          "redacted": true
+        }
+      ],
+      "next_action": "explicit_disambiguation_required"
+    },
+    "prior_local_alias_not_retained": {
+      "status": "RESOLVED_SCOPED_ALIAS",
+      "term": "有效订单",
+      "definition": "newdef",
+      "version": 2,
+      "citation": "[scoped_alias:team_a@v2]"
+    },
+    "nan_rejected_fixed": {
+      "status": "OCR_REVIEW",
+      "reason": "INVALID_CONFIDENCE"
+    },
+    "duplicate_receipt_fixed": {
+      "batch_verified": false,
+      "all_inputs_resolved": false,
+      "legacy_ready": false,
+      "delivered_items": [
+        "i"
+      ],
+      "invalid_reasons": [
+        "DUPLICATE_ITEM:i"
+      ]
+    },
+    "readback_hash_fixed": {
+      "qid": "q-0",
+      "kind": "key_conflict",
+      "count": 1
+    },
+    "same_qid_distinct_operations_conflated": {
+      "qid": "q-0",
+      "kind": "duplicate_detected",
+      "count": 2
+    }
+  }
+}

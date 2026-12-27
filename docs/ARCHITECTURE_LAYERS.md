@@ -161,3 +161,13 @@ an untrusted-code sandbox. The [connected three-act invoice expansion](EXPENSE_R
 uses the existing capability-grant sets as exact scope coordinates and the
 Query Tool's checked row scope. A PAUSED request remains non-resumable in the
 current ledger; per-item evidence and external-write recovery are later work.
+
+## Optional execution DLC contract
+
+The expense example admits a trusted query-capability factory at installation.
+Its registered graph, Guide and access checks do not depend on Wren. The
+[flagship showcase](FLAGSHIP_SHOWCASE.zh.md) demonstrates a Wren refSql execution
+adapter that independently verifies a closed transparent projection wrapper
+around the already authorized parameterized SQL. This is narrower than
+arbitrary native Wren semantic-plan equivalence. Optional experiments have
+separately installed dependencies; the base remains stdlib-only.

@@ -115,7 +115,7 @@ class ScopedQueryGrants(Mapping):
                      frozenset({"dimension.expense.total"}),banned)
 
 
-def register(runtime,db,get_host,overrides=None):
+def register(runtime,db,get_host,overrides=None,*,query_factory=query_capability):
     overrides={} if overrides is None else overrides
     fields=frozenset(k for k,v in SOURCE["objects"].items() if k.startswith("field.expense.") and v["kind"]=="field")
     for key in SCOPE_IDS:
@@ -123,7 +123,7 @@ def register(runtime,db,get_host,overrides=None):
         metric=frozenset(edge["to"] for edge in SOURCE["edges"]
                          if edge["from"]==spec["scenario"] and edge["relation"]=="allows_metric")
         grants=ScopedQueryGrants(get_host,spec,metric,fields,overrides)
-        capability=query_capability(lambda grants=grants:(db,grants))
+        capability=query_factory(lambda grants=grants:(db,grants))
         def validate(scene,graph,key=key,prior=capability.validate_scene,metric=metric):
             current=registered_scope(graph,key)
             if not child_matches(scene,current) or frozenset(graph.related(current["scenario"],"allows_metric"))!=metric:

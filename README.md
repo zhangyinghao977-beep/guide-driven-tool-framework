@@ -8,9 +8,9 @@
 python3 -m unittest discover -s prototype -p "test_*.py"
 ```
 
-**196/196 tests passed** (2.228 s in a local run; timing varies) · **115 relative Markdown links, 0 missing paths** · **Python standard library only** (core; optional benchmarks add dependencies).
+**196/196 tests passed** (3.096 s in a local run; timing varies) · **153 relative Markdown links, 0 missing paths** · **Python standard library only** (core; optional benchmarks add dependencies).
 
-[Architecture and request lifecycle](docs/ARCHITECTURE_LAYERS.md) · [Reproducible evidence](benchmarks/EVIDENCE.md)
+[Architecture and request lifecycle](docs/ARCHITECTURE_LAYERS.md) · [Architecture tour / 中文大资料片](docs/ARCHITECTURE_TOUR.zh.md) · [Reproducible evidence](benchmarks/EVIDENCE.md)
 
 ![Client/server trust boundary and shared core, pluggable capabilities, business workflows](docs/architecture-overview.svg)
 
@@ -112,7 +112,7 @@ python -m unittest discover -s prototype -p "test_*.py" -q
 python benchmarks/run.py --help
 ```
 
-The standard-library core has 189 regression tests. Large studies have
+The standard-library core has 196 regression tests. Large studies have
 separate workloads, denominators and optional dependencies. The benchmark
 runner isolates every replay; historical observations stay at pinned commits
 in the [evidence index](benchmarks/EVIDENCE.md), not overwritten by new runs.

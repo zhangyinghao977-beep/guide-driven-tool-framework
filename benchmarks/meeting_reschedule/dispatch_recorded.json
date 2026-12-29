@@ -1,0 +1,92 @@
+{
+  "missing_or_late_predecessor": {
+    "cases": 3000,
+    "passed": 3000,
+    "old_requests": 0,
+    "new_requests": 3000,
+    "unmatched_C2": 3000,
+    "historical_C2": 0,
+    "confirmed_C2": 0,
+    "release_ack": 0,
+    "withdrawn": 0,
+    "independent_progress": 0,
+    "actual_sqlite_rows": {
+      "chain": 6000,
+      "memory": 12003,
+      "node": 12000
+    },
+    "seconds": 0.769
+  },
+  "valid_then_replaced": {
+    "cases": 3000,
+    "passed": 3000,
+    "old_requests": 3000,
+    "new_requests": 3000,
+    "unmatched_C2": 0,
+    "historical_C2": 3000,
+    "confirmed_C2": 0,
+    "release_ack": 3000,
+    "withdrawn": 0,
+    "independent_progress": 0,
+    "actual_sqlite_rows": {
+      "chain": 6000,
+      "memory": 30003,
+      "node": 30000
+    },
+    "seconds": 1.445
+  },
+  "valid_without_replacement": {
+    "cases": 3000,
+    "passed": 3000,
+    "old_requests": 3000,
+    "new_requests": 0,
+    "unmatched_C2": 0,
+    "historical_C2": 0,
+    "confirmed_C2": 3000,
+    "release_ack": 0,
+    "withdrawn": 0,
+    "independent_progress": 0,
+    "actual_sqlite_rows": {
+      "chain": 6000,
+      "memory": 12003,
+      "node": 12000
+    },
+    "seconds": 0.675
+  },
+  "queued_then_replaced": {
+    "cases": 3000,
+    "passed": 3000,
+    "old_requests": 3000,
+    "new_requests": 3000,
+    "unmatched_C2": 0,
+    "historical_C2": 0,
+    "confirmed_C2": 0,
+    "release_ack": 0,
+    "withdrawn": 3000,
+    "independent_progress": 0,
+    "actual_sqlite_rows": {
+      "chain": 6000,
+      "memory": 24003,
+      "node": 24000
+    },
+    "seconds": 1.274
+  },
+  "independent_scope": {
+    "cases": 3000,
+    "passed": 3000,
+    "old_requests": 0,
+    "new_requests": 3000,
+    "unmatched_C2": 0,
+    "historical_C2": 0,
+    "confirmed_C2": 0,
+    "release_ack": 0,
+    "withdrawn": 0,
+    "independent_progress": 3000,
+    "actual_sqlite_rows": {
+      "chain": 12000,
+      "memory": 24003,
+      "node": 24000
+    },
+    "seconds": 1.541
+  }
+}

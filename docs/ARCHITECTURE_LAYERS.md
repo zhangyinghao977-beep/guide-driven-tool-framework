@@ -171,3 +171,7 @@ adapter that independently verifies a closed transparent projection wrapper
 around the already authorized parameterized SQL. This is narrower than
 arbitrary native Wren semantic-plan equivalence. Optional experiments have
 separately installed dependencies; the base remains stdlib-only.
+
+## Meeting reschedule / 会议改期资料片
+
+The [meeting-reschedule evidence](../benchmarks/meeting_reschedule/README.md) binds a registered Guide to a reusable resource monitor. The business notice sequence and rescheduling conditions are expansion content; the generic resource-pool mechanism is a reusable capability. Admission, current effective head, actual occupation, and acknowledgement remain distinct. The synthetic scenario is not a production UnifiedHost publication.

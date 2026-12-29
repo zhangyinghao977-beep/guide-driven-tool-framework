@@ -1,0 +1,261 @@
+{
+  "monika_out_of_order_N2": {
+    "native_rebuilder_probe": {
+      "native_accepts_missing_predecessor_id": false,
+      "error_when_referencing_missing_predecessor": "ValueError: Stale base: reread current patches before deciding",
+      "if_appended_in_arrival_order_current_fragment": "Meeting: Thursday 10:00.",
+      "expected_logical_current_fragment": "Meeting: Tuesday 10:00.",
+      "arrival_order_corrupts_to_thursday": true,
+      "patch_order_ids": [
+        4,
+        6
+      ]
+    },
+    "layered_runner_core": {
+      "mid_after_N1_N3": {
+        "audience": "admin",
+        "status": "unresolved",
+        "current_notice": null,
+        "historical_ids": [
+          "N1"
+        ],
+        "pending_ids": [
+          "N3"
+        ],
+        "missing_predecessors": [
+          "N2"
+        ],
+        "wake_count": 0,
+        "duplicate_count": 0
+      },
+      "mid_team_view": {
+        "audience": "team",
+        "status": "unresolved",
+        "current_notice": null,
+        "visible_resolved_ids": [
+          "N1"
+        ],
+        "hidden_notice_count": 0,
+        "pending_ids_redacted": 1
+      },
+      "final_after_N2_arrives": {
+        "audience": "admin",
+        "status": "resolved",
+        "current_notice": "N3",
+        "historical_ids": [
+          "N1",
+          "N2"
+        ],
+        "pending_ids": [],
+        "missing_predecessors": [],
+        "wake_count": 1,
+        "duplicate_count": 0
+      },
+      "final_team_view": {
+        "audience": "team",
+        "status": "resolved",
+        "current_notice": "N3",
+        "visible_resolved_ids": [
+          "N1",
+          "N3"
+        ],
+        "hidden_notice_count": 1,
+        "pending_ids_redacted": 0
+      }
+    },
+    "negative_controls": {
+      "a_N2_never_arrives": {
+        "status": "unresolved",
+        "current_notice": null,
+        "pending_ids": [
+          "N3"
+        ],
+        "pass": true
+      },
+      "b_wrong_predecessor_N999": {
+        "status": "unresolved",
+        "current_notice": null,
+        "missing_predecessors": [
+          "N999"
+        ],
+        "pass": true
+      },
+      "c_dup_N3_and_late_N1": {
+        "status": "resolved",
+        "current_notice": "N3",
+        "duplicate_count": 2,
+        "historical_ids": [
+          "N1",
+          "N2"
+        ],
+        "pass": true
+      },
+      "d_role_filtered_projection": {
+        "mid_team_status": "unresolved",
+        "final_team_visible_resolved": [
+          "N1",
+          "N3"
+        ],
+        "final_team_hidden_count": 1,
+        "restricted_head_team_status": "restricted_current",
+        "restricted_head_current_notice": null,
+        "pass": true
+      }
+    },
+    "scale_cohort": {
+      "schedules": 3000,
+      "injected_duplicates": 3004,
+      "premature_acceptances": 0,
+      "converged": 3000,
+      "passed": true,
+      "wall_s": 0.099
+    }
+  },
+  "kimjooyoon_wtn_C2_reversal": {
+    "matrix": [
+      {
+        "schedule": "In order",
+        "current_citation": "N2",
+        "n1_is_historical": true,
+        "before_c2": "open",
+        "any_projector_receipt": "confirmed",
+        "receipt_for_current_notice": "confirmed",
+        "bundle01_pool": {
+          "current_notice": "N2",
+          "c2_pool_result": "acquired",
+          "pool_current_status_after_C2": "confirmed",
+          "after_fresh_C3_for_N3": null
+        }
+      },
+      {
+        "schedule": "Late N1",
+        "current_citation": "N2",
+        "n1_is_historical": true,
+        "before_c2": "open",
+        "any_projector_receipt": "confirmed",
+        "receipt_for_current_notice": "confirmed",
+        "bundle01_pool": {
+          "current_notice": "N2",
+          "c2_pool_result": "acquired",
+          "pool_current_status_after_C2": "confirmed",
+          "after_fresh_C3_for_N3": null
+        }
+      },
+      {
+        "schedule": "Reversal",
+        "current_citation": "N3",
+        "n1_is_historical": true,
+        "before_c2": "open",
+        "any_projector_receipt": "confirmed",
+        "receipt_for_current_notice": "open",
+        "bundle01_pool": {
+          "current_notice": "N3",
+          "c2_pool_result": "historical",
+          "pool_current_status_after_C2": "open",
+          "after_fresh_C3_for_N3": {
+            "c3_receipt_result": "acquired",
+            "current_status": "confirmed"
+          }
+        }
+      }
+    ],
+    "all_expected_invariants_passed": true
+  },
+  "combined_N3_before_N2_plus_C2": {
+    "scenarios": {
+      "C2_arrives_while_N3_pending": {
+        "trace": [
+          {
+            "after_event": "N1",
+            "status": "resolved",
+            "current_notice": "N1",
+            "pending_ids": [],
+            "naive_projector_status": "open",
+            "strict_projector_status": "open"
+          },
+          {
+            "after_event": "N3",
+            "status": "unresolved",
+            "current_notice": null,
+            "pending_ids": [
+              "N3"
+            ],
+            "naive_projector_status": "open",
+            "strict_projector_status": "open"
+          },
+          {
+            "after_event": "C2",
+            "status": "unresolved",
+            "current_notice": null,
+            "pending_ids": [
+              "N3"
+            ],
+            "naive_projector_status": "confirmed",
+            "strict_projector_status": "open"
+          },
+          {
+            "after_event": "N2",
+            "status": "resolved",
+            "current_notice": "N3",
+            "pending_ids": [],
+            "naive_projector_status": "confirmed",
+            "strict_projector_status": "open"
+          }
+        ],
+        "naive_false_confirmed_steps": [
+          "C2",
+          "N2"
+        ],
+        "strict_ever_falsely_confirmed": false
+      },
+      "N2_wakes_N3_then_C2_arrives": {
+        "trace": [
+          {
+            "after_event": "N1",
+            "status": "resolved",
+            "current_notice": "N1",
+            "pending_ids": [],
+            "naive_projector_status": "open",
+            "strict_projector_status": "open"
+          },
+          {
+            "after_event": "N3",
+            "status": "unresolved",
+            "current_notice": null,
+            "pending_ids": [
+              "N3"
+            ],
+            "naive_projector_status": "open",
+            "strict_projector_status": "open"
+          },
+          {
+            "after_event": "N2",
+            "status": "resolved",
+            "current_notice": "N3",
+            "pending_ids": [],
+            "naive_projector_status": "open",
+            "strict_projector_status": "open"
+          },
+          {
+            "after_event": "C2",
+            "status": "resolved",
+            "current_notice": "N3",
+            "pending_ids": [],
+            "naive_projector_status": "confirmed",
+            "strict_projector_status": "open"
+          }
+        ],
+        "naive_false_confirmed_steps": [
+          "C2"
+        ],
+        "strict_ever_falsely_confirmed": false
+      }
+    },
+    "subtle_interaction_caught": true
+  },
+  "boundaries": [
+    "strictly offline synthetic reproduction; no network, LLM, or external booking service",
+    "NoticeGraphRunner is a minimal layered harness over immutable raw events, not a merge into public repo",
+    "role-filtered test checks audience visibility and explicit unresolved state without mutating raw history"
+  ]
+}

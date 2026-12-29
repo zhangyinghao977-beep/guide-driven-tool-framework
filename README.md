@@ -8,7 +8,7 @@
 python3 -m unittest discover -s prototype -p "test_*.py"
 ```
 
-**205/205 tests passed** (3.220 s in a local run; timing varies) · **179 relative Markdown links, 0 missing paths** · **Python standard library only** (core; optional benchmarks add dependencies).
+**205/205 tests passed** (5.355 s in a local UTF-8 run; timing varies) · **188 relative Markdown links, 0 missing paths** · **Python standard library only** (core; optional benchmarks add dependencies).
 
 [Architecture and request lifecycle](docs/ARCHITECTURE_LAYERS.md) · [Architecture tour / 中文大资料片](docs/ARCHITECTURE_TOUR.zh.md) · [Flagship showcase / 旗舰资料片](docs/FLAGSHIP_SHOWCASE.zh.md) · [Reproducible evidence](benchmarks/EVIDENCE.md)
 
@@ -162,3 +162,5 @@ synthetic/public fixture, identify the changed condition, and report actual
 output and version. New mechanisms are added to answer a research question,
 not to promise deployment, integrations or user support. Employer data and
 private implementation are out of scope.
+
+- [Meeting reschedule / 会议改期资料片](benchmarks/meeting_reschedule/README.md): registered Guide, out-of-order notices, and bound resource receipts.

@@ -1,0 +1,88 @@
+{
+  "release": "synthetic-meeting-reschedule-v1",
+  "objects": {
+    "tool.meeting.record": {
+      "kind": "tool",
+      "inputs": [
+        "request"
+      ],
+      "outputs": {
+        "resolved": [
+          "head"
+        ],
+        "pending": [],
+        "conflict": [],
+        "deny": []
+      }
+    },
+    "tool.meeting.reconcile": {
+      "kind": "tool",
+      "inputs": [
+        "head"
+      ],
+      "outputs": {
+        "scheduled": [],
+        "stale": []
+      }
+    },
+    "guide.meeting.main": {
+      "kind": "guide",
+      "guide_type": "main",
+      "entry": "record",
+      "includes": [
+        "guide.meeting.resource"
+      ],
+      "nodes": {
+        "record": {
+          "tool": "tool.meeting.record",
+          "next": {
+            "resolved": "reconcile",
+            "pending": "wait",
+            "conflict": "conflict",
+            "deny": "denied"
+          }
+        }
+      },
+      "terminals": {
+        "wait": [
+          "WAITING_PREDECESSOR",
+          "await_evidence"
+        ],
+        "conflict": [
+          "CONFLICT",
+          "manual_review"
+        ],
+        "denied": [
+          "DENIED",
+          null
+        ]
+      }
+    },
+    "guide.meeting.resource": {
+      "kind": "guide",
+      "guide_type": "sub",
+      "entry": "reconcile",
+      "includes": [],
+      "nodes": {
+        "reconcile": {
+          "tool": "tool.meeting.reconcile",
+          "next": {
+            "scheduled": "scheduled",
+            "stale": "stale"
+          }
+        }
+      },
+      "terminals": {
+        "scheduled": [
+          "RESOURCE_REQUESTS_RECONCILED",
+          "await_resource_receipts"
+        ],
+        "stale": [
+          "STALE",
+          "recheck_current_head"
+        ]
+      }
+    }
+  },
+  "edges": []
+}

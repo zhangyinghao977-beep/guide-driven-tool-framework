@@ -53,3 +53,7 @@ current runtime contract. Earlier recorded results retain their own scope.
 | [reference_frames/20261225/registered_composition/results.json](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/benchmarks/reference_frames/20261225/registered_composition/results.json) | 21625 | `03441265d83688a72e5f404f521df104c1479c5c0ff63219f383d1d33ad90e9a` |
 | [reference_frames/20261225/sql_reuse/recorded_summary.json](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/benchmarks/reference_frames/20261225/sql_reuse/recorded_summary.json) | 54346 | `f22cf139466ad2084759742267c7ea3f2d260e2ba6560fe49af3181b6bdade12` |
 | [reference_frames/20261225/usage_tree/results.json](https://github.com/zhangyinghao977-beep/guide-driven-tool-framework/blob/be9620c3ec872bcd375478e8010019084d3a141b/benchmarks/reference_frames/20261225/usage_tree/results.json) | 18918 | `b84eb8acb36e17a3a7b003a0f78b7806417450e0ad2327527f0090de212289bd` |
+
+## Meeting reschedule evidence / 会议改期
+
+[Meeting scenario](meeting_reschedule/README.md): registered MainGuide/SubGuide and the optional pinned external resource-pool capability. Independent synthetic evidence, not another base runtime.

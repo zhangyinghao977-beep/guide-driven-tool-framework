@@ -37,6 +37,9 @@ class DispatchFixture:
         self.tokens: dict[str, str] = {}
         self.releases: dict[str, str] = {}
         self.dispatched: list[str] = []
+        # Latest requested notice is not the last committed booking.
+        self.committed_notice: str | None = None
+        self.aborted: set[str] = set()
         self.messages: list[NoticeEvent] = []
         self.error_receipts: list[tuple[Receipt, str]] = []
         # Explicit opt-in set of notices requiring projector dispatch (avoids hardcoded "N1" exclusion).
@@ -71,28 +74,50 @@ class DispatchFixture:
         self.graph.ingest(ev)
         return self.graph.current_state()
 
+    def _retire(self, nid: str, *, release_granted: bool):
+        if nid in self.releases:
+            return
+        tok = self.tokens[nid]
+        slot = self.slot(nid)
+        owner = self.p.owners.get(slot)
+        if owner and owner["request"] == tok:
+            if release_granted:
+                self.releases[nid] = self.p.request_release(self.chain(nid), slot, tok)
+        elif self.p.queue[slot].get(self.chain(nid)) == tok:
+            self.p.withdraw(self.chain(nid), slot, tok)
+            self.releases[nid] = "withdrawn"
+
     def reconcile_head(self):
         st = self.graph.current_state()
         if st["status"] != "resolved":
             return st
         head = st["current_notice"]
-        for nid, tok in list(self.tokens.items()):
-            if nid == head or nid in self.releases:
-                continue
-            slot = self.slot(nid)
-            owner = self.p.owners.get(slot)
-            if owner and owner["request"] == tok:
-                self.releases[nid] = self.p.request_release(self.chain(nid), slot, tok)
-            elif self.p.queue[slot].get(self.chain(nid)) == tok:
-                self.p.withdraw(self.chain(nid), slot, tok)
-                self.releases[nid] = "withdrawn"
+        if head in self.aborted:
+            return st
+        for nid in self.tokens:
+            if nid != head:
+                # Withdraw obsolete ungranted requests, but do NOT release
+                # occupied resources while the replacement is unconfirmed.
+                self._retire(nid, release_granted=False)
         if head in self.projector_notices and head not in self.tokens:
-            slot = self.slot(head)
-            self.tokens[head] = self.p.request(self.chain(head), slot)
+            self.tokens[head] = self.p.request(self.chain(head), self.slot(head))
             self.dispatched.append(head)
-            # External reading is a synthetic fixture input distinct from decision.
-            # It must be supplied by caller; no fabricated release from a notice.
         return st
+
+    def abort_current(self):
+        """Explicit business cancellation of the uncommitted change, not its history."""
+        st = self.graph.current_state()
+        if st["status"] != "resolved" or st["current_notice"] == self.committed_notice:
+            raise ValueError("No resolved uncommitted change to abort")
+        self.aborted.add(st["current_notice"])
+        for nid in self.tokens:
+            if nid != self.committed_notice:
+                self._retire(nid, release_granted=True)
+        pending = any(nid != self.committed_notice and
+                      self.p.owners.get(self.slot(nid), {}).get("request") == tok
+                      for nid, tok in self.tokens.items())
+        return {"status": "ROLLBACK_PENDING" if pending else "ROLLED_BACK",
+                "committed_notice": self.committed_notice}
 
     def ingest(self, ev: NoticeEvent):
         self.record_notice(ev)
@@ -109,10 +134,22 @@ class DispatchFixture:
         f = self.p.frame + 1
         e = Receipt(self.p.run, slot, f, f"{self.scope}/receipt/{n}/{f}", self.chain(n), token, "acquired", token)
         try:
-            return self.p.receipt(e)
+            result = self.p.receipt(e)
         except ValueError as exc:
             self.error_receipts.append((e, str(exc)))
             return {"status": "unmatched"}
+        if result["status"] == "acquired":
+            st = self.graph.current_state()
+            if (st["status"] != "resolved" or st["current_notice"] != n
+                    or n in self.aborted or self.tokens.get(n) != token):
+                # Physical evidence remains true even when business intent is obsolete.
+                return {**result, "pool_status": "acquired", "status": "historical"}
+            # Commit the replacement only after its bound acquisition receipt.
+            self.committed_notice = n
+            for nid in self.tokens:
+                if nid != n:
+                    self._retire(nid, release_granted=True)
+        return result
 
     def release_ack(self, n: str):
         slot = self.slot(n)
@@ -145,6 +182,9 @@ def run_group(kind: str, count: int, fixture_type=DispatchFixture) -> dict:
         "release_ack": 0,
         "withdrawn": 0,
         "independent_progress": 0,
+        "committed_N3": 0,
+        "retained_N2": 0,
+        "aborted_N3": 0,
     }
     with closing(Pool(kind, handshake=True)) as p:
         for i in range(count):
@@ -179,12 +219,17 @@ def run_group(kind: str, count: int, fixture_type=DispatchFixture) -> dict:
                 assert d.grant("N2")["status"] == "granted"
                 d.ingest(n["N3"])
                 assert d.dispatched == ["N2", "N3"]
-                assert "release_operation" in p.owners[d.res["Thursday"]]
-                assert d.receive("N2")["status"] == "historical"
+                assert "release_operation" not in p.owners[d.res["Thursday"]]
+                assert d.committed_notice is None
+                late = d.receive("N2")
+                assert late["status"] == "historical" and late["pool_status"] == "acquired"
+                assert d.committed_notice is None
                 out["historical_C2"] += 1
                 assert d.grant("N3")["status"] == "granted"
                 assert d.receive("N3")["status"] == "acquired"
-                # A late acquisition receipt is not a release acknowledgement.
+                # Only the confirmed replacement commits and initiates cleanup.
+                assert d.committed_notice == "N3"
+                assert "release_operation" in p.owners[d.res["Thursday"]]
                 assert d.res["Thursday"] in p.owners
                 assert d.release_ack("N2")["status"] == "cancelled"
                 out["release_ack"] += 1
@@ -210,6 +255,47 @@ def run_group(kind: str, count: int, fixture_type=DispatchFixture) -> dict:
                 assert p.decide(d.res["Thursday"])["status"] == "idle"
                 assert d.grant("N3")["status"] == "granted"
                 assert d.receive("N3")["status"] == "acquired"
+            elif kind in ("confirmed_then_commit", "confirmed_then_abort_busy",
+                           "confirmed_then_abort_granted"):
+                d.ingest(n["N1"])
+                d.ingest(n["N2"])
+                assert d.grant("N2")["status"] == "granted"
+                assert d.receive("N2")["status"] == "acquired"
+                assert d.committed_notice == "N2"
+                d.ingest(n["N3"])
+                assert d.graph.current_state()["current_notice"] == "N3"
+                assert d.committed_notice == "N2"
+                assert "release_operation" not in p.owners[d.res["Thursday"]]
+                if kind == "confirmed_then_commit":
+                    assert d.grant("N3")["status"] == "granted"
+                    assert d.committed_notice == "N2" and "N2" not in d.releases
+                    assert d.receive("N3")["status"] == "acquired"
+                    assert d.committed_notice == "N3" and "N2" in d.releases
+                    assert d.res["Thursday"] in p.owners
+                    assert d.release_ack("N2")["status"] == "cancelled"
+                    assert d.res["Thursday"] not in p.owners
+                    out["release_ack"] += 1
+                elif kind == "confirmed_then_abort_busy":
+                    assert d.grant("N3", "busy")["status"] == "busy"
+                    assert d.abort_current()["status"] == "ROLLED_BACK"
+                    assert d.tokens["N3"] in p.withdrawn_requests
+                    out["withdrawn"] += 1
+                    d.observe(d.res["Tuesday"])
+                    assert p.decide(d.res["Tuesday"])["status"] == "idle"
+                    d.ingest(n["N3"])  # duplicate cannot restart the aborted change
+                    assert d.dispatched == ["N2", "N3"] and d.committed_notice == "N2"
+                    assert "release_operation" not in p.owners[d.res["Thursday"]]
+                else:
+                    assert d.grant("N3")["status"] == "granted"
+                    assert d.abort_current()["status"] == "ROLLBACK_PENDING"
+                    assert d.receive("N3")["status"] == "historical"
+                    assert d.committed_notice == "N2"
+                    assert d.res["Tuesday"] in p.owners
+                    assert "release_operation" not in p.owners[d.res["Thursday"]]
+                    assert d.release_ack("N3")["status"] == "cancelled"
+                    assert d.abort_current()["status"] == "ROLLED_BACK"
+                    assert d.committed_notice == "N2" and d.res["Thursday"] in p.owners
+                    out["release_ack"] += 1
             elif kind == "independent_scope":
                 d.ingest(n["N1"])
                 d.ingest(n["N3"])
@@ -240,6 +326,9 @@ def run_group(kind: str, count: int, fixture_type=DispatchFixture) -> dict:
                 assert d.grant("N3")["status"] == "granted" and d.receive("N3")["status"] == "acquired"
             out["old_requests"] += ("N2" in d.tokens)
             out["new_requests"] += ("N3" in d.tokens)
+            out["committed_N3"] += d.committed_notice == "N3"
+            out["retained_N2"] += d.committed_notice == "N2" and d.res["Thursday"] in p.owners
+            out["aborted_N3"] += "N3" in d.aborted
             out["passed"] += 1
         out["actual_sqlite_rows"] = count_db(p)
     out["seconds"] = round(time.perf_counter() - start, 3)
@@ -272,6 +361,9 @@ def main() -> None:
         "valid_without_replacement",
         "queued_then_replaced",
         "independent_scope",
+        "confirmed_then_commit",
+        "confirmed_then_abort_busy",
+        "confirmed_then_abort_granted",
     ):
         result[name] = run_group(name, args.count)
         print(name, json.dumps(result[name]), flush=True)

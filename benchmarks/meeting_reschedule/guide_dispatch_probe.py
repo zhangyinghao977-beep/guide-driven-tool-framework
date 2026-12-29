@@ -63,7 +63,8 @@ def main():
 
     results = {}
     for name in ("missing_or_late_predecessor","valid_then_replaced","valid_without_replacement",
-                 "queued_then_replaced","independent_scope"):
+                 "queued_then_replaced","independent_scope",
+                 "confirmed_then_commit","confirmed_then_abort_busy","confirmed_then_abort_granted"):
         GuideFixture.counters = {}
         results[name] = run_group(name, args.count, fixture_type=GuideFixture)
         results[name]["guide_receipts"] = dict(GuideFixture.counters)

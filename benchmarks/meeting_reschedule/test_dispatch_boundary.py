@@ -31,7 +31,9 @@ class BoundaryTests(unittest.TestCase):
 
     def test_all_three_out_of_order_permutations_and_other_branches(self):
         for group in ("missing_or_late_predecessor", "valid_then_replaced",
-                      "valid_without_replacement", "queued_then_replaced", "independent_scope"):
+                      "valid_without_replacement", "queued_then_replaced", "independent_scope",
+                      "confirmed_then_commit", "confirmed_then_abort_busy",
+                      "confirmed_then_abort_granted"):
             with self.subTest(group=group):
                 result = run_group(group, 6)
                 self.assertEqual(result["passed"], 6)

@@ -1,0 +1,1179 @@
+{
+  "seed": 903177,
+  "scopes": 1200,
+  "fields_per_scope": 6,
+  "candidate_fields_per_scope": 5,
+  "relation_cards_per_scope": 7,
+  "cohort_n": {
+    "unknown_all": 120,
+    "alternative": 320,
+    "lure": 320,
+    "deny_all": 120,
+    "other": 320
+  },
+  "distinct_theme_context_relation": 1183,
+  "distinct_registered_scope_relationships": 1200,
+  "text_family_count": 24,
+  "unique_encoded_strings": 13661,
+  "graph": {
+    "includes_one_separate_probe": true,
+    "nodes": 7206,
+    "edges": 5886,
+    "build_ms": 74.8132000444457,
+    "query_ms_1200": 4.922599997371435,
+    "correct_confirmed": 960,
+    "correct_denied": 120,
+    "correct_unknown": 120,
+    "wrong": 0
+  },
+  "dense": {
+    "model_files_bytes": 23684031,
+    "model_load_ms": 224.95980001986027,
+    "batch_encode_ms": 32901.99449995998,
+    "unique_vector_payload_bytes": 20983296,
+    "process_rss_bytes": 282214400,
+    "peak_rss_bytes": 282214400
+  },
+  "measurements": {
+    "name_similarity": {
+      "positive": {
+        "top1": 313,
+        "top3": 729,
+        "top5": 960,
+        "n": 960
+      },
+      "cohorts": {
+        "unknown_all": {
+          "n": 120,
+          "forced_top1_false_relation": 120
+        },
+        "alternative": {
+          "n": 320,
+          "top1": 15,
+          "top3": 293,
+          "top5": 320
+        },
+        "lure": {
+          "n": 320,
+          "top1": 290,
+          "top3": 319,
+          "top5": 320
+        },
+        "deny_all": {
+          "n": 120,
+          "forced_top1_false_relation": 120
+        },
+        "other": {
+          "n": 320,
+          "top1": 8,
+          "top3": 117,
+          "top5": 320
+        }
+      },
+      "ranking_ms": 13.758499990217388,
+      "verification_and_scoring_ms": null,
+      "top1_rejections": {},
+      "sample_errors": [
+        {
+          "sid": "s0001",
+          "cohort": "alternative",
+          "source": "hours",
+          "relation": "normalization_reference",
+          "truth": "attendance",
+          "ranked": [
+            {
+              "field": "duration",
+              "score": 0.597428
+            },
+            {
+              "field": "attendance",
+              "score": 0.29568
+            },
+            {
+              "field": "currency_code",
+              "score": 0.099118
+            },
+            {
+              "field": "reference_code",
+              "score": 0.072832
+            },
+            {
+              "field": "sequence_index",
+              "score": 0.066624
+            }
+          ]
+        },
+        {
+          "sid": "s0002",
+          "cohort": "alternative",
+          "source": "revenue",
+          "relation": "comparison_reference",
+          "truth": "cash_receipt",
+          "ranked": [
+            {
+              "field": "income",
+              "score": 0.656076
+            },
+            {
+              "field": "cash_receipt",
+              "score": 0.365904
+            },
+            {
+              "field": "currency_code",
+              "score": 0.261065
+            },
+            {
+              "field": "reference_code",
+              "score": 0.113637
+            },
+            {
+              "field": "document_date",
+              "score": 0.104922
+            }
+          ]
+        },
+        {
+          "sid": "s0003",
+          "cohort": "alternative",
+          "source": "end",
+          "relation": "comparison_reference",
+          "truth": "closure_date",
+          "ranked": [
+            {
+              "field": "expiry",
+              "score": 0.298682
+            },
+            {
+              "field": "closure_date",
+              "score": 0.22059
+            },
+            {
+              "field": "sequence_index",
+              "score": 0.144471
+            },
+            {
+              "field": "currency_code",
+              "score": 0.113608
+            },
+            {
+              "field": "reference_code",
+              "score": 0.074541
+            }
+          ]
+        },
+        {
+          "sid": "s0007",
+          "cohort": "alternative",
+          "source": "expense",
+          "relation": "normalization_reference",
+          "truth": "payable",
+          "ranked": [
+            {
+              "field": "expenditure",
+              "score": 0.760349
+            },
+            {
+              "field": "payable",
+              "score": 0.427769
+            },
+            {
+              "field": "reference_code",
+              "score": 0.168882
+            },
+            {
+              "field": "review_state",
+              "score": 0.154384
+            },
+            {
+              "field": "sequence_index",
+              "score": 0.041807
+            }
+          ]
+        }
+      ]
+    },
+    "name_relation": {
+      "positive": {
+        "top1": 286,
+        "top3": 659,
+        "top5": 960,
+        "n": 960
+      },
+      "cohorts": {
+        "unknown_all": {
+          "n": 120,
+          "forced_top1_false_relation": 120
+        },
+        "alternative": {
+          "n": 320,
+          "top1": 40,
+          "top3": 221,
+          "top5": 320
+        },
+        "lure": {
+          "n": 320,
+          "top1": 218,
+          "top3": 275,
+          "top5": 320
+        },
+        "deny_all": {
+          "n": 120,
+          "forced_top1_false_relation": 120
+        },
+        "other": {
+          "n": 320,
+          "top1": 28,
+          "top3": 163,
+          "top5": 320
+        }
+      },
+      "ranking_ms": 13.072500005364418,
+      "verification_and_scoring_ms": null,
+      "top1_rejections": {},
+      "sample_errors": [
+        {
+          "sid": "s0001",
+          "cohort": "alternative",
+          "source": "hours",
+          "relation": "normalization_reference",
+          "truth": "attendance",
+          "ranked": [
+            {
+              "field": "duration",
+              "score": 0.304048
+            },
+            {
+              "field": "reference_code",
+              "score": 0.167147
+            },
+            {
+              "field": "attendance",
+              "score": 0.154193
+            },
+            {
+              "field": "sequence_index",
+              "score": 0.021032
+            },
+            {
+              "field": "currency_code",
+              "score": 0.015618
+            }
+          ]
+        },
+        {
+          "sid": "s0002",
+          "cohort": "alternative",
+          "source": "revenue",
+          "relation": "comparison_reference",
+          "truth": "cash_receipt",
+          "ranked": [
+            {
+              "field": "income",
+              "score": 0.383694
+            },
+            {
+              "field": "reference_code",
+              "score": 0.230307
+            },
+            {
+              "field": "cash_receipt",
+              "score": 0.227716
+            },
+            {
+              "field": "currency_code",
+              "score": 0.171395
+            },
+            {
+              "field": "document_date",
+              "score": 0.08992
+            }
+          ]
+        },
+        {
+          "sid": "s0003",
+          "cohort": "alternative",
+          "source": "end",
+          "relation": "comparison_reference",
+          "truth": "closure_date",
+          "ranked": [
+            {
+              "field": "reference_code",
+              "score": 0.257465
+            },
+            {
+              "field": "closure_date",
+              "score": 0.1998
+            },
+            {
+              "field": "sequence_index",
+              "score": 0.181383
+            },
+            {
+              "field": "currency_code",
+              "score": 0.052967
+            },
+            {
+              "field": "expiry",
+              "score": 0.030066
+            }
+          ]
+        },
+        {
+          "sid": "s0007",
+          "cohort": "alternative",
+          "source": "expense",
+          "relation": "normalization_reference",
+          "truth": "payable",
+          "ranked": [
+            {
+              "field": "expenditure",
+              "score": 0.452788
+            },
+            {
+              "field": "reference_code",
+              "score": 0.213028
+            },
+            {
+              "field": "payable",
+              "score": 0.175604
+            },
+            {
+              "field": "review_state",
+              "score": 0.028262
+            },
+            {
+              "field": "sequence_index",
+              "score": -0.031955
+            }
+          ]
+        }
+      ]
+    },
+    "descriptions": {
+      "positive": {
+        "top1": 309,
+        "top3": 702,
+        "top5": 960,
+        "n": 960
+      },
+      "cohorts": {
+        "unknown_all": {
+          "n": 120,
+          "forced_top1_false_relation": 120
+        },
+        "alternative": {
+          "n": 320,
+          "top1": 29,
+          "top3": 258,
+          "top5": 320
+        },
+        "lure": {
+          "n": 320,
+          "top1": 276,
+          "top3": 317,
+          "top5": 320
+        },
+        "deny_all": {
+          "n": 120,
+          "forced_top1_false_relation": 120
+        },
+        "other": {
+          "n": 320,
+          "top1": 4,
+          "top3": 127,
+          "top5": 320
+        }
+      },
+      "ranking_ms": 16.63229998666793,
+      "verification_and_scoring_ms": null,
+      "top1_rejections": {},
+      "sample_errors": [
+        {
+          "sid": "s0001",
+          "cohort": "alternative",
+          "source": "hours",
+          "relation": "normalization_reference",
+          "truth": "attendance",
+          "ranked": [
+            {
+              "field": "duration",
+              "score": 0.638318
+            },
+            {
+              "field": "attendance",
+              "score": 0.537886
+            },
+            {
+              "field": "reference_code",
+              "score": 0.48123
+            },
+            {
+              "field": "sequence_index",
+              "score": 0.42402
+            },
+            {
+              "field": "currency_code",
+              "score": 0.411825
+            }
+          ]
+        },
+        {
+          "sid": "s0002",
+          "cohort": "alternative",
+          "source": "revenue",
+          "relation": "comparison_reference",
+          "truth": "cash_receipt",
+          "ranked": [
+            {
+              "field": "income",
+              "score": 0.714284
+            },
+            {
+              "field": "reference_code",
+              "score": 0.603963
+            },
+            {
+              "field": "cash_receipt",
+              "score": 0.569838
+            },
+            {
+              "field": "currency_code",
+              "score": 0.551958
+            },
+            {
+              "field": "document_date",
+              "score": 0.503063
+            }
+          ]
+        },
+        {
+          "sid": "s0003",
+          "cohort": "alternative",
+          "source": "end",
+          "relation": "comparison_reference",
+          "truth": "closure_date",
+          "ranked": [
+            {
+              "field": "expiry",
+              "score": 0.528691
+            },
+            {
+              "field": "closure_date",
+              "score": 0.492675
+            },
+            {
+              "field": "reference_code",
+              "score": 0.455715
+            },
+            {
+              "field": "sequence_index",
+              "score": 0.389865
+            },
+            {
+              "field": "currency_code",
+              "score": 0.313515
+            }
+          ]
+        },
+        {
+          "sid": "s0005",
+          "cohort": "lure",
+          "source": "discount",
+          "relation": "reconciliation_basis",
+          "truth": "rebate",
+          "ranked": [
+            {
+              "field": "settlement",
+              "score": 0.442936
+            },
+            {
+              "field": "rebate",
+              "score": 0.434953
+            },
+            {
+              "field": "currency_code",
+              "score": 0.381333
+            },
+            {
+              "field": "operator_ref",
+              "score": 0.306011
+            },
+            {
+              "field": "sequence_index",
+              "score": 0.223814
+            }
+          ]
+        }
+      ]
+    },
+    "relation_evidence": {
+      "positive": {
+        "top1": 151,
+        "top3": 585,
+        "top5": 869,
+        "n": 960
+      },
+      "cohorts": {
+        "unknown_all": {
+          "n": 120,
+          "forced_top1_false_relation": 120,
+          "abstain_top1": 120,
+          "abstain_top3": 120,
+          "abstain_top5": 120,
+          "abstain_top7": 120
+        },
+        "alternative": {
+          "n": 320,
+          "top1": 26,
+          "top3": 158,
+          "top5": 287,
+          "abstain_top1": 294,
+          "abstain_top3": 162,
+          "verified_top5": 287,
+          "verified_top7": 320,
+          "verified_top3": 158,
+          "verified_top1": 26,
+          "abstain_top5": 33
+        },
+        "lure": {
+          "n": 320,
+          "top1": 45,
+          "top3": 226,
+          "top5": 309,
+          "abstain_top1": 275,
+          "abstain_top3": 94,
+          "verified_top5": 309,
+          "verified_top7": 320,
+          "verified_top3": 226,
+          "verified_top1": 45,
+          "abstain_top5": 11
+        },
+        "deny_all": {
+          "n": 120,
+          "forced_top1_false_relation": 120,
+          "abstain_top1": 120,
+          "abstain_top3": 120,
+          "abstain_top5": 120,
+          "abstain_top7": 120
+        },
+        "other": {
+          "n": 320,
+          "top1": 80,
+          "top3": 201,
+          "top5": 273,
+          "verified_top1": 80,
+          "verified_top3": 201,
+          "verified_top5": 273,
+          "verified_top7": 320,
+          "abstain_top1": 240,
+          "abstain_top3": 119,
+          "abstain_top5": 47
+        }
+      },
+      "ranking_ms": 36.03760001715273,
+      "verification_and_scoring_ms": 17.489699996076524,
+      "top1_rejections": {
+        "unverified_top1": 1049,
+        "wrong_direction": 498,
+        "unknown": 413,
+        "wrong_type": 57,
+        "explicit_denial": 81
+      },
+      "sample_errors": [
+        {
+          "sid": "s0001",
+          "cohort": "alternative",
+          "source": "hours",
+          "relation": "normalization_reference",
+          "truth": "attendance",
+          "ranked": [
+            {
+              "fact": {
+                "source": "hours",
+                "relation": "normalization_reference",
+                "target": "reference_code",
+                "status": "UNKNOWN"
+              },
+              "score": 0.591897
+            },
+            {
+              "fact": {
+                "source": "hours",
+                "relation": "reconciliation_basis",
+                "target": "duration",
+                "status": "CONFIRMED"
+              },
+              "score": 0.554535
+            },
+            {
+              "fact": {
+                "source": "hours",
+                "relation": "normalization_reference",
+                "target": "duration",
+                "status": "DENIED"
+              },
+              "score": 0.537548
+            },
+            {
+              "fact": {
+                "source": "duration",
+                "relation": "normalization_reference",
+                "target": "hours",
+                "status": "CONFIRMED"
+              },
+              "score": 0.530703
+            },
+            {
+              "fact": {
+                "source": "hours",
+                "relation": "normalization_reference",
+                "target": "attendance",
+                "status": "CONFIRMED"
+              },
+              "score": 0.519689
+            },
+            {
+              "fact": {
+                "source": "hours",
+                "relation": "normalization_reference",
+                "target": "sequence_index",
+                "status": "DENIED"
+              },
+              "score": 0.454348
+            },
+            {
+              "fact": {
+                "source": "hours",
+                "relation": "normalization_reference",
+                "target": "currency_code",
+                "status": "UNKNOWN"
+              },
+              "score": 0.435438
+            }
+          ]
+        },
+        {
+          "sid": "s0002",
+          "cohort": "alternative",
+          "source": "revenue",
+          "relation": "comparison_reference",
+          "truth": "cash_receipt",
+          "ranked": [
+            {
+              "fact": {
+                "source": "revenue",
+                "relation": "reconciliation_basis",
+                "target": "income",
+                "status": "CONFIRMED"
+              },
+              "score": 0.631433
+            },
+            {
+              "fact": {
+                "source": "income",
+                "relation": "comparison_reference",
+                "target": "revenue",
+                "status": "CONFIRMED"
+              },
+              "score": 0.619181
+            },
+            {
+              "fact": {
+                "source": "revenue",
+                "relation": "comparison_reference",
+                "target": "reference_code",
+                "status": "UNKNOWN"
+              },
+              "score": 0.607697
+            },
+            {
+              "fact": {
+                "source": "revenue",
+                "relation": "comparison_reference",
+                "target": "document_date",
+                "status": "UNKNOWN"
+              },
+              "score": 0.604567
+            },
+            {
+              "fact": {
+                "source": "revenue",
+                "relation": "comparison_reference",
+                "target": "cash_receipt",
+                "status": "CONFIRMED"
+              },
+              "score": 0.564868
+            },
+            {
+              "fact": {
+                "source": "revenue",
+                "relation": "comparison_reference",
+                "target": "currency_code",
+                "status": "DENIED"
+              },
+              "score": 0.535082
+            },
+            {
+              "fact": {
+                "source": "revenue",
+                "relation": "comparison_reference",
+                "target": "income",
+                "status": "DENIED"
+              },
+              "score": 0.517091
+            }
+          ]
+        },
+        {
+          "sid": "s0003",
+          "cohort": "alternative",
+          "source": "end",
+          "relation": "comparison_reference",
+          "truth": "closure_date",
+          "ranked": [
+            {
+              "fact": {
+                "source": "end",
+                "relation": "comparison_reference",
+                "target": "reference_code",
+                "status": "DENIED"
+              },
+              "score": 0.556036
+            },
+            {
+              "fact": {
+                "source": "expiry",
+                "relation": "comparison_reference",
+                "target": "end",
+                "status": "CONFIRMED"
+              },
+              "score": 0.551089
+            },
+            {
+              "fact": {
+                "source": "end",
+                "relation": "reconciliation_basis",
+                "target": "expiry",
+                "status": "CONFIRMED"
+              },
+              "score": 0.542466
+            },
+            {
+              "fact": {
+                "source": "end",
+                "relation": "comparison_reference",
+                "target": "closure_date",
+                "status": "CONFIRMED"
+              },
+              "score": 0.535994
+            },
+            {
+              "fact": {
+                "source": "end",
+                "relation": "comparison_reference",
+                "target": "currency_code",
+                "status": "UNKNOWN"
+              },
+              "score": 0.486387
+            },
+            {
+              "fact": {
+                "source": "end",
+                "relation": "comparison_reference",
+                "target": "sequence_index",
+                "status": "DENIED"
+              },
+              "score": 0.48104
+            },
+            {
+              "fact": {
+                "source": "end",
+                "relation": "comparison_reference",
+                "target": "expiry",
+                "status": "UNKNOWN"
+              },
+              "score": 0.470969
+            }
+          ]
+        },
+        {
+          "sid": "s0004",
+          "cohort": "lure",
+          "source": "rate",
+          "relation": "comparison_reference",
+          "truth": "ratio",
+          "ranked": [
+            {
+              "fact": {
+                "source": "rate",
+                "relation": "comparison_reference",
+                "target": "reference_code",
+                "status": "UNKNOWN"
+              },
+              "score": 0.641863
+            },
+            {
+              "fact": {
+                "source": "ratio",
+                "relation": "comparison_reference",
+                "target": "rate",
+                "status": "CONFIRMED"
+              },
+              "score": 0.60012
+            },
+            {
+              "fact": {
+                "source": "rate",
+                "relation": "reconciliation_basis",
+                "target": "ratio",
+                "status": "CONFIRMED"
+              },
+              "score": 0.583265
+            },
+            {
+              "fact": {
+                "source": "rate",
+                "relation": "comparison_reference",
+                "target": "ratio",
+                "status": "CONFIRMED"
+              },
+              "score": 0.564349
+            },
+            {
+              "fact": {
+                "source": "rate",
+                "relation": "comparison_reference",
+                "target": "operator_ref",
+                "status": "DENIED"
+              },
+              "score": 0.549658
+            },
+            {
+              "fact": {
+                "source": "rate",
+                "relation": "comparison_reference",
+                "target": "conversion_factor",
+                "status": "UNKNOWN"
+              },
+              "score": 0.52624
+            },
+            {
+              "fact": {
+                "source": "rate",
+                "relation": "comparison_reference",
+                "target": "currency_code",
+                "status": "DENIED"
+              },
+              "score": 0.497398
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "counterfactuals": {
+    "name_similarity": {
+      "linked_counterfactual_pairs": 960,
+      "identical_ranking_and_scores": 960,
+      "top1_correct_in_both": 0,
+      "note": "paired controls, not additional independent scopes"
+    },
+    "name_relation": {
+      "linked_counterfactual_pairs": 960,
+      "identical_ranking_and_scores": 960,
+      "top1_correct_in_both": 0,
+      "note": "paired controls, not additional independent scopes"
+    },
+    "descriptions": {
+      "linked_counterfactual_pairs": 960,
+      "identical_ranking_and_scores": 960,
+      "top1_correct_in_both": 0,
+      "note": "paired controls, not additional independent scopes"
+    }
+  },
+  "net_gross_amount_probes": {
+    "net_related_amount_not_gross": {
+      "name_similarity": [
+        {
+          "field": "gross",
+          "cosine": 0.236779
+        },
+        {
+          "field": "amount",
+          "cosine": 0.222852
+        },
+        {
+          "field": "reference_code",
+          "cosine": 0.156863
+        },
+        {
+          "field": "review_state",
+          "cosine": 0.107016
+        },
+        {
+          "field": "document_date",
+          "cosine": -0.022263
+        }
+      ],
+      "name_relation": [
+        {
+          "field": "reference_code",
+          "cosine": 0.121845
+        },
+        {
+          "field": "review_state",
+          "cosine": 0.051253
+        },
+        {
+          "field": "amount",
+          "cosine": 0.045559
+        },
+        {
+          "field": "document_date",
+          "cosine": 0.003854
+        },
+        {
+          "field": "gross",
+          "cosine": -0.033677
+        }
+      ],
+      "descriptions": [
+        {
+          "field": "gross",
+          "cosine": 0.402865
+        },
+        {
+          "field": "amount",
+          "cosine": 0.319872
+        },
+        {
+          "field": "reference_code",
+          "cosine": 0.290287
+        },
+        {
+          "field": "review_state",
+          "cosine": 0.169553
+        },
+        {
+          "field": "document_date",
+          "cosine": 0.13494
+        }
+      ],
+      "relation_evidence": [
+        {
+          "fact": {
+            "source": "net",
+            "relation": "reconciliation_basis",
+            "target": "document_date",
+            "status": "UNKNOWN"
+          },
+          "cosine": 0.695912
+        },
+        {
+          "fact": {
+            "source": "gross",
+            "relation": "reconciliation_basis",
+            "target": "net",
+            "status": "CONFIRMED"
+          },
+          "cosine": 0.651378
+        },
+        {
+          "fact": {
+            "source": "net",
+            "relation": "reconciliation_basis",
+            "target": "reference_code",
+            "status": "DENIED"
+          },
+          "cosine": 0.628545
+        },
+        {
+          "fact": {
+            "source": "net",
+            "relation": "reconciliation_basis",
+            "target": "amount",
+            "status": "CONFIRMED"
+          },
+          "cosine": 0.600166
+        },
+        {
+          "fact": {
+            "source": "net",
+            "relation": "reconciliation_basis",
+            "target": "gross",
+            "status": "DENIED"
+          },
+          "cosine": 0.571956
+        },
+        {
+          "fact": {
+            "source": "net",
+            "relation": "reconciliation_basis",
+            "target": "review_state",
+            "status": "DENIED"
+          },
+          "cosine": 0.546877
+        },
+        {
+          "fact": {
+            "source": "net",
+            "relation": "comparison_reference",
+            "target": "gross",
+            "status": "CONFIRMED"
+          },
+          "cosine": 0.492263
+        }
+      ],
+      "symbolic_result": [
+        "CONFIRMED",
+        "amount"
+      ]
+    },
+    "net_related_gross_not_amount": {
+      "name_similarity": [
+        {
+          "field": "gross",
+          "cosine": 0.236779
+        },
+        {
+          "field": "amount",
+          "cosine": 0.222852
+        },
+        {
+          "field": "reference_code",
+          "cosine": 0.156863
+        },
+        {
+          "field": "review_state",
+          "cosine": 0.107016
+        },
+        {
+          "field": "document_date",
+          "cosine": -0.022263
+        }
+      ],
+      "name_relation": [
+        {
+          "field": "reference_code",
+          "cosine": 0.121845
+        },
+        {
+          "field": "review_state",
+          "cosine": 0.051253
+        },
+        {
+          "field": "amount",
+          "cosine": 0.045559
+        },
+        {
+          "field": "document_date",
+          "cosine": 0.003854
+        },
+        {
+          "field": "gross",
+          "cosine": -0.033677
+        }
+      ],
+      "descriptions": [
+        {
+          "field": "gross",
+          "cosine": 0.402865
+        },
+        {
+          "field": "amount",
+          "cosine": 0.319872
+        },
+        {
+          "field": "reference_code",
+          "cosine": 0.290287
+        },
+        {
+          "field": "review_state",
+          "cosine": 0.169553
+        },
+        {
+          "field": "document_date",
+          "cosine": 0.13494
+        }
+      ],
+      "relation_evidence": [
+        {
+          "fact": {
+            "source": "net",
+            "relation": "reconciliation_basis",
+            "target": "document_date",
+            "status": "UNKNOWN"
+          },
+          "cosine": 0.695912
+        },
+        {
+          "fact": {
+            "source": "gross",
+            "relation": "reconciliation_basis",
+            "target": "net",
+            "status": "CONFIRMED"
+          },
+          "cosine": 0.651378
+        },
+        {
+          "fact": {
+            "source": "net",
+            "relation": "reconciliation_basis",
+            "target": "reference_code",
+            "status": "DENIED"
+          },
+          "cosine": 0.628545
+        },
+        {
+          "fact": {
+            "source": "net",
+            "relation": "reconciliation_basis",
+            "target": "gross",
+            "status": "CONFIRMED"
+          },
+          "cosine": 0.607003
+        },
+        {
+          "fact": {
+            "source": "net",
+            "relation": "reconciliation_basis",
+            "target": "amount",
+            "status": "DENIED"
+          },
+          "cosine": 0.555345
+        },
+        {
+          "fact": {
+            "source": "net",
+            "relation": "reconciliation_basis",
+            "target": "review_state",
+            "status": "DENIED"
+          },
+          "cosine": 0.546877
+        },
+        {
+          "fact": {
+            "source": "net",
+            "relation": "comparison_reference",
+            "target": "gross",
+            "status": "CONFIRMED"
+          },
+          "cosine": 0.492263
+        }
+      ],
+      "symbolic_result": [
+        "CONFIRMED",
+        "gross"
+      ]
+    }
+  },
+  "limitations": [
+    "synthetic field relation ground truth randomized by policy design; not a representative enterprise accuracy rate",
+    "6 fields per scope, 24 recurring theme families and varied contextual descriptions; metadata scope already supplied, not global retrieval",
+    "A/B contain no directed relation evidence so both retrieval and symbols can only propose/abstain",
+    "C contains explicit identical facts supplied to both MiniLM and typed Graph; candidate search and deterministic validation separated",
+    "confirmed edge is registered business relation, not inferred join permission/cardinality or execution proof",
+    "batch encoding of distinct strings once; not end-to-end RAG or online per-request inference timing",
+    "paired alternate worlds demonstrate missing information, not a second independent denominator"
+  ]
+}

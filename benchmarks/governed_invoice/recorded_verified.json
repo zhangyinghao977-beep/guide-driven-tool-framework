@@ -1,0 +1,1483 @@
+{
+  "groups": {
+    "normal": {
+      "cases": 3000,
+      "passed": 3000,
+      "physical_tables": 2,
+      "source_headers": 3000,
+      "source_lines": 9000,
+      "derived_work": {},
+      "timing": {},
+      "seconds": 1.2486,
+      "sample": {
+        "scope": 0,
+        "current": {
+          "lines": [
+            {
+              "sku": "X",
+              "amount": 40,
+              "department": "D",
+              "lot": null,
+              "line": "X",
+              "category": "A",
+              "classification": "confirmed",
+              "code": "101",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "Y",
+              "amount": 60,
+              "department": "E",
+              "lot": null,
+              "line": "Y",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "S",
+              "amount": 20,
+              "department": "D",
+              "lot": null,
+              "line": "S",
+              "category": "Freight",
+              "classification": "confirmed",
+              "code": "103",
+              "mapping": "confirmed"
+            }
+          ],
+          "totals": [
+            [
+              [
+                "A"
+              ],
+              40
+            ],
+            [
+              [
+                "B"
+              ],
+              60
+            ],
+            [
+              [
+                "Freight"
+              ],
+              20
+            ]
+          ],
+          "total": 120,
+          "due": 1030,
+          "status": "complete"
+        },
+        "case": "normal",
+        "trace": [
+          [
+            "admit",
+            "ready"
+          ],
+          [
+            "source",
+            "ready"
+          ],
+          [
+            "classify",
+            "ready"
+          ],
+          [
+            "map",
+            "ready"
+          ],
+          [
+            "evaluate",
+            "complete"
+          ],
+          [
+            "receipt",
+            "complete"
+          ]
+        ]
+      }
+    },
+    "rule_instance_conflict": {
+      "cases": 3000,
+      "rejected": 3000,
+      "passed": 3000,
+      "physical_tables": 2,
+      "source_headers": 3000,
+      "source_lines": 9000,
+      "derived_work": {},
+      "timing": {},
+      "seconds": 6.8224,
+      "sample": {
+        "scope": 0,
+        "current": {
+          "lines": [
+            {
+              "sku": "X",
+              "amount": 40,
+              "department": "D",
+              "lot": null,
+              "line": "X",
+              "category": "A",
+              "classification": "confirmed",
+              "code": "101",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "Y",
+              "amount": 60,
+              "department": "E",
+              "lot": null,
+              "line": "Y",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "S",
+              "amount": 20,
+              "department": "D",
+              "lot": null,
+              "line": "S",
+              "category": "Freight",
+              "classification": "confirmed",
+              "code": "103",
+              "mapping": "confirmed"
+            }
+          ],
+          "totals": [
+            [
+              [
+                "A"
+              ],
+              40
+            ],
+            [
+              [
+                "B"
+              ],
+              60
+            ],
+            [
+              [
+                "Freight"
+              ],
+              20
+            ]
+          ],
+          "total": 120,
+          "due": 1030,
+          "status": "complete"
+        },
+        "case": "rule_instance_conflict",
+        "trace": [
+          [
+            "admit",
+            "ready"
+          ],
+          [
+            "source",
+            "ready"
+          ],
+          [
+            "classify",
+            "ready"
+          ],
+          [
+            "map",
+            "ready"
+          ],
+          [
+            "evaluate",
+            "complete"
+          ],
+          [
+            "receipt",
+            "complete"
+          ]
+        ]
+      }
+    },
+    "merge_conflict": {
+      "cases": 3000,
+      "rejected": 3000,
+      "passed": 3000,
+      "physical_tables": 2,
+      "source_headers": 3000,
+      "source_lines": 9000,
+      "derived_work": {},
+      "timing": {},
+      "seconds": 14.8394,
+      "sample": {
+        "scope": 0,
+        "current": {
+          "lines": [
+            {
+              "sku": "X",
+              "amount": 40,
+              "department": "D",
+              "lot": null,
+              "line": "X",
+              "category": "A",
+              "classification": "confirmed",
+              "code": "101",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "Y",
+              "amount": 60,
+              "department": "E",
+              "lot": null,
+              "line": "Y",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "S",
+              "amount": 20,
+              "department": "D",
+              "lot": null,
+              "line": "S",
+              "category": "Freight",
+              "classification": "confirmed",
+              "code": "103",
+              "mapping": "confirmed"
+            }
+          ],
+          "totals": [
+            [
+              [
+                "A"
+              ],
+              40
+            ],
+            [
+              [
+                "B"
+              ],
+              60
+            ],
+            [
+              [
+                "Freight"
+              ],
+              20
+            ]
+          ],
+          "total": 120,
+          "due": 1030,
+          "status": "complete"
+        },
+        "case": "merge_conflict",
+        "trace": [
+          [
+            "admit",
+            "ready"
+          ],
+          [
+            "source",
+            "ready"
+          ],
+          [
+            "classify",
+            "ready"
+          ],
+          [
+            "map",
+            "ready"
+          ],
+          [
+            "evaluate",
+            "complete"
+          ],
+          [
+            "receipt",
+            "complete"
+          ]
+        ]
+      }
+    },
+    "local_rebuild": {
+      "cases": 3000,
+      "full_equivalent": 3000,
+      "passed": 3000,
+      "physical_tables": 2,
+      "source_headers": 3000,
+      "source_lines": 9000,
+      "derived_work": {
+        "local_nodes": 15000,
+        "full_nodes": 60000,
+        "local_sql": 0,
+        "full_sql": 12000
+      },
+      "timing": {
+        "activate_and_impact_seconds": 3.052523495396599,
+        "local_seconds": 1.8326779040507972,
+        "full_seconds": 1.117934898007661
+      },
+      "seconds": 9.359,
+      "sample": {
+        "scope": 0,
+        "current": {
+          "lines": [
+            {
+              "sku": "X",
+              "amount": 40,
+              "department": "D",
+              "lot": null,
+              "line": "X",
+              "category": "A",
+              "classification": "confirmed",
+              "code": "101",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "Y",
+              "amount": 60,
+              "department": "E",
+              "lot": null,
+              "line": "Y",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "S",
+              "amount": 20,
+              "department": "D",
+              "lot": null,
+              "line": "S",
+              "category": "Freight",
+              "classification": "confirmed",
+              "code": "103",
+              "mapping": "confirmed"
+            }
+          ],
+          "totals": [
+            [
+              [
+                "A"
+              ],
+              40
+            ],
+            [
+              [
+                "B"
+              ],
+              60
+            ],
+            [
+              [
+                "Freight"
+              ],
+              20
+            ]
+          ],
+          "total": 120,
+          "due": 1030,
+          "status": "complete"
+        },
+        "case": "local_rebuild",
+        "trace": [
+          [
+            "admit",
+            "ready"
+          ],
+          [
+            "source",
+            "ready"
+          ],
+          [
+            "classify",
+            "ready"
+          ],
+          [
+            "map",
+            "ready"
+          ],
+          [
+            "evaluate",
+            "complete"
+          ],
+          [
+            "receipt",
+            "complete"
+          ]
+        ],
+        "after": {
+          "lines": [
+            {
+              "sku": "X",
+              "amount": 40,
+              "department": "D",
+              "lot": null,
+              "line": "X",
+              "category": "New",
+              "classification": "confirmed",
+              "code": "104",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "Y",
+              "amount": 60,
+              "department": "E",
+              "lot": null,
+              "line": "Y",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "S",
+              "amount": 20,
+              "department": "D",
+              "lot": null,
+              "line": "S",
+              "category": "Freight",
+              "classification": "confirmed",
+              "code": "103",
+              "mapping": "confirmed"
+            }
+          ],
+          "totals": [
+            [
+              [
+                "B"
+              ],
+              60
+            ],
+            [
+              [
+                "Freight"
+              ],
+              20
+            ],
+            [
+              [
+                "New"
+              ],
+              40
+            ]
+          ],
+          "total": 120,
+          "due": 1030,
+          "status": "complete"
+        },
+        "after_status": "CONFIRMED",
+        "impact": [
+          "class.X",
+          "delivery",
+          "groups",
+          "map.X",
+          "rule.business.X"
+        ],
+        "after_trace": [
+          [
+            "admit",
+            "ready"
+          ],
+          [
+            "source",
+            "ready"
+          ],
+          [
+            "classify",
+            "ready"
+          ],
+          [
+            "map",
+            "ready"
+          ],
+          [
+            "evaluate",
+            "complete"
+          ],
+          [
+            "receipt",
+            "complete"
+          ]
+        ]
+      }
+    },
+    "missing_dependency": {
+      "cases": 3000,
+      "full_equivalent": 3000,
+      "passed": 3000,
+      "physical_tables": 2,
+      "source_headers": 3000,
+      "source_lines": 9000,
+      "derived_work": {
+        "local_nodes": 15000,
+        "full_nodes": 60000,
+        "local_sql": 0,
+        "full_sql": 12000
+      },
+      "timing": {
+        "activate_and_impact_seconds": 3.033339497516863,
+        "local_seconds": 1.8225338998017833,
+        "full_seconds": 1.1177196013741195
+      },
+      "seconds": 9.323,
+      "sample": {
+        "scope": 0,
+        "current": {
+          "lines": [
+            {
+              "sku": "X",
+              "amount": 40,
+              "department": "D",
+              "lot": null,
+              "line": "X",
+              "category": "A",
+              "classification": "confirmed",
+              "code": "101",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "Y",
+              "amount": 60,
+              "department": "E",
+              "lot": null,
+              "line": "Y",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "S",
+              "amount": 20,
+              "department": "D",
+              "lot": null,
+              "line": "S",
+              "category": "Freight",
+              "classification": "confirmed",
+              "code": "103",
+              "mapping": "confirmed"
+            }
+          ],
+          "totals": [
+            [
+              [
+                "A"
+              ],
+              40
+            ],
+            [
+              [
+                "B"
+              ],
+              60
+            ],
+            [
+              [
+                "Freight"
+              ],
+              20
+            ]
+          ],
+          "total": 120,
+          "due": 1030,
+          "status": "complete"
+        },
+        "case": "missing_dependency",
+        "trace": [
+          [
+            "admit",
+            "ready"
+          ],
+          [
+            "source",
+            "ready"
+          ],
+          [
+            "classify",
+            "ready"
+          ],
+          [
+            "map",
+            "ready"
+          ],
+          [
+            "evaluate",
+            "complete"
+          ],
+          [
+            "receipt",
+            "complete"
+          ]
+        ],
+        "after": {
+          "lines": [
+            {
+              "sku": "X",
+              "amount": 40,
+              "department": "D",
+              "lot": null,
+              "line": "X",
+              "category": null,
+              "classification": "unknown",
+              "code": null,
+              "mapping": "unknown"
+            },
+            {
+              "sku": "Y",
+              "amount": 60,
+              "department": "E",
+              "lot": null,
+              "line": "Y",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "S",
+              "amount": 20,
+              "department": "D",
+              "lot": null,
+              "line": "S",
+              "category": "Freight",
+              "classification": "confirmed",
+              "code": "103",
+              "mapping": "confirmed"
+            }
+          ],
+          "totals": [
+            [
+              [
+                "B"
+              ],
+              60
+            ],
+            [
+              [
+                "Freight"
+              ],
+              20
+            ],
+            [
+              [
+                null
+              ],
+              40
+            ]
+          ],
+          "total": 120,
+          "due": 1030,
+          "status": "missing"
+        },
+        "after_status": "WAITING_EVIDENCE",
+        "impact": [
+          "class.X",
+          "delivery",
+          "groups",
+          "map.X",
+          "rule.business.X"
+        ],
+        "after_trace": [
+          [
+            "admit",
+            "ready"
+          ],
+          [
+            "source",
+            "ready"
+          ],
+          [
+            "classify",
+            "ready"
+          ],
+          [
+            "map",
+            "ready"
+          ],
+          [
+            "evaluate",
+            "missing"
+          ],
+          [
+            "receipt",
+            "missing"
+          ]
+        ]
+      }
+    },
+    "partial_mapping": {
+      "cases": 3000,
+      "full_equivalent": 3000,
+      "passed": 3000,
+      "physical_tables": 2,
+      "source_headers": 3000,
+      "source_lines": 9000,
+      "derived_work": {
+        "local_nodes": 15000,
+        "full_nodes": 60000,
+        "local_sql": 0,
+        "full_sql": 12000
+      },
+      "timing": {
+        "activate_and_impact_seconds": 3.0262331005651504,
+        "local_seconds": 1.8193114035530016,
+        "full_seconds": 1.1074252967955545
+      },
+      "seconds": 9.2781,
+      "sample": {
+        "scope": 0,
+        "current": {
+          "lines": [
+            {
+              "sku": "X",
+              "amount": 40,
+              "department": "D",
+              "lot": null,
+              "line": "X",
+              "category": "A",
+              "classification": "confirmed",
+              "code": "101",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "Y",
+              "amount": 60,
+              "department": "E",
+              "lot": null,
+              "line": "Y",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "S",
+              "amount": 20,
+              "department": "D",
+              "lot": null,
+              "line": "S",
+              "category": "Freight",
+              "classification": "confirmed",
+              "code": "103",
+              "mapping": "confirmed"
+            }
+          ],
+          "totals": [
+            [
+              [
+                "A"
+              ],
+              40
+            ],
+            [
+              [
+                "B"
+              ],
+              60
+            ],
+            [
+              [
+                "Freight"
+              ],
+              20
+            ]
+          ],
+          "total": 120,
+          "due": 1030,
+          "status": "complete"
+        },
+        "case": "partial_mapping",
+        "trace": [
+          [
+            "admit",
+            "ready"
+          ],
+          [
+            "source",
+            "ready"
+          ],
+          [
+            "classify",
+            "ready"
+          ],
+          [
+            "map",
+            "ready"
+          ],
+          [
+            "evaluate",
+            "complete"
+          ],
+          [
+            "receipt",
+            "complete"
+          ]
+        ],
+        "after": {
+          "lines": [
+            {
+              "sku": "X",
+              "amount": 40,
+              "department": "D",
+              "lot": null,
+              "line": "X",
+              "category": "Missing",
+              "classification": "confirmed",
+              "code": null,
+              "mapping": "unknown"
+            },
+            {
+              "sku": "Y",
+              "amount": 60,
+              "department": "E",
+              "lot": null,
+              "line": "Y",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "S",
+              "amount": 20,
+              "department": "D",
+              "lot": null,
+              "line": "S",
+              "category": "Freight",
+              "classification": "confirmed",
+              "code": "103",
+              "mapping": "confirmed"
+            }
+          ],
+          "totals": [
+            [
+              [
+                "B"
+              ],
+              60
+            ],
+            [
+              [
+                "Freight"
+              ],
+              20
+            ],
+            [
+              [
+                "Missing"
+              ],
+              40
+            ]
+          ],
+          "total": 120,
+          "due": 1030,
+          "status": "partial"
+        },
+        "after_status": "PARTIAL",
+        "impact": [
+          "class.X",
+          "delivery",
+          "groups",
+          "map.X",
+          "rule.business.X"
+        ],
+        "after_trace": [
+          [
+            "admit",
+            "ready"
+          ],
+          [
+            "source",
+            "ready"
+          ],
+          [
+            "classify",
+            "ready"
+          ],
+          [
+            "map",
+            "ready"
+          ],
+          [
+            "evaluate",
+            "partial"
+          ],
+          [
+            "receipt",
+            "partial"
+          ]
+        ]
+      }
+    },
+    "external_feedback": {
+      "cases": 3000,
+      "silent_wrong_before_external_evidence": 3000,
+      "corrected_after_explicit_feedback": 3000,
+      "passed": 3000,
+      "physical_tables": 2,
+      "source_headers": 3000,
+      "source_lines": 9000,
+      "derived_work": {},
+      "timing": {},
+      "seconds": 13.7301,
+      "sample": {
+        "scope": 0,
+        "current": {
+          "lines": [
+            {
+              "sku": "X",
+              "amount": 40,
+              "department": "D",
+              "lot": null,
+              "line": "X",
+              "category": "A",
+              "classification": "confirmed",
+              "code": "101",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "Y",
+              "amount": 60,
+              "department": "E",
+              "lot": null,
+              "line": "Y",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "S",
+              "amount": 20,
+              "department": "D",
+              "lot": null,
+              "line": "S",
+              "category": "Freight",
+              "classification": "confirmed",
+              "code": "103",
+              "mapping": "confirmed"
+            }
+          ],
+          "totals": [
+            [
+              [
+                "A"
+              ],
+              40
+            ],
+            [
+              [
+                "B"
+              ],
+              60
+            ],
+            [
+              [
+                "Freight"
+              ],
+              20
+            ]
+          ],
+          "total": 120,
+          "due": 1030,
+          "status": "complete"
+        },
+        "case": "external_feedback",
+        "trace": [
+          [
+            "admit",
+            "ready"
+          ],
+          [
+            "source",
+            "ready"
+          ],
+          [
+            "classify",
+            "ready"
+          ],
+          [
+            "map",
+            "ready"
+          ],
+          [
+            "evaluate",
+            "complete"
+          ],
+          [
+            "receipt",
+            "complete"
+          ]
+        ],
+        "wrong": {
+          "lines": [
+            {
+              "sku": "X",
+              "amount": 40,
+              "department": "D",
+              "lot": null,
+              "line": "X",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "Y",
+              "amount": 60,
+              "department": "E",
+              "lot": null,
+              "line": "Y",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "S",
+              "amount": 20,
+              "department": "D",
+              "lot": null,
+              "line": "S",
+              "category": "Freight",
+              "classification": "confirmed",
+              "code": "103",
+              "mapping": "confirmed"
+            }
+          ],
+          "totals": [
+            [
+              [
+                "B"
+              ],
+              100
+            ],
+            [
+              [
+                "Freight"
+              ],
+              20
+            ]
+          ],
+          "total": 120,
+          "due": 1030,
+          "status": "complete"
+        },
+        "repaired": {
+          "lines": [
+            {
+              "sku": "X",
+              "amount": 40,
+              "department": "D",
+              "lot": null,
+              "line": "X",
+              "category": "A",
+              "classification": "confirmed",
+              "code": "101",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "Y",
+              "amount": 60,
+              "department": "E",
+              "lot": null,
+              "line": "Y",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "S",
+              "amount": 20,
+              "department": "D",
+              "lot": null,
+              "line": "S",
+              "category": "Freight",
+              "classification": "confirmed",
+              "code": "103",
+              "mapping": "confirmed"
+            }
+          ],
+          "totals": [
+            [
+              [
+                "A"
+              ],
+              40
+            ],
+            [
+              [
+                "B"
+              ],
+              60
+            ],
+            [
+              [
+                "Freight"
+              ],
+              20
+            ]
+          ],
+          "total": 120,
+          "due": 1030,
+          "status": "complete"
+        }
+      }
+    },
+    "review_scope_and_version": {
+      "cases": 3000,
+      "rejected": 3000,
+      "passed": 3000,
+      "physical_tables": 2,
+      "source_headers": 3000,
+      "source_lines": 9000,
+      "derived_work": {},
+      "timing": {},
+      "seconds": 11.0455,
+      "sample": {
+        "scope": 0,
+        "current": {
+          "lines": [
+            {
+              "sku": "X",
+              "amount": 40,
+              "department": "D",
+              "lot": null,
+              "line": "X",
+              "category": "A",
+              "classification": "confirmed",
+              "code": "101",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "Y",
+              "amount": 60,
+              "department": "E",
+              "lot": null,
+              "line": "Y",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "S",
+              "amount": 20,
+              "department": "D",
+              "lot": null,
+              "line": "S",
+              "category": "Freight",
+              "classification": "confirmed",
+              "code": "103",
+              "mapping": "confirmed"
+            }
+          ],
+          "totals": [
+            [
+              [
+                "A"
+              ],
+              40
+            ],
+            [
+              [
+                "B"
+              ],
+              60
+            ],
+            [
+              [
+                "Freight"
+              ],
+              20
+            ]
+          ],
+          "total": 120,
+          "due": 1030,
+          "status": "complete"
+        },
+        "case": "review_scope_and_version",
+        "trace": [
+          [
+            "admit",
+            "ready"
+          ],
+          [
+            "source",
+            "ready"
+          ],
+          [
+            "classify",
+            "ready"
+          ],
+          [
+            "map",
+            "ready"
+          ],
+          [
+            "evaluate",
+            "complete"
+          ],
+          [
+            "receipt",
+            "complete"
+          ]
+        ]
+      }
+    },
+    "score_scope": {
+      "cases": 3000,
+      "denominator_only_changes": 3000,
+      "passed": 3000,
+      "physical_tables": 2,
+      "source_headers": 3000,
+      "source_lines": 9000,
+      "derived_work": {},
+      "timing": {},
+      "seconds": 1.3397,
+      "sample": {
+        "scope": 0,
+        "current": {
+          "lines": [
+            {
+              "sku": "X",
+              "amount": 40,
+              "department": "D",
+              "lot": null,
+              "line": "X",
+              "category": "A",
+              "classification": "confirmed",
+              "code": "101",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "Y",
+              "amount": 60,
+              "department": "E",
+              "lot": null,
+              "line": "Y",
+              "category": "B",
+              "classification": "confirmed",
+              "code": "102",
+              "mapping": "confirmed"
+            },
+            {
+              "sku": "S",
+              "amount": 20,
+              "department": "D",
+              "lot": null,
+              "line": "S",
+              "category": "Freight",
+              "classification": "confirmed",
+              "code": "103",
+              "mapping": "confirmed"
+            }
+          ],
+          "totals": [
+            [
+              [
+                "A"
+              ],
+              40
+            ],
+            [
+              [
+                "B"
+              ],
+              60
+            ],
+            [
+              [
+                "Freight"
+              ],
+              20
+            ]
+          ],
+          "total": 120,
+          "due": 1030,
+          "status": "complete"
+        },
+        "case": "score_scope",
+        "trace": [
+          [
+            "admit",
+            "ready"
+          ],
+          [
+            "source",
+            "ready"
+          ],
+          [
+            "classify",
+            "ready"
+          ],
+          [
+            "map",
+            "ready"
+          ],
+          [
+            "evaluate",
+            "complete"
+          ],
+          [
+            "receipt",
+            "complete"
+          ]
+        ]
+      }
+    }
+  },
+  "knowledge_units": 20,
+  "host_control": {
+    "old_result": {
+      "lines": [
+        {
+          "sku": "X",
+          "amount": 40,
+          "department": "D",
+          "lot": null,
+          "line": "X",
+          "category": "A",
+          "classification": "confirmed",
+          "code": "101",
+          "mapping": "confirmed"
+        },
+        {
+          "sku": "Y",
+          "amount": 60,
+          "department": "E",
+          "lot": null,
+          "line": "Y",
+          "category": "B",
+          "classification": "confirmed",
+          "code": "102",
+          "mapping": "confirmed"
+        },
+        {
+          "sku": "S",
+          "amount": 20,
+          "department": "D",
+          "lot": null,
+          "line": "S",
+          "category": "Freight",
+          "classification": "confirmed",
+          "code": "103",
+          "mapping": "confirmed"
+        }
+      ],
+      "totals": [
+        [
+          [
+            "A"
+          ],
+          40
+        ],
+        [
+          [
+            "B"
+          ],
+          60
+        ],
+        [
+          [
+            "Freight"
+          ],
+          20
+        ]
+      ],
+      "total": 120,
+      "due": 1030,
+      "status": "complete"
+    },
+    "new_result": {
+      "lines": [
+        {
+          "sku": "X",
+          "amount": 40,
+          "department": "D",
+          "lot": null,
+          "line": "X",
+          "category": "New",
+          "classification": "confirmed",
+          "code": "104",
+          "mapping": "confirmed"
+        },
+        {
+          "sku": "Y",
+          "amount": 60,
+          "department": "E",
+          "lot": null,
+          "line": "Y",
+          "category": "B",
+          "classification": "confirmed",
+          "code": "102",
+          "mapping": "confirmed"
+        },
+        {
+          "sku": "S",
+          "amount": 20,
+          "department": "D",
+          "lot": null,
+          "line": "S",
+          "category": "Freight",
+          "classification": "confirmed",
+          "code": "103",
+          "mapping": "confirmed"
+        }
+      ],
+      "totals": [
+        [
+          [
+            "B"
+          ],
+          60
+        ],
+        [
+          [
+            "Freight"
+          ],
+          20
+        ],
+        [
+          [
+            "New"
+          ],
+          40
+        ]
+      ],
+      "total": 120,
+      "due": 1030,
+      "status": "complete"
+    },
+    "conflict_retained_old_snapshot": true,
+    "wrong_scope": "DENIED",
+    "ungranted_actor": "NOT_AVAILABLE",
+    "publication_receipts": [
+      {
+        "status": "ACTIVATED",
+        "snapshot": "9de149d099ef91fdefc26d827ea1c9f4ad1c2c8d6f52bd11d0445fbc54d358e0",
+        "scene_ids": [
+          "governed"
+        ]
+      },
+      {
+        "status": "REJECTED",
+        "retained_snapshot": "9de149d099ef91fdefc26d827ea1c9f4ad1c2c8d6f52bd11d0445fbc54d358e0",
+        "reason_type": "ValueError"
+      },
+      {
+        "status": "ACTIVATED",
+        "snapshot": "375a528f7627edad5e2df1ac5aa7ca34e8c59a402b05e39399fefe71883a4db5",
+        "scene_ids": [
+          "governed"
+        ]
+      }
+    ]
+  }
+}

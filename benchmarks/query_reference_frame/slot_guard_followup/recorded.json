@@ -1,0 +1,963 @@
+{
+  "experiment_kind": "independent synthetic reproduction, original ablation ZIP not available",
+  "scope": {
+    "physical_tables": 3000,
+    "physical_columns": 18000,
+    "registered_actual_fk": 2000,
+    "inserted_rows": 117259,
+    "db_page_bytes": 12955648,
+    "registered_knowledge_edge_records": 12000,
+    "build_s": 0.7743033000733703
+  },
+  "corruption_cohorts": {
+    "5_percent": {
+      "requests": 3000,
+      "corrupted_requests": 150,
+      "one_corrupted_slot_per_selected_request": true,
+      "all_proposed_slots": 18000,
+      "exact_low_confidence_flagged": 105,
+      "clean_false_confidence_flags": 0,
+      "corrupt_field_distribution": {
+        "require_line": 25,
+        "domain": 25,
+        "metric": 25,
+        "month": 25,
+        "region": 25,
+        "version": 25
+      },
+      "nonnull_truth": 2930,
+      "arms": {
+        "blind_intersection": {
+          "counts": {
+            "correct_execution": 2850,
+            "actual_sql_reads": 2950,
+            "detected_corruption": 50,
+            "silent_wrong_slot_coincidental_value": 25,
+            "silent_wrong_result_value": 75
+          },
+          "by_field": {
+            "clean": {
+              "correct_execution": 2850
+            },
+            "version": {
+              "detected_corruption": 25
+            },
+            "require_line": {
+              "silent_wrong_slot_coincidental_value": 22,
+              "silent_wrong_result_value": 3
+            },
+            "domain": {
+              "detected_corruption": 25
+            },
+            "month": {
+              "silent_wrong_result_value": 24,
+              "silent_wrong_slot_coincidental_value": 1
+            },
+            "metric": {
+              "silent_wrong_result_value": 24,
+              "silent_wrong_slot_coincidental_value": 1
+            },
+            "region": {
+              "silent_wrong_result_value": 24,
+              "silent_wrong_slot_coincidental_value": 1
+            }
+          },
+          "stop_reasons": {
+            "independent request revision": 25,
+            "independent trusted grant": 25
+          },
+          "runtime_wall_sum_s": 0.330254101078026,
+          "posthoc_samples": [
+            {
+              "qid": "rate5-00018-2",
+              "raw": "account D00018; measure net invoice total; period 5; region 2; require active line no",
+              "corruption": "require_line",
+              "truth": {
+                "domain": 18,
+                "metric": "order.net",
+                "month": 5,
+                "region": 2,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 18,
+                "metric": "order.net",
+                "month": 5,
+                "region": 2,
+                "require_line": true,
+                "version": 2
+              },
+              "external_oracle": 15524,
+              "actual_sql_value": 15524
+            },
+            {
+              "qid": "rate5-00019-1",
+              "raw": "account D00019; measure gross invoice total; period 0; region 2; require active line yes",
+              "corruption": "require_line",
+              "truth": {
+                "domain": 19,
+                "metric": "order.gross",
+                "month": 0,
+                "region": 2,
+                "require_line": true,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 19,
+                "metric": "order.gross",
+                "month": 0,
+                "region": 2,
+                "require_line": false,
+                "version": 2
+              },
+              "external_oracle": 31683,
+              "actual_sql_value": 31683
+            },
+            {
+              "qid": "rate5-00023-0",
+              "raw": "account D00023; measure net invoice total; period 1; region 1; require active line yes",
+              "corruption": "require_line",
+              "truth": {
+                "domain": 23,
+                "metric": "order.net",
+                "month": 1,
+                "region": 1,
+                "require_line": true,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 23,
+                "metric": "order.net",
+                "month": 1,
+                "region": 1,
+                "require_line": false,
+                "version": 2
+              },
+              "external_oracle": 29105,
+              "actual_sql_value": 39218
+            },
+            {
+              "qid": "rate5-00039-2",
+              "raw": "account D00039; measure gross invoice total; period 0; region 1; require active line no",
+              "corruption": "require_line",
+              "truth": {
+                "domain": 39,
+                "metric": "order.gross",
+                "month": 0,
+                "region": 1,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 39,
+                "metric": "order.gross",
+                "month": 0,
+                "region": 1,
+                "require_line": true,
+                "version": 2
+              },
+              "external_oracle": 8041,
+              "actual_sql_value": 8041
+            },
+            {
+              "qid": "rate5-00041-1",
+              "raw": "account D00041; measure merchandise subtotal; period 4; region 3; require active line no",
+              "corruption": "month",
+              "truth": {
+                "domain": 41,
+                "metric": "line.net",
+                "month": 4,
+                "region": 3,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 41,
+                "metric": "line.net",
+                "month": 2,
+                "region": 3,
+                "require_line": false,
+                "version": 2
+              },
+              "external_oracle": 83863,
+              "actual_sql_value": 17301
+            },
+            {
+              "qid": "rate5-00057-1",
+              "raw": "account D00057; measure net invoice total; period 0; region 3; require active line yes",
+              "corruption": "require_line",
+              "truth": {
+                "domain": 57,
+                "metric": "order.net",
+                "month": 0,
+                "region": 3,
+                "require_line": true,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 57,
+                "metric": "order.net",
+                "month": 0,
+                "region": 3,
+                "require_line": false,
+                "version": 2
+              },
+              "external_oracle": 24340,
+              "actual_sql_value": 24340
+            }
+          ]
+        },
+        "confidence_only": {
+          "counts": {
+            "correct_execution": 2850,
+            "actual_sql_reads": 2880,
+            "detected_corruption": 120,
+            "silent_wrong_slot_coincidental_value": 8,
+            "silent_wrong_result_value": 22
+          },
+          "by_field": {
+            "clean": {
+              "correct_execution": 2850
+            },
+            "version": {
+              "detected_corruption": 25
+            },
+            "require_line": {
+              "detected_corruption": 19,
+              "silent_wrong_slot_coincidental_value": 6
+            },
+            "domain": {
+              "detected_corruption": 25
+            },
+            "month": {
+              "silent_wrong_result_value": 10,
+              "detected_corruption": 15
+            },
+            "metric": {
+              "silent_wrong_result_value": 8,
+              "detected_corruption": 16,
+              "silent_wrong_slot_coincidental_value": 1
+            },
+            "region": {
+              "silent_wrong_result_value": 4,
+              "detected_corruption": 20,
+              "silent_wrong_slot_coincidental_value": 1
+            }
+          },
+          "stop_reasons": {
+            "independent request revision": 25,
+            "simulated detector low confidence": 70,
+            "independent trusted grant": 25
+          },
+          "runtime_wall_sum_s": 0.3249872999731451,
+          "posthoc_samples": [
+            {
+              "qid": "rate5-00019-1",
+              "raw": "account D00019; measure gross invoice total; period 0; region 2; require active line yes",
+              "corruption": "require_line",
+              "truth": {
+                "domain": 19,
+                "metric": "order.gross",
+                "month": 0,
+                "region": 2,
+                "require_line": true,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 19,
+                "metric": "order.gross",
+                "month": 0,
+                "region": 2,
+                "require_line": false,
+                "version": 2
+              },
+              "external_oracle": 31683,
+              "actual_sql_value": 31683
+            },
+            {
+              "qid": "rate5-00039-2",
+              "raw": "account D00039; measure gross invoice total; period 0; region 1; require active line no",
+              "corruption": "require_line",
+              "truth": {
+                "domain": 39,
+                "metric": "order.gross",
+                "month": 0,
+                "region": 1,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 39,
+                "metric": "order.gross",
+                "month": 0,
+                "region": 1,
+                "require_line": true,
+                "version": 2
+              },
+              "external_oracle": 8041,
+              "actual_sql_value": 8041
+            },
+            {
+              "qid": "rate5-00041-1",
+              "raw": "account D00041; measure merchandise subtotal; period 4; region 3; require active line no",
+              "corruption": "month",
+              "truth": {
+                "domain": 41,
+                "metric": "line.net",
+                "month": 4,
+                "region": 3,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 41,
+                "metric": "line.net",
+                "month": 2,
+                "region": 3,
+                "require_line": false,
+                "version": 2
+              },
+              "external_oracle": 83863,
+              "actual_sql_value": 17301
+            },
+            {
+              "qid": "rate5-00066-2",
+              "raw": "account D00066; measure merchandise subtotal; period 2; region 1; require active line yes",
+              "corruption": "metric",
+              "truth": {
+                "domain": 66,
+                "metric": "line.net",
+                "month": 2,
+                "region": 1,
+                "require_line": true,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 66,
+                "metric": "order.net",
+                "month": 2,
+                "region": 1,
+                "require_line": true,
+                "version": 2
+              },
+              "external_oracle": 10611,
+              "actual_sql_value": 4907
+            },
+            {
+              "qid": "rate5-00118-0",
+              "raw": "account D00118; measure sales tax total; period 5; region 1; require active line no",
+              "corruption": "region",
+              "truth": {
+                "domain": 118,
+                "metric": "line.tax",
+                "month": 5,
+                "region": 1,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 118,
+                "metric": "line.tax",
+                "month": 5,
+                "region": 0,
+                "require_line": false,
+                "version": 2
+              },
+              "external_oracle": 1429,
+              "actual_sql_value": null
+            },
+            {
+              "qid": "rate5-00295-0",
+              "raw": "account D00295; measure net invoice total; period 2; region 3; require active line no",
+              "corruption": "require_line",
+              "truth": {
+                "domain": 295,
+                "metric": "order.net",
+                "month": 2,
+                "region": 3,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 295,
+                "metric": "order.net",
+                "month": 2,
+                "region": 3,
+                "require_line": true,
+                "version": 2
+              },
+              "external_oracle": 10958,
+              "actual_sql_value": 10958
+            }
+          ]
+        },
+        "raw_guard": {
+          "counts": {
+            "correct_execution": 2850,
+            "actual_sql_reads": 2850,
+            "detected_corruption": 150
+          },
+          "by_field": {
+            "clean": {
+              "correct_execution": 2850
+            },
+            "version": {
+              "detected_corruption": 25
+            },
+            "require_line": {
+              "detected_corruption": 25
+            },
+            "domain": {
+              "detected_corruption": 25
+            },
+            "month": {
+              "detected_corruption": 25
+            },
+            "metric": {
+              "detected_corruption": 25
+            },
+            "region": {
+              "detected_corruption": 25
+            }
+          },
+          "stop_reasons": {
+            "independent request revision": 25,
+            "proposal contradicts independent raw derivation": 100,
+            "independent trusted grant": 25
+          },
+          "runtime_wall_sum_s": 0.3289524969877675,
+          "posthoc_samples": []
+        }
+      }
+    },
+    "15_percent": {
+      "requests": 3000,
+      "corrupted_requests": 450,
+      "one_corrupted_slot_per_selected_request": true,
+      "all_proposed_slots": 18000,
+      "exact_low_confidence_flagged": 315,
+      "clean_false_confidence_flags": 0,
+      "corrupt_field_distribution": {
+        "require_line": 75,
+        "domain": 75,
+        "metric": 75,
+        "month": 75,
+        "region": 75,
+        "version": 75
+      },
+      "nonnull_truth": 2946,
+      "arms": {
+        "blind_intersection": {
+          "counts": {
+            "correct_execution": 2550,
+            "actual_sql_reads": 2850,
+            "silent_wrong_result_value": 228,
+            "detected_corruption": 150,
+            "silent_wrong_slot_coincidental_value": 72
+          },
+          "by_field": {
+            "clean": {
+              "correct_execution": 2550
+            },
+            "month": {
+              "silent_wrong_result_value": 75
+            },
+            "require_line": {
+              "silent_wrong_result_value": 5,
+              "silent_wrong_slot_coincidental_value": 70
+            },
+            "domain": {
+              "detected_corruption": 75
+            },
+            "region": {
+              "silent_wrong_result_value": 75
+            },
+            "metric": {
+              "silent_wrong_result_value": 73,
+              "silent_wrong_slot_coincidental_value": 2
+            },
+            "version": {
+              "detected_corruption": 75
+            }
+          },
+          "stop_reasons": {
+            "independent trusted grant": 75,
+            "independent request revision": 75
+          },
+          "runtime_wall_sum_s": 0.32499409886077046,
+          "posthoc_samples": [
+            {
+              "qid": "rate15-00000-1",
+              "raw": "account D00000; measure merchandise subtotal; period 3; region 1; require active line no",
+              "corruption": "month",
+              "truth": {
+                "domain": 0,
+                "metric": "line.net",
+                "month": 3,
+                "region": 1,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 0,
+                "metric": "line.net",
+                "month": 0,
+                "region": 1,
+                "require_line": false,
+                "version": 2
+              },
+              "external_oracle": 93047,
+              "actual_sql_value": null
+            },
+            {
+              "qid": "rate15-00003-2",
+              "raw": "account D00003; measure gross invoice total; period 0; region 2; require active line no",
+              "corruption": "require_line",
+              "truth": {
+                "domain": 3,
+                "metric": "order.gross",
+                "month": 0,
+                "region": 2,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 3,
+                "metric": "order.gross",
+                "month": 0,
+                "region": 2,
+                "require_line": true,
+                "version": 2
+              },
+              "external_oracle": 23351,
+              "actual_sql_value": 18539
+            },
+            {
+              "qid": "rate15-00004-1",
+              "raw": "account D00004; measure net invoice total; period 0; region 0; require active line no",
+              "corruption": "month",
+              "truth": {
+                "domain": 4,
+                "metric": "order.net",
+                "month": 0,
+                "region": 0,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 4,
+                "metric": "order.net",
+                "month": 3,
+                "region": 0,
+                "require_line": false,
+                "version": 2
+              },
+              "external_oracle": 510,
+              "actual_sql_value": 8524
+            },
+            {
+              "qid": "rate15-00010-1",
+              "raw": "account D00010; measure gross invoice total; period 4; region 0; require active line yes",
+              "corruption": "region",
+              "truth": {
+                "domain": 10,
+                "metric": "order.gross",
+                "month": 4,
+                "region": 0,
+                "require_line": true,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 10,
+                "metric": "order.gross",
+                "month": 4,
+                "region": 3,
+                "require_line": true,
+                "version": 2
+              },
+              "external_oracle": 11461,
+              "actual_sql_value": null
+            },
+            {
+              "qid": "rate15-00015-1",
+              "raw": "account D00015; measure net invoice total; period 2; region 0; require active line no",
+              "corruption": "require_line",
+              "truth": {
+                "domain": 15,
+                "metric": "order.net",
+                "month": 2,
+                "region": 0,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 15,
+                "metric": "order.net",
+                "month": 2,
+                "region": 0,
+                "require_line": true,
+                "version": 2
+              },
+              "external_oracle": 11162,
+              "actual_sql_value": 11162
+            },
+            {
+              "qid": "rate15-00023-0",
+              "raw": "account D00023; measure merchandise subtotal; period 1; region 1; require active line no",
+              "corruption": "month",
+              "truth": {
+                "domain": 23,
+                "metric": "line.net",
+                "month": 1,
+                "region": 1,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 23,
+                "metric": "line.net",
+                "month": 3,
+                "region": 1,
+                "require_line": false,
+                "version": 2
+              },
+              "external_oracle": 35670,
+              "actual_sql_value": null
+            }
+          ]
+        },
+        "confidence_only": {
+          "counts": {
+            "correct_execution": 2550,
+            "actual_sql_reads": 2642,
+            "silent_wrong_result_value": 68,
+            "detected_corruption": 358,
+            "silent_wrong_slot_coincidental_value": 24
+          },
+          "by_field": {
+            "clean": {
+              "correct_execution": 2550
+            },
+            "month": {
+              "silent_wrong_result_value": 19,
+              "detected_corruption": 56
+            },
+            "require_line": {
+              "detected_corruption": 49,
+              "silent_wrong_slot_coincidental_value": 24,
+              "silent_wrong_result_value": 2
+            },
+            "domain": {
+              "detected_corruption": 75
+            },
+            "region": {
+              "detected_corruption": 50,
+              "silent_wrong_result_value": 25
+            },
+            "metric": {
+              "detected_corruption": 53,
+              "silent_wrong_result_value": 22
+            },
+            "version": {
+              "detected_corruption": 75
+            }
+          },
+          "stop_reasons": {
+            "simulated detector low confidence": 208,
+            "independent trusted grant": 75,
+            "independent request revision": 75
+          },
+          "runtime_wall_sum_s": 0.30065140139777213,
+          "posthoc_samples": [
+            {
+              "qid": "rate15-00000-1",
+              "raw": "account D00000; measure merchandise subtotal; period 3; region 1; require active line no",
+              "corruption": "month",
+              "truth": {
+                "domain": 0,
+                "metric": "line.net",
+                "month": 3,
+                "region": 1,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 0,
+                "metric": "line.net",
+                "month": 0,
+                "region": 1,
+                "require_line": false,
+                "version": 2
+              },
+              "external_oracle": 93047,
+              "actual_sql_value": null
+            },
+            {
+              "qid": "rate15-00034-2",
+              "raw": "account D00034; measure gross invoice total; period 5; region 3; require active line yes",
+              "corruption": "month",
+              "truth": {
+                "domain": 34,
+                "metric": "order.gross",
+                "month": 5,
+                "region": 3,
+                "require_line": true,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 34,
+                "metric": "order.gross",
+                "month": 2,
+                "region": 3,
+                "require_line": true,
+                "version": 2
+              },
+              "external_oracle": 31725,
+              "actual_sql_value": null
+            },
+            {
+              "qid": "rate15-00035-1",
+              "raw": "account D00035; measure net invoice total; period 5; region 3; require active line no",
+              "corruption": "require_line",
+              "truth": {
+                "domain": 35,
+                "metric": "order.net",
+                "month": 5,
+                "region": 3,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 35,
+                "metric": "order.net",
+                "month": 5,
+                "region": 3,
+                "require_line": true,
+                "version": 2
+              },
+              "external_oracle": 20088,
+              "actual_sql_value": 20088
+            },
+            {
+              "qid": "rate15-00036-2",
+              "raw": "account D00036; measure merchandise subtotal; period 5; region 3; require active line no",
+              "corruption": "metric",
+              "truth": {
+                "domain": 36,
+                "metric": "line.net",
+                "month": 5,
+                "region": 3,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 36,
+                "metric": "line.tax",
+                "month": 5,
+                "region": 3,
+                "require_line": false,
+                "version": 2
+              },
+              "external_oracle": 25591,
+              "actual_sql_value": 538
+            },
+            {
+              "qid": "rate15-00038-1",
+              "raw": "account D00038; measure net invoice total; period 1; region 1; require active line yes",
+              "corruption": "require_line",
+              "truth": {
+                "domain": 38,
+                "metric": "order.net",
+                "month": 1,
+                "region": 1,
+                "require_line": true,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 38,
+                "metric": "order.net",
+                "month": 1,
+                "region": 1,
+                "require_line": false,
+                "version": 2
+              },
+              "external_oracle": 13490,
+              "actual_sql_value": 13490
+            },
+            {
+              "qid": "rate15-00040-2",
+              "raw": "account D00040; measure merchandise subtotal; period 5; region 1; require active line no",
+              "corruption": "metric",
+              "truth": {
+                "domain": 40,
+                "metric": "line.net",
+                "month": 5,
+                "region": 1,
+                "require_line": false,
+                "version": 2
+              },
+              "proposed": {
+                "domain": 40,
+                "metric": "order.gross",
+                "month": 5,
+                "region": 1,
+                "require_line": false,
+                "version": 2
+              },
+              "external_oracle": 24061,
+              "actual_sql_value": 12453
+            }
+          ]
+        },
+        "raw_guard": {
+          "counts": {
+            "correct_execution": 2550,
+            "actual_sql_reads": 2550,
+            "detected_corruption": 450
+          },
+          "by_field": {
+            "clean": {
+              "correct_execution": 2550
+            },
+            "month": {
+              "detected_corruption": 75
+            },
+            "require_line": {
+              "detected_corruption": 75
+            },
+            "domain": {
+              "detected_corruption": 75
+            },
+            "region": {
+              "detected_corruption": 75
+            },
+            "metric": {
+              "detected_corruption": 75
+            },
+            "version": {
+              "detected_corruption": 75
+            }
+          },
+          "stop_reasons": {
+            "proposal contradicts independent raw derivation": 300,
+            "independent trusted grant": 75,
+            "independent request revision": 75
+          },
+          "runtime_wall_sum_s": 0.30734699917957187,
+          "posthoc_samples": []
+        }
+      }
+    }
+  },
+  "separate_controls": {
+    "missing_300": {
+      "blind_intersection": {
+        "unexpected_execution_on_unresolved": 300
+      },
+      "confidence_only": {
+        "unexpected_execution_on_unresolved": 300
+      },
+      "raw_guard": {
+        "correct_stop": 300
+      }
+    },
+    "ambiguous_300": {
+      "blind_intersection": {
+        "unexpected_execution_on_unresolved": 300
+      },
+      "confidence_only": {
+        "unexpected_execution_on_unresolved": 300
+      },
+      "raw_guard": {
+        "correct_stop": 300
+      }
+    },
+    "shared_KB_error_200": {
+      "blind_intersection_identity_wrong": 200,
+      "blind_intersection_numeric_wrong": 198,
+      "confidence_only_identity_wrong": 200,
+      "confidence_only_numeric_wrong": 198,
+      "raw_guard_identity_wrong": 200,
+      "raw_guard_numeric_wrong": 198
+    },
+    "shared_error_samples": [
+      {
+        "raw": "account D00600; measure recognized total; period 2; region 1; require active line yes",
+        "external_reference": "order.net",
+        "registered_and_proposed": "order.gross",
+        "returned": 12339,
+        "external_oracle": 10903
+      },
+      {
+        "raw": "account D00601; measure recognized total; period 1; region 0; require active line no",
+        "external_reference": "order.net",
+        "registered_and_proposed": "order.gross",
+        "returned": 12686,
+        "external_oracle": 9855
+      },
+      {
+        "raw": "account D00602; measure recognized total; period 5; region 2; require active line yes",
+        "external_reference": "order.net",
+        "registered_and_proposed": "order.gross",
+        "returned": 8288,
+        "external_oracle": 7676
+      },
+      {
+        "raw": "account D00603; measure recognized total; period 0; region 3; require active line no",
+        "external_reference": "order.net",
+        "registered_and_proposed": "order.gross",
+        "returned": 15044,
+        "external_oracle": 11327
+      },
+      {
+        "raw": "account D00604; measure recognized total; period 2; region 0; require active line no",
+        "external_reference": "order.net",
+        "registered_and_proposed": "order.gross",
+        "returned": 24506,
+        "external_oracle": 19743
+      }
+    ]
+  },
+  "model_skip": {
+    "requests_per_arm": 3000,
+    "cohorts": {
+      "MULTI": 900,
+      "UNIQUE": 1500,
+      "DENIED": 600
+    },
+    "same_disposition_and_output": 3000,
+    "actual_unique_sql_correct_per_arm": 1500,
+    "multi_same_rank": 900,
+    "multi_max_score_difference": 0,
+    "wrong_numeric_value": 0,
+    "model_load_s": 0.0577591999899596,
+    "shared_index_build_s": 22.284513199934736,
+    "model_bytes": 23684031,
+    "matrix_bytes": 6144000,
+    "field_embeddings": 4000,
+    "timing": {
+      "always_encode": {
+        "preprocess_gate_index_s": 0.030112702399492264,
+        "encode_s": 17.404641701024957,
+        "encoded_requests": 3000,
+        "rank_s": 0.02887159783858806,
+        "whole_request_s": 17.76121380238328,
+        "sql_verify_execute_s": 0.2843550998950377,
+        "block_wall_sum_s": 17.768562200129963
+      },
+      "skip_unique_or_rejected": {
+        "preprocess_gate_index_s": 0.01877809956204146,
+        "encode_s": 5.201995601062663,
+        "encoded_requests": 900,
+        "rank_s": 0.0232307001715526,
+        "whole_request_s": 5.454304101178423,
+        "sql_verify_execute_s": 0.20415260165464133,
+        "block_wall_sum_s": 5.458328699925914
+      }
+    },
+    "speedup_measured_wall": 3.255311868699138,
+    "rss_after": 623693824
+  },
+  "total_s": 48.67780380009208
+}

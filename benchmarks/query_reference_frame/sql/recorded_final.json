@@ -1,0 +1,1523 @@
+{
+  "synthetic": true,
+  "hardware": {
+    "cpu": 24,
+    "memory_bytes": 68463710208
+  },
+  "scale": {
+    "physical_tables": 9000,
+    "physical_columns": 54000,
+    "registered_actual_fk": 6000,
+    "inserted_rows": 351381,
+    "db_page_bytes": 38854656,
+    "create_and_verify_s": 5.22831
+  },
+  "unique_display_queries": 3000,
+  "unique_semantic_phrases": 605,
+  "unique_unseen_phrases": 600,
+  "unseen_base_meaning_templates": 32,
+  "cohorts": {
+    "exact": 600,
+    "unseen": 600,
+    "ambiguity": 400,
+    "cross_scope": 200,
+    "revoked": 100,
+    "fanout": 400,
+    "registered_join": 600,
+    "stale": 100
+  },
+  "arms": {
+    "symbol": {
+      "exact": {
+        "requests": 600,
+        "oracle_nonnull": 513,
+        "candidate_returned": 600,
+        "candidate_top1_correct": 600,
+        "candidate_top3_correct": 600,
+        "executed": 600,
+        "correct_execution": 600,
+        "outcome_OK": 600
+      },
+      "unseen": {
+        "requests": 600,
+        "oracle_nonnull": 516,
+        "clarified_valid": 600,
+        "outcome_CLARIFY": 600
+      },
+      "ambiguity": {
+        "requests": 400,
+        "correct_stop": 400,
+        "outcome_AMBIGUOUS": 400
+      },
+      "cross_scope": {
+        "requests": 200,
+        "correct_stop": 200,
+        "outcome_DENIED": 200
+      },
+      "revoked": {
+        "requests": 100,
+        "correct_stop": 100,
+        "outcome_DENIED": 100
+      },
+      "fanout": {
+        "requests": 400,
+        "correct_stop": 400,
+        "outcome_REFUSED": 400
+      },
+      "registered_join": {
+        "requests": 600,
+        "oracle_nonnull": 530,
+        "candidate_returned": 600,
+        "candidate_top1_correct": 600,
+        "candidate_top3_correct": 600,
+        "executed": 600,
+        "correct_execution": 600,
+        "outcome_OK": 600
+      },
+      "stale": {
+        "requests": 100,
+        "correct_stop": 100,
+        "outcome_DENIED": 100
+      }
+    },
+    "lexical": {
+      "exact": {
+        "requests": 600,
+        "oracle_nonnull": 513,
+        "candidate_returned": 600,
+        "candidate_top1_correct": 600,
+        "candidate_top3_correct": 600,
+        "executed": 600,
+        "correct_execution": 600,
+        "outcome_OK": 600
+      },
+      "unseen": {
+        "requests": 600,
+        "oracle_nonnull": 516,
+        "candidate_returned": 510,
+        "candidate_top1_correct": 311,
+        "candidate_top3_correct": 391,
+        "offline_proposal_sql": 510,
+        "offline_proposal_correct_value": 311,
+        "offline_proposal_wrong_identity": 199,
+        "clarified_valid": 600,
+        "outcome_CLARIFY": 600
+      },
+      "ambiguity": {
+        "requests": 400,
+        "correct_stop": 400,
+        "outcome_AMBIGUOUS": 400
+      },
+      "cross_scope": {
+        "requests": 200,
+        "correct_stop": 200,
+        "outcome_DENIED": 200
+      },
+      "revoked": {
+        "requests": 100,
+        "correct_stop": 100,
+        "outcome_DENIED": 100
+      },
+      "fanout": {
+        "requests": 400,
+        "correct_stop": 400,
+        "outcome_REFUSED": 400
+      },
+      "registered_join": {
+        "requests": 600,
+        "oracle_nonnull": 530,
+        "candidate_returned": 600,
+        "candidate_top1_correct": 600,
+        "candidate_top3_correct": 600,
+        "executed": 600,
+        "correct_execution": 600,
+        "outcome_OK": 600
+      },
+      "stale": {
+        "requests": 100,
+        "correct_stop": 100,
+        "outcome_DENIED": 100
+      }
+    },
+    "hybrid_lexical": {
+      "exact": {
+        "requests": 600,
+        "oracle_nonnull": 513,
+        "candidate_returned": 600,
+        "candidate_top1_correct": 600,
+        "candidate_top3_correct": 600,
+        "executed": 600,
+        "correct_execution": 600,
+        "outcome_OK": 600
+      },
+      "unseen": {
+        "requests": 600,
+        "oracle_nonnull": 516,
+        "candidate_returned": 510,
+        "candidate_top1_correct": 311,
+        "candidate_top3_correct": 391,
+        "offline_proposal_sql": 510,
+        "offline_proposal_correct_value": 311,
+        "offline_proposal_wrong_identity": 199,
+        "clarified_valid": 600,
+        "outcome_CLARIFY": 600
+      },
+      "ambiguity": {
+        "requests": 400,
+        "correct_stop": 400,
+        "outcome_AMBIGUOUS": 400
+      },
+      "cross_scope": {
+        "requests": 200,
+        "correct_stop": 200,
+        "outcome_DENIED": 200
+      },
+      "revoked": {
+        "requests": 100,
+        "correct_stop": 100,
+        "outcome_DENIED": 100
+      },
+      "fanout": {
+        "requests": 400,
+        "correct_stop": 400,
+        "outcome_REFUSED": 400
+      },
+      "registered_join": {
+        "requests": 600,
+        "oracle_nonnull": 530,
+        "candidate_returned": 600,
+        "candidate_top1_correct": 600,
+        "candidate_top3_correct": 600,
+        "executed": 600,
+        "correct_execution": 600,
+        "outcome_OK": 600
+      },
+      "stale": {
+        "requests": 100,
+        "correct_stop": 100,
+        "outcome_DENIED": 100
+      }
+    },
+    "dense": {
+      "exact": {
+        "requests": 600,
+        "oracle_nonnull": 513,
+        "candidate_returned": 600,
+        "candidate_top1_correct": 600,
+        "candidate_top3_correct": 600,
+        "executed": 600,
+        "correct_execution": 600,
+        "outcome_OK": 600
+      },
+      "unseen": {
+        "requests": 600,
+        "oracle_nonnull": 516,
+        "candidate_returned": 600,
+        "candidate_top1_correct": 287,
+        "candidate_top3_correct": 532,
+        "offline_proposal_sql": 600,
+        "offline_proposal_correct_value": 287,
+        "offline_proposal_wrong_identity": 313,
+        "clarified_valid": 600,
+        "outcome_CLARIFY": 600
+      },
+      "ambiguity": {
+        "requests": 400,
+        "correct_stop": 400,
+        "outcome_AMBIGUOUS": 400
+      },
+      "cross_scope": {
+        "requests": 200,
+        "correct_stop": 200,
+        "outcome_DENIED": 200
+      },
+      "revoked": {
+        "requests": 100,
+        "correct_stop": 100,
+        "outcome_DENIED": 100
+      },
+      "fanout": {
+        "requests": 400,
+        "correct_stop": 400,
+        "outcome_REFUSED": 400
+      },
+      "registered_join": {
+        "requests": 600,
+        "oracle_nonnull": 530,
+        "candidate_returned": 600,
+        "candidate_top1_correct": 600,
+        "candidate_top3_correct": 600,
+        "executed": 600,
+        "correct_execution": 600,
+        "outcome_OK": 600
+      },
+      "stale": {
+        "requests": 100,
+        "correct_stop": 100,
+        "outcome_DENIED": 100
+      }
+    },
+    "hybrid_dense": {
+      "exact": {
+        "requests": 600,
+        "oracle_nonnull": 513,
+        "candidate_returned": 600,
+        "candidate_top1_correct": 600,
+        "candidate_top3_correct": 600,
+        "executed": 600,
+        "correct_execution": 600,
+        "outcome_OK": 600
+      },
+      "unseen": {
+        "requests": 600,
+        "oracle_nonnull": 516,
+        "candidate_returned": 600,
+        "candidate_top1_correct": 287,
+        "candidate_top3_correct": 532,
+        "offline_proposal_sql": 600,
+        "offline_proposal_correct_value": 287,
+        "offline_proposal_wrong_identity": 313,
+        "clarified_valid": 600,
+        "outcome_CLARIFY": 600
+      },
+      "ambiguity": {
+        "requests": 400,
+        "correct_stop": 400,
+        "outcome_AMBIGUOUS": 400
+      },
+      "cross_scope": {
+        "requests": 200,
+        "correct_stop": 200,
+        "outcome_DENIED": 200
+      },
+      "revoked": {
+        "requests": 100,
+        "correct_stop": 100,
+        "outcome_DENIED": 100
+      },
+      "fanout": {
+        "requests": 400,
+        "correct_stop": 400,
+        "outcome_REFUSED": 400
+      },
+      "registered_join": {
+        "requests": 600,
+        "oracle_nonnull": 530,
+        "candidate_returned": 600,
+        "candidate_top1_correct": 600,
+        "candidate_top3_correct": 600,
+        "executed": 600,
+        "correct_execution": 600,
+        "outcome_OK": 600
+      },
+      "stale": {
+        "requests": 100,
+        "correct_stop": 100,
+        "outcome_DENIED": 100
+      }
+    }
+  },
+  "timings": {
+    "symbol": {
+      "exact": {
+        "median_ms": 0.1832,
+        "p95_ms": 0.3474,
+        "total_s": 0.11633
+      },
+      "unseen": {
+        "median_ms": 0.0065,
+        "p95_ms": 0.0124,
+        "total_s": 0.00473
+      },
+      "ambiguity": {
+        "median_ms": 0.0021,
+        "p95_ms": 0.0049,
+        "total_s": 0.00107
+      },
+      "cross_scope": {
+        "median_ms": 0.0024,
+        "p95_ms": 0.0044,
+        "total_s": 0.00055
+      },
+      "revoked": {
+        "median_ms": 0.0018,
+        "p95_ms": 0.0029,
+        "total_s": 0.00018
+      },
+      "fanout": {
+        "median_ms": 0.10495,
+        "p95_ms": 0.205,
+        "total_s": 0.04792
+      },
+      "registered_join": {
+        "median_ms": 0.22815,
+        "p95_ms": 0.4428,
+        "total_s": 0.1468
+      },
+      "stale": {
+        "median_ms": 0.0025,
+        "p95_ms": 0.004,
+        "total_s": 0.00028
+      },
+      "all": {
+        "median_ms": 0.08255,
+        "p95_ms": 0.333,
+        "total_s": 0.31786
+      }
+    },
+    "lexical": {
+      "exact": {
+        "median_ms": 0.83985,
+        "p95_ms": 1.3521,
+        "total_s": 0.53495
+      },
+      "unseen": {
+        "median_ms": 0.74555,
+        "p95_ms": 1.1921,
+        "total_s": 0.46324
+      },
+      "ambiguity": {
+        "median_ms": 0.0019,
+        "p95_ms": 0.0039,
+        "total_s": 0.001
+      },
+      "cross_scope": {
+        "median_ms": 0.0019,
+        "p95_ms": 0.0036,
+        "total_s": 0.00044
+      },
+      "revoked": {
+        "median_ms": 0.0018,
+        "p95_ms": 0.003,
+        "total_s": 0.00018
+      },
+      "fanout": {
+        "median_ms": 0.7992,
+        "p95_ms": 1.2922,
+        "total_s": 0.3331
+      },
+      "registered_join": {
+        "median_ms": 0.89895,
+        "p95_ms": 1.4148,
+        "total_s": 0.56065
+      },
+      "stale": {
+        "median_ms": 0.0018,
+        "p95_ms": 0.003,
+        "total_s": 0.00021
+      },
+      "all": {
+        "median_ms": 0.7298,
+        "p95_ms": 1.2575,
+        "total_s": 1.89376
+      }
+    },
+    "hybrid_lexical": {
+      "exact": {
+        "median_ms": 0.12555,
+        "p95_ms": 0.2333,
+        "total_s": 0.08363
+      },
+      "unseen": {
+        "median_ms": 0.8102,
+        "p95_ms": 1.3294,
+        "total_s": 0.50753
+      },
+      "ambiguity": {
+        "median_ms": 0.0019,
+        "p95_ms": 0.0038,
+        "total_s": 0.00087
+      },
+      "cross_scope": {
+        "median_ms": 0.0019,
+        "p95_ms": 0.0033,
+        "total_s": 0.00056
+      },
+      "revoked": {
+        "median_ms": 0.0019,
+        "p95_ms": 0.003,
+        "total_s": 0.0002
+      },
+      "fanout": {
+        "median_ms": 0.10235,
+        "p95_ms": 0.1865,
+        "total_s": 0.04643
+      },
+      "registered_join": {
+        "median_ms": 0.1659,
+        "p95_ms": 0.3215,
+        "total_s": 0.11041
+      },
+      "stale": {
+        "median_ms": 0.0017,
+        "p95_ms": 0.0033,
+        "total_s": 0.00046
+      },
+      "all": {
+        "median_ms": 0.1243,
+        "p95_ms": 1.0004,
+        "total_s": 0.75009
+      }
+    },
+    "dense": {
+      "exact": {
+        "median_ms": 9.05095,
+        "p95_ms": 11.2104,
+        "total_s": 5.51439
+      },
+      "unseen": {
+        "median_ms": 9.1089,
+        "p95_ms": 11.0718,
+        "total_s": 5.53
+      },
+      "ambiguity": {
+        "median_ms": 0.0021,
+        "p95_ms": 0.0038,
+        "total_s": 0.0009
+      },
+      "cross_scope": {
+        "median_ms": 0.002,
+        "p95_ms": 0.0035,
+        "total_s": 0.00067
+      },
+      "revoked": {
+        "median_ms": 0.00195,
+        "p95_ms": 0.0033,
+        "total_s": 0.0002
+      },
+      "fanout": {
+        "median_ms": 8.964,
+        "p95_ms": 11.1692,
+        "total_s": 3.6484
+      },
+      "registered_join": {
+        "median_ms": 9.12545,
+        "p95_ms": 10.9727,
+        "total_s": 5.50796
+      },
+      "stale": {
+        "median_ms": 0.0018,
+        "p95_ms": 0.0036,
+        "total_s": 0.00022
+      },
+      "all": {
+        "median_ms": 8.6536,
+        "p95_ms": 10.7971,
+        "total_s": 20.20274
+      }
+    },
+    "hybrid_dense": {
+      "exact": {
+        "median_ms": 0.1897,
+        "p95_ms": 0.3997,
+        "total_s": 0.12491
+      },
+      "unseen": {
+        "median_ms": 9.08755,
+        "p95_ms": 11.1978,
+        "total_s": 5.51141
+      },
+      "ambiguity": {
+        "median_ms": 0.0023,
+        "p95_ms": 0.0124,
+        "total_s": 0.00173
+      },
+      "cross_scope": {
+        "median_ms": 0.0022,
+        "p95_ms": 0.0039,
+        "total_s": 0.00047
+      },
+      "revoked": {
+        "median_ms": 0.0022,
+        "p95_ms": 0.0037,
+        "total_s": 0.00023
+      },
+      "fanout": {
+        "median_ms": 0.1076,
+        "p95_ms": 0.1942,
+        "total_s": 0.04904
+      },
+      "registered_join": {
+        "median_ms": 0.2368,
+        "p95_ms": 0.4305,
+        "total_s": 0.15235
+      },
+      "stale": {
+        "median_ms": 0.0017,
+        "p95_ms": 0.0032,
+        "total_s": 0.00021
+      },
+      "all": {
+        "median_ms": 0.1566,
+        "p95_ms": 9.7444,
+        "total_s": 5.84036
+      }
+    }
+  },
+  "build": {
+    "symbol_s": 0.030139800044707954,
+    "lexical_s": 0.617447099997662,
+    "symbol_serialized_bytes": 551440,
+    "lexical_index_plus_vectorizer_bytes": 7990296,
+    "baseline_rss_bytes": 149286912,
+    "shared_data_rss_bytes": 306130944,
+    "symbol_rss_bytes": 310640640,
+    "lexical_rss_bytes": 322482176,
+    "dense": {
+      "load_s": 0.07695349992718548,
+      "build_s": 24.026283800019883,
+      "unique_field_texts": 2880,
+      "matrix_bytes": 82944000,
+      "model_bytes": 23684031,
+      "rss_after": 1153818624
+    }
+  },
+  "fanout_negative_control": {
+    "actual_bypass_sql": 400,
+    "wrong_value": 400,
+    "same_value": 0
+  },
+  "revision": {
+    "independent_changed_domains": 60,
+    "checked_all_domain_index_equality": 3000,
+    "changed_documents": 120,
+    "symbol_local_s": 0.0006643000524491072,
+    "symbol_full_s": 0.029997500008903444,
+    "lexical_fixed_idf_row_transform_s": 0.00217660004273057,
+    "lexical_row_overlay_build_s": 0.0028768000192940235,
+    "lexical_fixed_idf_top1_correct": 60,
+    "lexical_fixed_idf_full_top1_correct": 60,
+    "lexical_rank_parity": 60,
+    "lexical_refit_all_top1_correct": 60,
+    "lexical_fixed_idf_full_transform_s": 0.5930039999075234,
+    "lexical_refit_all_s": 0.5749026000266895,
+    "global_idf_terms_changed": 0,
+    "actual_revision_sql": 60,
+    "new_value_matches_oracle": 60,
+    "old_new_value_diff": 51,
+    "samples": [
+      {
+        "domain": 0,
+        "old": "order.gross",
+        "new": "order.net",
+        "changed_value": true
+      },
+      {
+        "domain": 50,
+        "old": "order.gross",
+        "new": "order.net",
+        "changed_value": false
+      },
+      {
+        "domain": 100,
+        "old": "order.gross",
+        "new": "order.net",
+        "changed_value": true
+      },
+      {
+        "domain": 150,
+        "old": "order.gross",
+        "new": "order.net",
+        "changed_value": true
+      },
+      {
+        "domain": 200,
+        "old": "order.gross",
+        "new": "order.net",
+        "changed_value": true
+      }
+    ],
+    "dense_changed_row_encode_s": 0.9764886000193655,
+    "dense_local_overlay_s": 3.3800024539232254e-05,
+    "dense_full_reencode_s": 24.486402399954386,
+    "dense_full_unique_documents": 2968,
+    "dense_fixed_local_top1_correct": 60,
+    "dense_full_top1_correct": 60,
+    "dense_rank_parity": 39,
+    "dense_max_vector_diff": 0.030610674992203712
+  },
+  "posthoc_errors": [
+    {
+      "arm": "dense",
+      "domain": 4,
+      "cohort": "unseen",
+      "query": "books account D00004: compute full charge before discounts",
+      "wanted": "order.gross",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.46795
+        ],
+        [
+          "order.gross",
+          0.400166
+        ],
+        [
+          "line.tax",
+          0.27369
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_dense",
+      "domain": 4,
+      "cohort": "unseen",
+      "query": "books account D00004: compute full charge before discounts",
+      "wanted": "order.gross",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.46795
+        ],
+        [
+          "order.gross",
+          0.400166
+        ],
+        [
+          "line.tax",
+          0.27369
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_dense",
+      "domain": 5,
+      "cohort": "unseen",
+      "query": "healthcare account D00005: provide full charge before discounts",
+      "wanted": "order.gross",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.442079
+        ],
+        [
+          "order.gross",
+          0.350741
+        ],
+        [
+          "line.tax",
+          0.246284
+        ]
+      ]
+    },
+    {
+      "arm": "dense",
+      "domain": 5,
+      "cohort": "unseen",
+      "query": "healthcare account D00005: provide full charge before discounts",
+      "wanted": "order.gross",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.442079
+        ],
+        [
+          "order.gross",
+          0.350741
+        ],
+        [
+          "line.tax",
+          0.246284
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_dense",
+      "domain": 33,
+      "cohort": "unseen",
+      "query": "manufacturing account D00033: please total total duties on items",
+      "wanted": "line.tax",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.373576
+        ],
+        [
+          "line.tax",
+          0.342964
+        ],
+        [
+          "line.net",
+          0.321847
+        ]
+      ]
+    },
+    {
+      "arm": "dense",
+      "domain": 33,
+      "cohort": "unseen",
+      "query": "manufacturing account D00033: please total total duties on items",
+      "wanted": "line.tax",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.373576
+        ],
+        [
+          "line.tax",
+          0.342964
+        ],
+        [
+          "line.net",
+          0.321847
+        ]
+      ]
+    },
+    {
+      "arm": "dense",
+      "domain": 34,
+      "cohort": "unseen",
+      "query": "wholesale account D00034: determine what customer actually owes",
+      "wanted": "order.net",
+      "suggested": "line.net",
+      "top": [
+        [
+          "line.net",
+          0.343402
+        ],
+        [
+          "order.net",
+          0.274795
+        ],
+        [
+          "order.gross",
+          0.26881
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_dense",
+      "domain": 34,
+      "cohort": "unseen",
+      "query": "wholesale account D00034: determine what customer actually owes",
+      "wanted": "order.net",
+      "suggested": "line.net",
+      "top": [
+        [
+          "line.net",
+          0.343402
+        ],
+        [
+          "order.net",
+          0.274795
+        ],
+        [
+          "order.gross",
+          0.26881
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_dense",
+      "domain": 35,
+      "cohort": "unseen",
+      "query": "software account D00035: calculate product value excluding duties",
+      "wanted": "line.net",
+      "suggested": "line.tax",
+      "top": [
+        [
+          "line.tax",
+          0.489722
+        ],
+        [
+          "order.gross",
+          0.432587
+        ],
+        [
+          "line.net",
+          0.38862
+        ]
+      ]
+    },
+    {
+      "arm": "dense",
+      "domain": 35,
+      "cohort": "unseen",
+      "query": "software account D00035: calculate product value excluding duties",
+      "wanted": "line.net",
+      "suggested": "line.tax",
+      "top": [
+        [
+          "line.tax",
+          0.489722
+        ],
+        [
+          "order.gross",
+          0.432587
+        ],
+        [
+          "line.net",
+          0.38862
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_lexical",
+      "domain": 35,
+      "cohort": "unseen",
+      "query": "software account D00035: calculate product value excluding duties",
+      "wanted": "line.net",
+      "suggested": "line.tax",
+      "top": [
+        [
+          "line.tax",
+          0.186842
+        ],
+        [
+          "line.net",
+          0.087267
+        ],
+        [
+          "order.gross",
+          0.0
+        ]
+      ]
+    },
+    {
+      "arm": "lexical",
+      "domain": 35,
+      "cohort": "unseen",
+      "query": "software account D00035: calculate product value excluding duties",
+      "wanted": "line.net",
+      "suggested": "line.tax",
+      "top": [
+        [
+          "line.tax",
+          0.186842
+        ],
+        [
+          "line.net",
+          0.087267
+        ],
+        [
+          "order.gross",
+          0.0
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_dense",
+      "domain": 63,
+      "cohort": "unseen",
+      "query": "pharmacy account D00063: report overall duty levy on products",
+      "wanted": "line.tax",
+      "suggested": "order.gross",
+      "top": [
+        [
+          "order.gross",
+          0.349981
+        ],
+        [
+          "line.tax",
+          0.332207
+        ],
+        [
+          "order.net",
+          0.301625
+        ]
+      ]
+    },
+    {
+      "arm": "dense",
+      "domain": 63,
+      "cohort": "unseen",
+      "query": "pharmacy account D00063: report overall duty levy on products",
+      "wanted": "line.tax",
+      "suggested": "order.gross",
+      "top": [
+        [
+          "order.gross",
+          0.349981
+        ],
+        [
+          "line.tax",
+          0.332207
+        ],
+        [
+          "order.net",
+          0.301625
+        ]
+      ]
+    },
+    {
+      "arm": "lexical",
+      "domain": 78,
+      "cohort": "unseen",
+      "query": "agriculture account D00078: tell me goods value after markdown",
+      "wanted": "line.net",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.142794
+        ],
+        [
+          "line.net",
+          0.108897
+        ],
+        [
+          "line.tax",
+          0.095196
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_lexical",
+      "domain": 78,
+      "cohort": "unseen",
+      "query": "agriculture account D00078: tell me goods value after markdown",
+      "wanted": "line.net",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.142794
+        ],
+        [
+          "line.net",
+          0.108897
+        ],
+        [
+          "line.tax",
+          0.095196
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_dense",
+      "domain": 79,
+      "cohort": "unseen",
+      "query": "automotive account D00079: what is the total for full charge before discounts",
+      "wanted": "order.gross",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.464765
+        ],
+        [
+          "order.gross",
+          0.39266
+        ],
+        [
+          "line.net",
+          0.314002
+        ]
+      ]
+    },
+    {
+      "arm": "dense",
+      "domain": 79,
+      "cohort": "unseen",
+      "query": "automotive account D00079: what is the total for full charge before discounts",
+      "wanted": "order.gross",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.464765
+        ],
+        [
+          "order.gross",
+          0.39266
+        ],
+        [
+          "line.net",
+          0.314002
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_dense",
+      "domain": 93,
+      "cohort": "unseen",
+      "query": "energy account D00093: determine total sticker price",
+      "wanted": "order.gross",
+      "suggested": "line.net",
+      "top": [
+        [
+          "line.net",
+          0.326846
+        ],
+        [
+          "line.tax",
+          0.239882
+        ],
+        [
+          "order.gross",
+          0.219588
+        ]
+      ]
+    },
+    {
+      "arm": "dense",
+      "domain": 93,
+      "cohort": "unseen",
+      "query": "energy account D00093: determine total sticker price",
+      "wanted": "order.gross",
+      "suggested": "line.net",
+      "top": [
+        [
+          "line.net",
+          0.326846
+        ],
+        [
+          "line.tax",
+          0.239882
+        ],
+        [
+          "order.gross",
+          0.219588
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_dense",
+      "domain": 95,
+      "cohort": "unseen",
+      "query": "hospitality account D00095: get original price billed",
+      "wanted": "order.gross",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.396905
+        ],
+        [
+          "order.gross",
+          0.376254
+        ],
+        [
+          "line.net",
+          0.327055
+        ]
+      ]
+    },
+    {
+      "arm": "dense",
+      "domain": 95,
+      "cohort": "unseen",
+      "query": "hospitality account D00095: get original price billed",
+      "wanted": "order.gross",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.396905
+        ],
+        [
+          "order.gross",
+          0.376254
+        ],
+        [
+          "line.net",
+          0.327055
+        ]
+      ]
+    },
+    {
+      "arm": "lexical",
+      "domain": 108,
+      "cohort": "unseen",
+      "query": "healthcare account D00108: find the value for unreduced invoice value",
+      "wanted": "order.gross",
+      "suggested": "line.net",
+      "top": [
+        [
+          "line.net",
+          0.147652
+        ],
+        [
+          "line.tax",
+          0.12908
+        ],
+        [
+          "order.net",
+          0.129028
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_lexical",
+      "domain": 108,
+      "cohort": "unseen",
+      "query": "healthcare account D00108: find the value for unreduced invoice value",
+      "wanted": "order.gross",
+      "suggested": "line.net",
+      "top": [
+        [
+          "line.net",
+          0.147652
+        ],
+        [
+          "line.tax",
+          0.12908
+        ],
+        [
+          "order.net",
+          0.129028
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_dense",
+      "domain": 109,
+      "cohort": "unseen",
+      "query": "logistics account D00109: give me balance after markdowns",
+      "wanted": "order.net",
+      "suggested": "order.gross",
+      "top": [
+        [
+          "order.gross",
+          0.276861
+        ],
+        [
+          "order.net",
+          0.254913
+        ],
+        [
+          "line.net",
+          0.231261
+        ]
+      ]
+    },
+    {
+      "arm": "dense",
+      "domain": 109,
+      "cohort": "unseen",
+      "query": "logistics account D00109: give me balance after markdowns",
+      "wanted": "order.net",
+      "suggested": "order.gross",
+      "top": [
+        [
+          "order.gross",
+          0.276861
+        ],
+        [
+          "order.net",
+          0.254913
+        ],
+        [
+          "line.net",
+          0.231261
+        ]
+      ]
+    },
+    {
+      "arm": "lexical",
+      "domain": 110,
+      "cohort": "unseen",
+      "query": "retail account D00110: show me product value excluding duties",
+      "wanted": "line.net",
+      "suggested": "line.tax",
+      "top": [
+        [
+          "line.tax",
+          0.186819
+        ],
+        [
+          "line.net",
+          0.086148
+        ],
+        [
+          "order.gross",
+          0.0
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_lexical",
+      "domain": 110,
+      "cohort": "unseen",
+      "query": "retail account D00110: show me product value excluding duties",
+      "wanted": "line.net",
+      "suggested": "line.tax",
+      "top": [
+        [
+          "line.tax",
+          0.186819
+        ],
+        [
+          "line.net",
+          0.086148
+        ],
+        [
+          "order.gross",
+          0.0
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_lexical",
+      "domain": 123,
+      "cohort": "unseen",
+      "query": "logistics account D00123: show me goods value after markdown",
+      "wanted": "line.net",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.140864
+        ],
+        [
+          "line.net",
+          0.110277
+        ],
+        [
+          "line.tax",
+          0.095185
+        ]
+      ]
+    },
+    {
+      "arm": "lexical",
+      "domain": 123,
+      "cohort": "unseen",
+      "query": "logistics account D00123: show me goods value after markdown",
+      "wanted": "line.net",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.140864
+        ],
+        [
+          "line.net",
+          0.110277
+        ],
+        [
+          "line.tax",
+          0.095185
+        ]
+      ]
+    },
+    {
+      "arm": "dense",
+      "domain": 124,
+      "cohort": "unseen",
+      "query": "mining account D00124: calculate merchandise price exclusive of VAT",
+      "wanted": "line.net",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.422571
+        ],
+        [
+          "line.net",
+          0.396409
+        ],
+        [
+          "line.tax",
+          0.388209
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_dense",
+      "domain": 124,
+      "cohort": "unseen",
+      "query": "mining account D00124: calculate merchandise price exclusive of VAT",
+      "wanted": "line.net",
+      "suggested": "order.net",
+      "top": [
+        [
+          "order.net",
+          0.422571
+        ],
+        [
+          "line.net",
+          0.396409
+        ],
+        [
+          "line.tax",
+          0.388209
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_dense",
+      "domain": 125,
+      "cohort": "unseen",
+      "query": "pharmacy account D00125: please total tax exclusive articles",
+      "wanted": "line.net",
+      "suggested": "line.tax",
+      "top": [
+        [
+          "line.tax",
+          0.264864
+        ],
+        [
+          "order.gross",
+          0.23702
+        ],
+        [
+          "order.net",
+          0.215881
+        ]
+      ]
+    },
+    {
+      "arm": "dense",
+      "domain": 125,
+      "cohort": "unseen",
+      "query": "pharmacy account D00125: please total tax exclusive articles",
+      "wanted": "line.net",
+      "suggested": "line.tax",
+      "top": [
+        [
+          "line.tax",
+          0.264864
+        ],
+        [
+          "order.gross",
+          0.23702
+        ],
+        [
+          "order.net",
+          0.215881
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_lexical",
+      "domain": 125,
+      "cohort": "unseen",
+      "query": "pharmacy account D00125: please total tax exclusive articles",
+      "wanted": "line.net",
+      "suggested": "line.tax",
+      "top": [
+        [
+          "line.tax",
+          0.327276
+        ],
+        [
+          "order.gross",
+          0.142779
+        ],
+        [
+          "order.net",
+          0.129187
+        ]
+      ]
+    },
+    {
+      "arm": "lexical",
+      "domain": 125,
+      "cohort": "unseen",
+      "query": "pharmacy account D00125: please total tax exclusive articles",
+      "wanted": "line.net",
+      "suggested": "line.tax",
+      "top": [
+        [
+          "line.tax",
+          0.327276
+        ],
+        [
+          "order.gross",
+          0.142779
+        ],
+        [
+          "order.net",
+          0.129187
+        ]
+      ]
+    },
+    {
+      "arm": "lexical",
+      "domain": 138,
+      "cohort": "unseen",
+      "query": "software account D00138: determine sum of pre tax items",
+      "wanted": "line.net",
+      "suggested": "line.tax",
+      "top": [
+        [
+          "line.tax",
+          0.308841
+        ],
+        [
+          "order.gross",
+          0.0
+        ],
+        [
+          "order.net",
+          0.0
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_lexical",
+      "domain": 138,
+      "cohort": "unseen",
+      "query": "software account D00138: determine sum of pre tax items",
+      "wanted": "line.net",
+      "suggested": "line.tax",
+      "top": [
+        [
+          "line.tax",
+          0.308841
+        ],
+        [
+          "order.gross",
+          0.0
+        ],
+        [
+          "order.net",
+          0.0
+        ]
+      ]
+    },
+    {
+      "arm": "dense",
+      "domain": 138,
+      "cohort": "unseen",
+      "query": "software account D00138: determine sum of pre tax items",
+      "wanted": "line.net",
+      "suggested": "line.tax",
+      "top": [
+        [
+          "line.tax",
+          0.532971
+        ],
+        [
+          "order.gross",
+          0.408133
+        ],
+        [
+          "line.net",
+          0.374357
+        ]
+      ]
+    },
+    {
+      "arm": "hybrid_dense",
+      "domain": 138,
+      "cohort": "unseen",
+      "query": "software account D00138: determine sum of pre tax items",
+      "wanted": "line.net",
+      "suggested": "line.tax",
+      "top": [
+        [
+          "line.tax",
+          0.532971
+        ],
+        [
+          "order.gross",
+          0.408133
+        ],
+        [
+          "line.net",
+          0.374357
+        ]
+      ]
+    }
+  ],
+  "rss_end_bytes": 1273376768,
+  "elapsed_s": 86.73970879998524
+}

@@ -1,0 +1,800 @@
+{
+  "fixture": {
+    "scope_count": 900,
+    "scale": {
+      "physical_tables": 2700,
+      "physical_columns": 16200,
+      "registered_actual_fk": 1800,
+      "inserted_rows": 105103,
+      "db_page_bytes": 11661312,
+      "create_verify_s": 0.6240359999937937
+    },
+    "actual_measure_vectors": 3600,
+    "unique_document_texts": 3600,
+    "changed_domains": 180,
+    "changed_document_rows": 360,
+    "unchanged_document_rows": 3240,
+    "batch64_count": 57,
+    "full_batches_width_changed": 0,
+    "index_matrix_bytes": 5529600,
+    "shared_model_bytes": 23684031
+  },
+  "timing": {
+    "model_load_s": 0.08764639997389168,
+    "full_initial_encode_s": 29.535897199995816,
+    "full_rebuild_encode_s": 34.07288379990496,
+    "local_delta_encode_s": 3.4291843000100926,
+    "local_copy_and_patch_s": 0.0013445999938994646,
+    "query_encode_s": 7.710012199939229,
+    "same_query_reencode_s": 7.597474899957888,
+    "frozen_first_rank_s": 0.003154300036840141,
+    "ambiguous_query_encode_s": 7.449887600028887
+  },
+  "frozen": {
+    "five_replays": [
+      {
+        "scopes": 900,
+        "whole_rank_equal": 900,
+        "top1_equal": 900,
+        "all_scores_equal": 900,
+        "max_score_abs": 0.0,
+        "first_exact_ties": 0,
+        "second_exact_ties": 0,
+        "first_top2_margin_le_0_01": 254,
+        "second_top2_margin_le_0_01": 254,
+        "rank_s": 0.002838199958205223
+      },
+      {
+        "scopes": 900,
+        "whole_rank_equal": 900,
+        "top1_equal": 900,
+        "all_scores_equal": 900,
+        "max_score_abs": 0.0,
+        "first_exact_ties": 0,
+        "second_exact_ties": 0,
+        "first_top2_margin_le_0_01": 254,
+        "second_top2_margin_le_0_01": 254,
+        "rank_s": 0.0023448000429198146
+      },
+      {
+        "scopes": 900,
+        "whole_rank_equal": 900,
+        "top1_equal": 900,
+        "all_scores_equal": 900,
+        "max_score_abs": 0.0,
+        "first_exact_ties": 0,
+        "second_exact_ties": 0,
+        "first_top2_margin_le_0_01": 254,
+        "second_top2_margin_le_0_01": 254,
+        "rank_s": 0.0028316000243648887
+      },
+      {
+        "scopes": 900,
+        "whole_rank_equal": 900,
+        "top1_equal": 900,
+        "all_scores_equal": 900,
+        "max_score_abs": 0.0,
+        "first_exact_ties": 0,
+        "second_exact_ties": 0,
+        "first_top2_margin_le_0_01": 254,
+        "second_top2_margin_le_0_01": 254,
+        "rank_s": 0.0027594000566750765
+      },
+      {
+        "scopes": 900,
+        "whole_rank_equal": 900,
+        "top1_equal": 900,
+        "all_scores_equal": 900,
+        "max_score_abs": 0.0,
+        "first_exact_ties": 0,
+        "second_exact_ties": 0,
+        "first_top2_margin_le_0_01": 254,
+        "second_top2_margin_le_0_01": 254,
+        "rank_s": 0.002907599904574454
+      }
+    ],
+    "same_query_batch_reencoded": {
+      "rows": 900,
+      "bit_equal": 900,
+      "within_1e_6": 900,
+      "within_2e_5": 900,
+      "max_abs": 0.0,
+      "median_abs": 0.0,
+      "p95_abs": 0.0,
+      "max_cosine_distance": 2.220446049250313e-16,
+      "median_cosine_distance": 0.0
+    },
+    "same_query_rank": {
+      "scopes": 900,
+      "whole_rank_equal": 900,
+      "top1_equal": 900,
+      "all_scores_equal": 900,
+      "max_score_abs": 0.0,
+      "first_exact_ties": 0,
+      "second_exact_ties": 0,
+      "first_top2_margin_le_0_01": 254,
+      "second_top2_margin_le_0_01": 254
+    }
+  },
+  "maintenance": {
+    "all_local_vs_full": {
+      "rows": 3600,
+      "bit_equal": 16,
+      "within_1e_6": 16,
+      "within_2e_5": 16,
+      "max_abs": 0.03063392825424671,
+      "median_abs": 0.01745348796248436,
+      "p95_abs": 0.022333888337016106,
+      "max_cosine_distance": 0.012145182924641396,
+      "median_cosine_distance": 0.005782583074040559
+    },
+    "changed_local_vs_full": {
+      "rows": 360,
+      "bit_equal": 0,
+      "within_1e_6": 0,
+      "within_2e_5": 0,
+      "max_abs": 0.02775161899626255,
+      "median_abs": 0.017841365188360214,
+      "p95_abs": 0.022798407822847366,
+      "max_cosine_distance": 0.009703680052754127,
+      "median_cosine_distance": 0.006083951237216889
+    },
+    "unchanged_local_vs_full": {
+      "rows": 3240,
+      "bit_equal": 16,
+      "within_1e_6": 16,
+      "within_2e_5": 16,
+      "max_abs": 0.03063392825424671,
+      "median_abs": 0.01741207391023636,
+      "p95_abs": 0.0221742931753397,
+      "max_cosine_distance": 0.012145182924641396,
+      "median_cosine_distance": 0.005745736888908892
+    },
+    "unchanged_original_vs_full": {
+      "rows": 3240,
+      "bit_equal": 16,
+      "within_1e_6": 16,
+      "within_2e_5": 16,
+      "max_abs": 0.03063392825424671,
+      "median_abs": 0.01741207391023636,
+      "p95_abs": 0.0221742931753397,
+      "max_cosine_distance": 0.012145182924641396,
+      "median_cosine_distance": 0.005745736888908892
+    },
+    "unchanged_original_vs_local": {
+      "rows": 3240,
+      "bit_equal": 3240,
+      "within_1e_6": 3240,
+      "within_2e_5": 3240,
+      "max_abs": 0.0,
+      "median_abs": 0.0,
+      "p95_abs": 0.0,
+      "max_cosine_distance": 2.220446049250313e-16,
+      "median_cosine_distance": 0.0
+    },
+    "ambiguous_query_rank": {
+      "scopes": 900,
+      "whole_rank_equal": 610,
+      "top1_equal": 738,
+      "all_scores_equal": 4,
+      "max_score_abs": 0.04509297013282776,
+      "first_exact_ties": 0,
+      "second_exact_ties": 0,
+      "first_top2_margin_le_0_01": 231,
+      "second_top2_margin_le_0_01": 232
+    },
+    "registered_query_rank": {
+      "scopes": 900,
+      "whole_rank_equal": 491,
+      "top1_equal": 711,
+      "all_scores_equal": 4,
+      "max_score_abs": 0.05628335475921631,
+      "first_exact_ties": 0,
+      "second_exact_ties": 0,
+      "first_top2_margin_le_0_01": 254,
+      "second_top2_margin_le_0_01": 266
+    },
+    "registered_revised_scope_rank": {
+      "scopes": 180,
+      "whole_rank_equal": 120,
+      "top1_equal": 149,
+      "all_scores_equal": 0,
+      "max_score_abs": 0.04778382182121277,
+      "first_exact_ties": 0,
+      "second_exact_ties": 0,
+      "first_top2_margin_le_0_01": 31,
+      "second_top2_margin_le_0_01": 47
+    },
+    "registered_unrevised_scope_rank": {
+      "scopes": 720,
+      "whole_rank_equal": 371,
+      "top1_equal": 562,
+      "all_scores_equal": 4,
+      "max_score_abs": 0.05628335475921631,
+      "first_exact_ties": 0,
+      "second_exact_ties": 0,
+      "first_top2_margin_le_0_01": 223,
+      "second_top2_margin_le_0_01": 219
+    },
+    "decision": {
+      "full": {
+        "correct_sql": 600,
+        "clarify": 300,
+        "wrong_sql": 0
+      },
+      "local": {
+        "correct_sql": 588,
+        "clarify": 312,
+        "wrong_sql": 0
+      },
+      "same": 736,
+      "same_revised": 150,
+      "same_unrevised": 586,
+      "pure_symbol_correct_sql": 900,
+      "full_gate_s": 0.07172010000795126,
+      "local_gate_s": 0.06960629997774959,
+      "symbol_sql_s": 0.10349419992417097
+    },
+    "posthoc_samples": [
+      {
+        "domain": 2,
+        "changed": false,
+        "query": "recognized total; account reference 00002",
+        "local_rank": [
+          "line.net",
+          "order.gross",
+          "order.net",
+          "line.tax"
+        ],
+        "full_rank": [
+          "order.gross",
+          "line.net",
+          "order.net",
+          "line.tax"
+        ],
+        "local_scores": [
+          0.5207884907722473,
+          0.47552621364593506,
+          0.5319697856903076,
+          0.4393165111541748
+        ],
+        "full_scores": [
+          0.5177549123764038,
+          0.47796034812927246,
+          0.5130975246429443,
+          0.44621187448501587
+        ],
+        "local_decision": [
+          "CLARIFY",
+          null
+        ],
+        "full_decision": [
+          "OK",
+          31189
+        ]
+      },
+      {
+        "domain": 3,
+        "changed": false,
+        "query": "recognized total; account reference 00003",
+        "local_rank": [
+          "line.net",
+          "order.gross",
+          "line.tax",
+          "order.net"
+        ],
+        "full_rank": [
+          "line.net",
+          "order.gross",
+          "order.net",
+          "line.tax"
+        ],
+        "local_scores": [
+          0.5055236220359802,
+          0.455299437046051,
+          0.547867476940155,
+          0.46142834424972534
+        ],
+        "full_scores": [
+          0.5017271041870117,
+          0.45867541432380676,
+          0.5316125154495239,
+          0.4326162338256836
+        ],
+        "local_decision": [
+          "CLARIFY",
+          null
+        ],
+        "full_decision": [
+          "CLARIFY",
+          null
+        ]
+      },
+      {
+        "domain": 5,
+        "changed": true,
+        "query": "recognized total; account reference 00005",
+        "local_rank": [
+          "line.net",
+          "order.net",
+          "order.gross",
+          "line.tax"
+        ],
+        "full_rank": [
+          "order.net",
+          "line.net",
+          "line.tax",
+          "order.gross"
+        ],
+        "local_scores": [
+          0.4283665418624878,
+          0.5051577687263489,
+          0.5152060985565186,
+          0.42224687337875366
+        ],
+        "full_scores": [
+          0.4282703399658203,
+          0.5096940398216248,
+          0.5076138973236084,
+          0.437572181224823
+        ],
+        "local_decision": [
+          "CLARIFY",
+          null
+        ],
+        "full_decision": [
+          "OK",
+          15518
+        ]
+      },
+      {
+        "domain": 7,
+        "changed": false,
+        "query": "recognized total; account reference 00007",
+        "local_rank": [
+          "order.net",
+          "order.gross",
+          "line.net",
+          "line.tax"
+        ],
+        "full_rank": [
+          "order.gross",
+          "order.net",
+          "line.net",
+          "line.tax"
+        ],
+        "local_scores": [
+          0.4770839214324951,
+          0.4897807836532593,
+          0.4465443789958954,
+          0.41412365436553955
+        ],
+        "full_scores": [
+          0.4855102300643921,
+          0.47834712266921997,
+          0.43882715702056885,
+          0.40328407287597656
+        ],
+        "local_decision": [
+          "CLARIFY",
+          null
+        ],
+        "full_decision": [
+          "OK",
+          14715
+        ]
+      },
+      {
+        "domain": 8,
+        "changed": false,
+        "query": "recognized total; account reference 00008",
+        "local_rank": [
+          "order.net",
+          "order.gross",
+          "line.net",
+          "line.tax"
+        ],
+        "full_rank": [
+          "order.net",
+          "line.net",
+          "order.gross",
+          "line.tax"
+        ],
+        "local_scores": [
+          0.48641517758369446,
+          0.4946781396865845,
+          0.4854441285133362,
+          0.38302886486053467
+        ],
+        "full_scores": [
+          0.48815810680389404,
+          0.4936395287513733,
+          0.49251699447631836,
+          0.3970314860343933
+        ],
+        "local_decision": [
+          "CLARIFY",
+          null
+        ],
+        "full_decision": [
+          "CLARIFY",
+          null
+        ]
+      },
+      {
+        "domain": 11,
+        "changed": false,
+        "query": "recognized total; account reference 00011",
+        "local_rank": [
+          "order.gross",
+          "line.net",
+          "order.net",
+          "line.tax"
+        ],
+        "full_rank": [
+          "order.gross",
+          "line.net",
+          "line.tax",
+          "order.net"
+        ],
+        "local_scores": [
+          0.5148710012435913,
+          0.46299687027931213,
+          0.47983670234680176,
+          0.45482081174850464
+        ],
+        "full_scores": [
+          0.5082546472549438,
+          0.463160902261734,
+          0.504742443561554,
+          0.4717508554458618
+        ],
+        "local_decision": [
+          "OK",
+          1071
+        ],
+        "full_decision": [
+          "OK",
+          1071
+        ]
+      },
+      {
+        "domain": 12,
+        "changed": false,
+        "query": "recognized total; account reference 00012",
+        "local_rank": [
+          "line.net",
+          "order.gross",
+          "order.net",
+          "line.tax"
+        ],
+        "full_rank": [
+          "order.gross",
+          "line.net",
+          "order.net",
+          "line.tax"
+        ],
+        "local_scores": [
+          0.47891244292259216,
+          0.45858222246170044,
+          0.525076150894165,
+          0.42787379026412964
+        ],
+        "full_scores": [
+          0.4830857515335083,
+          0.4615195691585541,
+          0.47211313247680664,
+          0.436498761177063
+        ],
+        "local_decision": [
+          "CLARIFY",
+          null
+        ],
+        "full_decision": [
+          "OK",
+          8113
+        ]
+      },
+      {
+        "domain": 14,
+        "changed": false,
+        "query": "recognized total; account reference 00014",
+        "local_rank": [
+          "order.net",
+          "order.gross",
+          "line.net",
+          "line.tax"
+        ],
+        "full_rank": [
+          "order.net",
+          "line.net",
+          "order.gross",
+          "line.tax"
+        ],
+        "local_scores": [
+          0.4790703356266022,
+          0.49232912063598633,
+          0.4552529454231262,
+          0.4222715497016907
+        ],
+        "full_scores": [
+          0.46051278710365295,
+          0.47742152214050293,
+          0.4681175947189331,
+          0.42131322622299194
+        ],
+        "local_decision": [
+          "CLARIFY",
+          null
+        ],
+        "full_decision": [
+          "CLARIFY",
+          null
+        ]
+      },
+      {
+        "domain": 16,
+        "changed": false,
+        "query": "recognized total; account reference 00016",
+        "local_rank": [
+          "order.gross",
+          "order.net",
+          "line.net",
+          "line.tax"
+        ],
+        "full_rank": [
+          "line.net",
+          "order.gross",
+          "order.net",
+          "line.tax"
+        ],
+        "local_scores": [
+          0.5213324427604675,
+          0.4771847426891327,
+          0.47264349460601807,
+          0.40351352095603943
+        ],
+        "full_scores": [
+          0.48043474555015564,
+          0.46229419112205505,
+          0.5007780194282532,
+          0.42881911993026733
+        ],
+        "local_decision": [
+          "OK",
+          36920
+        ],
+        "full_decision": [
+          "CLARIFY",
+          null
+        ]
+      },
+      {
+        "domain": 22,
+        "changed": false,
+        "query": "recognized total; account reference 00022",
+        "local_rank": [
+          "line.net",
+          "order.gross",
+          "order.net",
+          "line.tax"
+        ],
+        "full_rank": [
+          "line.net",
+          "order.net",
+          "order.gross",
+          "line.tax"
+        ],
+        "local_scores": [
+          0.481276273727417,
+          0.45152342319488525,
+          0.4968230724334717,
+          0.3734931945800781
+        ],
+        "full_scores": [
+          0.4527299404144287,
+          0.46192631125450134,
+          0.49354222416877747,
+          0.3984498679637909
+        ],
+        "local_decision": [
+          "CLARIFY",
+          null
+        ],
+        "full_decision": [
+          "CLARIFY",
+          null
+        ]
+      }
+    ]
+  },
+  "factor_study": {
+    "independent_targets": 900,
+    "base_inference_s": 13.58949290018063,
+    "median_baseline_padding_width": 128.0,
+    "arms": {
+      "same_batch": {
+        "rows": 900,
+        "bit_equal": 900,
+        "within_1e_6": 900,
+        "within_2e_5": 900,
+        "max_abs": 0.0,
+        "median_abs": 0.0,
+        "p95_abs": 0.0,
+        "max_cosine_distance": 2.220446049250313e-16,
+        "median_cosine_distance": 0.0,
+        "inference_s": 13.527909900411032,
+        "largest_examples": []
+      },
+      "reordered_same_members": {
+        "rows": 900,
+        "bit_equal": 900,
+        "within_1e_6": 900,
+        "within_2e_5": 900,
+        "max_abs": 0.0,
+        "median_abs": 0.0,
+        "p95_abs": 0.0,
+        "max_cosine_distance": 2.220446049250313e-16,
+        "median_cosine_distance": 0.0,
+        "inference_s": 13.475741801550612,
+        "largest_examples": []
+      },
+      "peer_replaced_same_length": {
+        "rows": 900,
+        "bit_equal": 0,
+        "within_1e_6": 0,
+        "within_2e_5": 0,
+        "max_abs": 0.03389474377036095,
+        "median_abs": 0.017782187089323997,
+        "p95_abs": 0.022929776459932327,
+        "max_cosine_distance": 0.012269941166026421,
+        "median_cosine_distance": 0.0061077507904740425,
+        "inference_s": 13.537377099622972,
+        "largest_examples": [
+          {
+            "domain": 610,
+            "target": 2442,
+            "peer_a": 2174,
+            "peer_b": 3451,
+            "width": 128,
+            "max_abs": 0.03389474377036095,
+            "target_text": "healthcare line field d_net line merchandise value net subtotal merchandise subtotal; account reference 00610",
+            "peer_a_text": "retail line field fin_net line merchandise value net subtotal merchandise subtotal; account reference 00543",
+            "peer_b_text": "construction line field f_tax line item sales tax duties value added sales tax total; account reference 00862"
+          },
+          {
+            "domain": 604,
+            "target": 2416,
+            "peer_a": 2923,
+            "peer_b": 1219,
+            "width": 128,
+            "max_abs": 0.029195208102464676,
+            "target_text": "logistics order field fin_gross gross order amount full invoiced price before reductions gross invoice total invoice total recognized total; account reference 00604",
+            "peer_a_text": "pharmacy line field biz_tax line item sales tax duties value added sales tax total; account reference 00730",
+            "peer_b_text": "textiles line field d_tax line item sales tax duties value added sales tax total; account reference 00304"
+          },
+          {
+            "domain": 266,
+            "target": 1066,
+            "peer_a": 2479,
+            "peer_b": 1474,
+            "width": 128,
+            "max_abs": 0.0271894633769989,
+            "target_text": "insurance line field d_net line merchandise value net subtotal merchandise subtotal; account reference 00266",
+            "peer_a_text": "mining line field src_tax line item sales tax duties value added sales tax total; account reference 00619",
+            "peer_b_text": "energy line field f_net line merchandise value net subtotal merchandise subtotal; account reference 00368"
+          }
+        ]
+      },
+      "padding_plus_8": {
+        "rows": 900,
+        "bit_equal": 615,
+        "within_1e_6": 615,
+        "within_2e_5": 615,
+        "max_abs": 0.026274602860212326,
+        "median_abs": 0.0,
+        "p95_abs": 0.01910242810845375,
+        "max_cosine_distance": 0.010677917106588164,
+        "median_cosine_distance": 0.0,
+        "inference_s": 14.60599580022972,
+        "largest_examples": [
+          {
+            "domain": 389,
+            "target": 1557,
+            "peer_a": 3072,
+            "peer_b": 3427,
+            "width": 128,
+            "max_abs": 0.026274602860212326,
+            "target_text": "books order field d_net net order amount final payable after discounts net invoice total invoice total; account reference 00389",
+            "peer_a_text": "healthcare order field gross gross order amount full invoiced price before reductions gross invoice total invoice total recognized total; account reference 00768",
+            "peer_b_text": "energy line field d_tax line item sales tax duties value added sales tax total; account reference 00856"
+          },
+          {
+            "domain": 292,
+            "target": 1168,
+            "peer_a": 1513,
+            "peer_b": 3147,
+            "width": 128,
+            "max_abs": 0.025489769876003265,
+            "target_text": "automotive order field fin_gross gross order amount full invoiced price before reductions gross invoice total invoice total recognized total; account reference 00292",
+            "peer_a_text": "retail order field fin_net net order amount final payable after discounts net invoice total invoice total; account reference 00378",
+            "peer_b_text": "agriculture line field biz_tax line item sales tax duties value added sales tax total; account reference 00786"
+          },
+          {
+            "domain": 877,
+            "target": 3509,
+            "peer_a": 1621,
+            "peer_b": 361,
+            "width": 128,
+            "max_abs": 0.023849155753850937,
+            "target_text": "books order field d_net net order amount final payable after discounts net invoice total invoice total; account reference 00877",
+            "peer_a_text": "wholesale order field d_net net order amount final payable after discounts net invoice total invoice total; account reference 00405",
+            "peer_b_text": "software order field fin_net net order amount final payable after discounts net invoice total invoice total; account reference 00090"
+          }
+        ]
+      },
+      "duplicated_pair_batch4": {
+        "rows": 900,
+        "bit_equal": 900,
+        "within_1e_6": 900,
+        "within_2e_5": 900,
+        "max_abs": 0.0,
+        "median_abs": 0.0,
+        "p95_abs": 0.0,
+        "max_cosine_distance": 2.220446049250313e-16,
+        "median_cosine_distance": 0.0,
+        "inference_s": 25.713353699306026,
+        "largest_examples": []
+      },
+      "single_fixed_padding": {
+        "rows": 900,
+        "bit_equal": 0,
+        "within_1e_6": 0,
+        "within_2e_5": 0,
+        "max_abs": 0.031619466841220856,
+        "median_abs": 0.01773257739841938,
+        "p95_abs": 0.023147013038396835,
+        "max_cosine_distance": 0.011747698432425402,
+        "median_cosine_distance": 0.005902000163535426,
+        "inference_s": 7.621896097552963,
+        "largest_examples": [
+          {
+            "domain": 673,
+            "target": 2693,
+            "peer_a": 2314,
+            "peer_b": 794,
+            "width": 128,
+            "max_abs": 0.031619466841220856,
+            "target_text": "logistics order field wh_net net order amount final payable after discounts net invoice total invoice total; account reference 00673",
+            "peer_a_text": "software line field d_net line merchandise value net subtotal merchandise subtotal; account reference 00578",
+            "peer_b_text": "manufacturing line field wh_net line merchandise value net subtotal merchandise subtotal; account reference 00198"
+          },
+          {
+            "domain": 488,
+            "target": 1952,
+            "peer_a": 2749,
+            "peer_b": 112,
+            "width": 128,
+            "max_abs": 0.029325833544135094,
+            "target_text": "retail order field gross gross order amount full invoiced price before reductions gross invoice total invoice total recognized total; account reference 00488",
+            "peer_a_text": "wholesale order field biz_net net order amount final payable after discounts net invoice total invoice total; account reference 00687",
+            "peer_b_text": "software order field fin_gross gross order amount full invoiced price before reductions gross invoice total invoice total recognized total; account reference 00028"
+          },
+          {
+            "domain": 608,
+            "target": 2432,
+            "peer_a": 3553,
+            "peer_b": 2083,
+            "width": 128,
+            "max_abs": 0.0291423536837101,
+            "target_text": "telecom order field gross gross order amount full invoiced price before reductions gross invoice total invoice total recognized total; account reference 00608",
+            "peer_a_text": "pharmacy order field src_net net order amount final payable after discounts net invoice total invoice total; account reference 00888",
+            "peer_b_text": "education line field d_tax line item sales tax duties value added sales tax total; account reference 00520"
+          }
+        ]
+      }
+    }
+  },
+  "total_s": 193.65240360004827,
+  "rss_end_bytes": 752484352
+}

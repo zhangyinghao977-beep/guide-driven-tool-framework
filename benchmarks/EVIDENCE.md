@@ -57,3 +57,7 @@ current runtime contract. Earlier recorded results retain their own scope.
 ## Meeting reschedule evidence / 会议改期
 
 [Meeting scenario](meeting_reschedule/README.md): registered MainGuide/SubGuide and the optional pinned external resource-pool capability. Independent synthetic evidence, not another base runtime.
+
+## December 30 business expansions / 两个独立业务资料片
+
+[Project 1: query reference frames](query_reference_frame/README.md) and [Project 2: document governance](ocr_document_governance/README.md) are independently reproducible synthetic scenario experiments, with separate denominators and evidence gates. [Shared design and boundary map](../docs/BUSINESS_EXPANSIONS_20261230.md) links governed knowledge evolution and bidirectional reconstruction. The optional neural comparisons do not add dependencies to the core; large generated outputs and model weights are not tracked. No corporate reports or production logs are distributed.

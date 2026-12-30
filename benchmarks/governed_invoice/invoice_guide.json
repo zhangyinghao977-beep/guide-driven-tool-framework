@@ -1,0 +1,167 @@
+{
+  "release": "invoice-governance-contract-v1",
+  "objects": {
+    "tool.governed.prepare": {
+      "kind": "tool",
+      "inputs": [
+        "request",
+        "operation_id"
+      ],
+      "outputs": {
+        "ready": [
+          "admitted"
+        ],
+        "denied": []
+      }
+    },
+    "tool.governed.evaluate": {
+      "kind": "tool",
+      "inputs": [
+        "mapped"
+      ],
+      "outputs": {
+        "complete": [
+          "evaluated"
+        ],
+        "partial": [
+          "evaluated"
+        ],
+        "conflict": [
+          "evaluated"
+        ],
+        "missing": [
+          "evaluated"
+        ]
+      }
+    },
+    "tool.governed.receipt": {
+      "kind": "tool",
+      "inputs": [
+        "evaluated"
+      ],
+      "outputs": {
+        "complete": [],
+        "partial": [],
+        "conflict": [],
+        "missing": []
+      }
+    },
+    "guide.governed.main": {
+      "kind": "guide",
+      "includes": [
+        "guide.governed.review"
+      ],
+      "entry": "admit",
+      "nodes": {
+        "admit": {
+          "tool": "tool.governed.prepare",
+          "next": {
+            "ready": "source",
+            "denied": "denied"
+          }
+        }
+      },
+      "terminals": {
+        "denied": [
+          "DENIED",
+          null
+        ]
+      }
+    },
+    "guide.governed.review": {
+      "kind": "guide",
+      "includes": [],
+      "entry": "source",
+      "nodes": {
+        "evaluate": {
+          "tool": "tool.governed.evaluate",
+          "next": {
+            "complete": "receipt",
+            "partial": "receipt",
+            "conflict": "receipt",
+            "missing": "receipt"
+          }
+        },
+        "receipt": {
+          "tool": "tool.governed.receipt",
+          "next": {
+            "complete": "complete",
+            "partial": "partial",
+            "conflict": "conflict",
+            "missing": "missing"
+          }
+        },
+        "source": {
+          "tool": "tool.governed.source",
+          "next": {
+            "ready": "classify"
+          }
+        },
+        "classify": {
+          "tool": "tool.governed.classify",
+          "next": {
+            "ready": "map"
+          }
+        },
+        "map": {
+          "tool": "tool.governed.map",
+          "next": {
+            "ready": "evaluate"
+          }
+        }
+      },
+      "terminals": {
+        "complete": [
+          "CONFIRMED",
+          null
+        ],
+        "partial": [
+          "PARTIAL",
+          "verify_master_data"
+        ],
+        "conflict": [
+          "CONFLICT",
+          "review_knowledge"
+        ],
+        "missing": [
+          "WAITING_EVIDENCE",
+          "obtain_source"
+        ]
+      }
+    },
+    "tool.governed.source": {
+      "kind": "tool",
+      "inputs": [
+        "admitted"
+      ],
+      "outputs": {
+        "ready": [
+          "source_ready"
+        ]
+      }
+    },
+    "tool.governed.classify": {
+      "kind": "tool",
+      "inputs": [
+        "source_ready"
+      ],
+      "outputs": {
+        "ready": [
+          "classified"
+        ]
+      }
+    },
+    "tool.governed.map": {
+      "kind": "tool",
+      "inputs": [
+        "classified"
+      ],
+      "outputs": {
+        "ready": [
+          "mapped"
+        ]
+      }
+    }
+  },
+  "edges": []
+}

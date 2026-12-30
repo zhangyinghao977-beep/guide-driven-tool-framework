@@ -1,0 +1,59 @@
+{
+  "tree_graph_roundtrip": {
+    "domains": 3000,
+    "source_rows": 27000,
+    "graph_nodes": 27000,
+    "tree_edges": 24000,
+    "semantic_edges": 18000,
+    "exact_original_trees": 3000,
+    "alternate_roundtrips": 3000,
+    "raw_byte_matches": 27000,
+    "stable_id_refs_preserved": 9000,
+    "old_path_refs_miss_after_reprojection": 9000,
+    "one_move_path_impacts": 2,
+    "graph_build_s": 0.15591349999886006,
+    "original_restore_s": 0.519625399960205,
+    "alternate_restore_s": 0.5380334000801668,
+    "seconds": 3.7706753000384197,
+    "sample": {
+      "original_rule_parent": [
+        "k00000/item",
+        0
+      ],
+      "alternate_rule_parent": [
+        "k00000/current",
+        0
+      ],
+      "source_sha256": "0b344f03e48fbcdc2a347a09dea0f020034df53a52be0093276f23453a5d4b1e",
+      "local_changed_ids": [
+        "k01500/example",
+        "k01500/rule_current"
+      ]
+    }
+  },
+  "negative_controls": {
+    "cases": 3000,
+    "missing_parent_rejected": 3000,
+    "ambiguous_parent_rejected": 3000,
+    "cycle_rejected": 3000,
+    "lossy_index_rejected": 3000,
+    "changed_source_rejected": 3000,
+    "seconds": 3.773993599927053
+  },
+  "patch_roundtrip": {
+    "cases": 3000,
+    "exact_forward": 3000,
+    "exact_reverse": 3000,
+    "patches_performed": 18000,
+    "invalid_chain_rejected": 3000,
+    "lossy_nonunique_history": 3000,
+    "seconds": 0.15340439998544753,
+    "sample": {
+      "original_sha256": "a67d3cc488a63d9dc638ee0f46c69f85381db85772c63aaaebd8679653634859",
+      "latest_sha256": "fb8cbf8dbd85dc02d7f9a565e761389c2fb2db2821c6cdadb02b7a8aeef4a4e1",
+      "forward_replay_sha256": "fb8cbf8dbd85dc02d7f9a565e761389c2fb2db2821c6cdadb02b7a8aeef4a4e1",
+      "patch_count": 6,
+      "reconstructed_original_sha256": "a67d3cc488a63d9dc638ee0f46c69f85381db85772c63aaaebd8679653634859"
+    }
+  }
+}

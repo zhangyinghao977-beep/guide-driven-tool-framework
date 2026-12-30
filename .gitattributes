@@ -1,3 +1,8 @@
 # This immutable base is referenced by its exact file digest; preserve LF on
 # Windows checkouts as well.
 prototype/query_graph_v2.json text eol=lf
+
+# Preserve exact original recorded-result bytes and source-trace digests.
+benchmarks/query_reference_frame/**/recorded*.json -text whitespace=cr-at-eol
+benchmarks/query_reference_frame/relation_followup/literal_case.json -text whitespace=cr-at-eol
+benchmarks/query_reference_frame/relation_followup/positive_prompt_controls.json -text whitespace=cr-at-eol

@@ -1,0 +1,1407 @@
+{
+  "n_independent_contexts": 720,
+  "separate_literal_probe": true,
+  "theme_families": 24,
+  "theme_context_relation_condition_combinations": 719,
+  "seed": 619583,
+  "query_template_counts": {
+    "0": 245,
+    "1": 249,
+    "2": 226
+  },
+  "state_disposition_note": "The paired status queries ask about confirmed/denied/unknown fact state, not authorization; DENIED and UNKNOWN never authorize.",
+  "numeric_tie_tolerance": 1e-06,
+  "near_tie_threshold": 0.005,
+  "dimensions": {
+    "direction": {
+      "left_query": {
+        "n": 720,
+        "mean": 0.000729977505074607,
+        "median": 0.001230686902999878,
+        "p05": -0.025008976459503174,
+        "p95": 0.028352737426757812,
+        "strict_preference": 379,
+        "numeric_tie_eps_1e-6": 0,
+        "reversal": 341,
+        "near_tie_abs_le_0_005": 200
+      },
+      "inverse_query": {
+        "n": 720,
+        "mean": -0.0006477713584899902,
+        "median": -0.0009254813194274902,
+        "p05": -0.027138233184814453,
+        "p95": 0.025078535079956055,
+        "strict_preference": 338,
+        "numeric_tie_eps_1e-6": 0,
+        "reversal": 382,
+        "near_tie_abs_le_0_005": 201
+      },
+      "both_preferred": 36,
+      "same_top_card_under_inverse_query": 645,
+      "both_reversed": 39,
+      "exact_checks_both_queries": 1440,
+      "sample_reversed": [
+        {
+          "cid": "ctx0001",
+          "context": {
+            "cid": "ctx0001",
+            "theme": 20,
+            "domain": "retail receiving system",
+            "positive": {
+              "source": "conversion_factor",
+              "relation": "normalization reference",
+              "target": "rate",
+              "scope": "tenant_6397 retail receiving system",
+              "condition_key": "review status",
+              "condition_value": "approved",
+              "state": "confirmed"
+            },
+            "different_relation": "reconciliation basis",
+            "different_scope": "tenant_8661 retail receiving system",
+            "different_condition": "rejected",
+            "query_style": 1
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "reverse",
+            "scores": {
+              "left_query_left_card": 0.851202130317688,
+              "left_query_right_card": 0.8531389236450195,
+              "right_query_left_card": 0.8431268334388733,
+              "right_query_right_card": 0.8598296642303467
+            },
+            "margins": {
+              "left_query": -0.001936793327331543,
+              "right_query": 0.01670283079147339
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "NOT_APPLICABLE",
+              "right_query_left_card": "NOT_APPLICABLE",
+              "right_query_right_card": "CONFIRMED"
+            }
+          }
+        },
+        {
+          "cid": "ctx0002",
+          "context": {
+            "cid": "ctx0002",
+            "theme": 17,
+            "domain": "retail operating record",
+            "positive": {
+              "source": "revenue",
+              "relation": "reconciliation basis",
+              "target": "cash_receipt",
+              "scope": "tenant_2669 retail operating record",
+              "condition_key": "review status",
+              "condition_value": "approved",
+              "state": "confirmed"
+            },
+            "different_relation": "comparison reference",
+            "different_scope": "tenant_3038 retail operating record",
+            "different_condition": "rejected",
+            "query_style": 2
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "reverse",
+            "scores": {
+              "left_query_left_card": 0.7238821983337402,
+              "left_query_right_card": 0.7674620747566223,
+              "right_query_left_card": 0.705166220664978,
+              "right_query_right_card": 0.7564896941184998
+            },
+            "margins": {
+              "left_query": -0.04357987642288208,
+              "right_query": 0.05132347345352173
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "NOT_APPLICABLE",
+              "right_query_left_card": "NOT_APPLICABLE",
+              "right_query_right_card": "CONFIRMED"
+            }
+          }
+        },
+        {
+          "cid": "ctx0005",
+          "context": {
+            "cid": "ctx0005",
+            "theme": 7,
+            "domain": "facilities handoff tracker",
+            "positive": {
+              "source": "tax",
+              "relation": "normalization reference",
+              "target": "fee",
+              "scope": "tenant_4243 facilities handoff tracker",
+              "condition_key": "delivery status",
+              "condition_value": "returned",
+              "state": "confirmed"
+            },
+            "different_relation": "comparison reference",
+            "different_scope": "tenant_6798 facilities handoff tracker",
+            "different_condition": "received",
+            "query_style": 2
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "reverse",
+            "scores": {
+              "left_query_left_card": 0.8399407863616943,
+              "left_query_right_card": 0.8583390116691589,
+              "right_query_left_card": 0.8210549354553223,
+              "right_query_right_card": 0.8417983055114746
+            },
+            "margins": {
+              "left_query": -0.0183982253074646,
+              "right_query": 0.020743370056152344
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "NOT_APPLICABLE",
+              "right_query_left_card": "NOT_APPLICABLE",
+              "right_query_right_card": "CONFIRMED"
+            }
+          }
+        }
+      ]
+    },
+    "relation_type": {
+      "left_query": {
+        "n": 720,
+        "mean": 0.06445003706547948,
+        "median": 0.06140565872192383,
+        "p05": 0.018620312213897705,
+        "p95": 0.11530864238739014,
+        "strict_preference": 712,
+        "numeric_tie_eps_1e-6": 0,
+        "reversal": 8,
+        "near_tie_abs_le_0_005": 6
+      },
+      "inverse_query": {
+        "n": 720,
+        "mean": 0.06308599089582761,
+        "median": 0.06374254822731018,
+        "p05": 0.01253598928451538,
+        "p95": 0.11399823427200317,
+        "strict_preference": 707,
+        "numeric_tie_eps_1e-6": 0,
+        "reversal": 13,
+        "near_tie_abs_le_0_005": 16
+      },
+      "both_preferred": 699,
+      "same_top_card_under_inverse_query": 21,
+      "both_reversed": 0,
+      "exact_checks_both_queries": 1440,
+      "sample_reversed": [
+        {
+          "cid": "ctx0002",
+          "context": {
+            "cid": "ctx0002",
+            "theme": 17,
+            "domain": "retail operating record",
+            "positive": {
+              "source": "revenue",
+              "relation": "reconciliation basis",
+              "target": "cash_receipt",
+              "scope": "tenant_2669 retail operating record",
+              "condition_key": "review status",
+              "condition_value": "approved",
+              "state": "confirmed"
+            },
+            "different_relation": "comparison reference",
+            "different_scope": "tenant_3038 retail operating record",
+            "different_condition": "rejected",
+            "query_style": 2
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "type",
+            "scores": {
+              "left_query_left_card": 0.7238821983337402,
+              "left_query_right_card": 0.7372419834136963,
+              "right_query_left_card": 0.7031393051147461,
+              "right_query_right_card": 0.7698906660079956
+            },
+            "margins": {
+              "left_query": -0.013359785079956055,
+              "right_query": 0.06675136089324951
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "NOT_APPLICABLE",
+              "right_query_left_card": "NOT_APPLICABLE",
+              "right_query_right_card": "CONFIRMED"
+            }
+          }
+        },
+        {
+          "cid": "ctx0024",
+          "context": {
+            "cid": "ctx0024",
+            "theme": 7,
+            "domain": "utility processing queue",
+            "positive": {
+              "source": "fee",
+              "relation": "reconciliation basis",
+              "target": "tax",
+              "scope": "tenant_9413 utility processing queue",
+              "condition_key": "payment status",
+              "condition_value": "unpaid",
+              "state": "confirmed"
+            },
+            "different_relation": "comparison reference",
+            "different_scope": "tenant_7692 utility processing queue",
+            "different_condition": "paid",
+            "query_style": 1
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "type",
+            "scores": {
+              "left_query_left_card": 0.7990784645080566,
+              "left_query_right_card": 0.8017705678939819,
+              "right_query_left_card": 0.787186861038208,
+              "right_query_right_card": 0.8485018014907837
+            },
+            "margins": {
+              "left_query": -0.002692103385925293,
+              "right_query": 0.061314940452575684
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "NOT_APPLICABLE",
+              "right_query_left_card": "NOT_APPLICABLE",
+              "right_query_right_card": "CONFIRMED"
+            }
+          }
+        },
+        {
+          "cid": "ctx0077",
+          "context": {
+            "cid": "ctx0077",
+            "theme": 4,
+            "domain": "insurance handoff tracker",
+            "positive": {
+              "source": "weight",
+              "relation": "reconciliation basis",
+              "target": "load",
+              "scope": "tenant_1210 insurance handoff tracker",
+              "condition_key": "tax status",
+              "condition_value": "exempt",
+              "state": "confirmed"
+            },
+            "different_relation": "comparison reference",
+            "different_scope": "tenant_3741 insurance handoff tracker",
+            "different_condition": "taxable",
+            "query_style": 1
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "type",
+            "scores": {
+              "left_query_left_card": 0.8159928917884827,
+              "left_query_right_card": 0.8179770708084106,
+              "right_query_left_card": 0.7890958189964294,
+              "right_query_right_card": 0.8512750864028931
+            },
+            "margins": {
+              "left_query": -0.0019841790199279785,
+              "right_query": 0.06217926740646362
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "NOT_APPLICABLE",
+              "right_query_left_card": "NOT_APPLICABLE",
+              "right_query_right_card": "CONFIRMED"
+            }
+          }
+        }
+      ]
+    },
+    "confirmed_vs_denied": {
+      "left_query": {
+        "n": 720,
+        "mean": 0.0748186288608445,
+        "median": 0.07343420386314392,
+        "p05": 0.02263462543487549,
+        "p95": 0.13687539100646973,
+        "strict_preference": 715,
+        "numeric_tie_eps_1e-6": 0,
+        "reversal": 5,
+        "near_tie_abs_le_0_005": 6
+      },
+      "inverse_query": {
+        "n": 720,
+        "mean": 0.044143012828297086,
+        "median": 0.042104363441467285,
+        "p05": 0.0019606947898864746,
+        "p95": 0.09703260660171509,
+        "strict_preference": 693,
+        "numeric_tie_eps_1e-6": 0,
+        "reversal": 27,
+        "near_tie_abs_le_0_005": 35
+      },
+      "both_preferred": 688,
+      "same_top_card_under_inverse_query": 32,
+      "both_reversed": 0,
+      "exact_checks_both_queries": 1440,
+      "sample_reversed": [
+        {
+          "cid": "ctx0143",
+          "context": {
+            "cid": "ctx0143",
+            "theme": 5,
+            "domain": "agriculture source document",
+            "positive": {
+              "source": "price",
+              "relation": "normalization reference",
+              "target": "paid",
+              "scope": "tenant_6924 agriculture source document",
+              "condition_key": "review status",
+              "condition_value": "rejected",
+              "state": "confirmed"
+            },
+            "different_relation": "calculation input",
+            "different_scope": "tenant_1155 agriculture source document",
+            "different_condition": "approved",
+            "query_style": 2
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "denied",
+            "scores": {
+              "left_query_left_card": 0.8404594659805298,
+              "left_query_right_card": 0.8457525968551636,
+              "right_query_left_card": 0.8181384801864624,
+              "right_query_right_card": 0.8706778287887573
+            },
+            "margins": {
+              "left_query": -0.005293130874633789,
+              "right_query": 0.05253934860229492
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "DENIED",
+              "right_query_left_card": "CONFIRMED",
+              "right_query_right_card": "DENIED"
+            }
+          }
+        },
+        {
+          "cid": "ctx0159",
+          "context": {
+            "cid": "ctx0159",
+            "theme": 3,
+            "domain": "education exception review",
+            "positive": {
+              "source": "pack_count",
+              "relation": "calculation input",
+              "target": "quantity",
+              "scope": "tenant_6761 education exception review",
+              "condition_key": "tax status",
+              "condition_value": "exempt",
+              "state": "confirmed"
+            },
+            "different_relation": "reconciliation basis",
+            "different_scope": "tenant_4388 education exception review",
+            "different_condition": "taxable",
+            "query_style": 0
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "denied",
+            "scores": {
+              "left_query_left_card": 0.8065194487571716,
+              "left_query_right_card": 0.8088779449462891,
+              "right_query_left_card": 0.7894868850708008,
+              "right_query_right_card": 0.8290860652923584
+            },
+            "margins": {
+              "left_query": -0.0023584961891174316,
+              "right_query": 0.03959918022155762
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "DENIED",
+              "right_query_left_card": "CONFIRMED",
+              "right_query_right_card": "DENIED"
+            }
+          }
+        },
+        {
+          "cid": "ctx0382",
+          "context": {
+            "cid": "ctx0382",
+            "theme": 22,
+            "domain": "support receiving system",
+            "positive": {
+              "source": "status",
+              "relation": "reconciliation basis",
+              "target": "approval_code",
+              "scope": "tenant_3233 support receiving system",
+              "condition_key": "payment status",
+              "condition_value": "unpaid",
+              "state": "confirmed"
+            },
+            "different_relation": "calculation input",
+            "different_scope": "tenant_5645 support receiving system",
+            "different_condition": "paid",
+            "query_style": 2
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "denied",
+            "scores": {
+              "left_query_left_card": 0.8365628719329834,
+              "left_query_right_card": 0.8441153168678284,
+              "right_query_left_card": 0.796861469745636,
+              "right_query_right_card": 0.8579514622688293
+            },
+            "margins": {
+              "left_query": -0.007552444934844971,
+              "right_query": 0.06108999252319336
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "DENIED",
+              "right_query_left_card": "CONFIRMED",
+              "right_query_right_card": "DENIED"
+            }
+          }
+        }
+      ]
+    },
+    "confirmed_vs_unknown": {
+      "left_query": {
+        "n": 720,
+        "mean": 0.02523577329185274,
+        "median": 0.025047779083251953,
+        "p05": -0.003747403621673584,
+        "p95": 0.05674755573272705,
+        "strict_preference": 664,
+        "numeric_tie_eps_1e-6": 0,
+        "reversal": 56,
+        "near_tie_abs_le_0_005": 69
+      },
+      "inverse_query": {
+        "n": 720,
+        "mean": 0.0018438152141041226,
+        "median": 0.0010363757610321045,
+        "p05": -0.02949279546737671,
+        "p95": 0.03487730026245117,
+        "strict_preference": 371,
+        "numeric_tie_eps_1e-6": 0,
+        "reversal": 349,
+        "near_tie_abs_le_0_005": 131
+      },
+      "both_preferred": 315,
+      "same_top_card_under_inverse_query": 405,
+      "both_reversed": 0,
+      "exact_checks_both_queries": 1440,
+      "sample_reversed": [
+        {
+          "cid": "ctx0002",
+          "context": {
+            "cid": "ctx0002",
+            "theme": 17,
+            "domain": "retail operating record",
+            "positive": {
+              "source": "revenue",
+              "relation": "reconciliation basis",
+              "target": "cash_receipt",
+              "scope": "tenant_2669 retail operating record",
+              "condition_key": "review status",
+              "condition_value": "approved",
+              "state": "confirmed"
+            },
+            "different_relation": "comparison reference",
+            "different_scope": "tenant_3038 retail operating record",
+            "different_condition": "rejected",
+            "query_style": 2
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "unknown",
+            "scores": {
+              "left_query_left_card": 0.7238821983337402,
+              "left_query_right_card": 0.7298368811607361,
+              "right_query_left_card": 0.709918737411499,
+              "right_query_right_card": 0.7391995191574097
+            },
+            "margins": {
+              "left_query": -0.00595468282699585,
+              "right_query": 0.029280781745910645
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "UNKNOWN",
+              "right_query_left_card": "CONFIRMED",
+              "right_query_right_card": "UNKNOWN"
+            }
+          }
+        },
+        {
+          "cid": "ctx0033",
+          "context": {
+            "cid": "ctx0033",
+            "theme": 17,
+            "domain": "insurance regional ledger",
+            "positive": {
+              "source": "revenue",
+              "relation": "comparison reference",
+              "target": "cash_receipt",
+              "scope": "tenant_1442 insurance regional ledger",
+              "condition_key": "contract state",
+              "condition_value": "open",
+              "state": "confirmed"
+            },
+            "different_relation": "calculation input",
+            "different_scope": "tenant_6402 insurance regional ledger",
+            "different_condition": "closed",
+            "query_style": 2
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "unknown",
+            "scores": {
+              "left_query_left_card": 0.7963751554489136,
+              "left_query_right_card": 0.7997641563415527,
+              "right_query_left_card": 0.7926249504089355,
+              "right_query_right_card": 0.8183615207672119
+            },
+            "margins": {
+              "left_query": -0.00338900089263916,
+              "right_query": 0.025736570358276367
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "UNKNOWN",
+              "right_query_left_card": "CONFIRMED",
+              "right_query_right_card": "UNKNOWN"
+            }
+          }
+        },
+        {
+          "cid": "ctx0067",
+          "context": {
+            "cid": "ctx0067",
+            "theme": 10,
+            "domain": "facilities customer portal",
+            "positive": {
+              "source": "customer",
+              "relation": "comparison reference",
+              "target": "account_ref",
+              "scope": "tenant_8093 facilities customer portal",
+              "condition_key": "review status",
+              "condition_value": "rejected",
+              "state": "confirmed"
+            },
+            "different_relation": "calculation input",
+            "different_scope": "tenant_7083 facilities customer portal",
+            "different_condition": "approved",
+            "query_style": 0
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "unknown",
+            "scores": {
+              "left_query_left_card": 0.8199335336685181,
+              "left_query_right_card": 0.8275308012962341,
+              "right_query_left_card": 0.7936702370643616,
+              "right_query_right_card": 0.8387150764465332
+            },
+            "margins": {
+              "left_query": -0.0075972676277160645,
+              "right_query": 0.04504483938217163
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "UNKNOWN",
+              "right_query_left_card": "CONFIRMED",
+              "right_query_right_card": "UNKNOWN"
+            }
+          }
+        }
+      ]
+    },
+    "denied_vs_unknown": {
+      "left_query": {
+        "n": 720,
+        "mean": 0.04992782026529312,
+        "median": 0.0463794469833374,
+        "p05": 0.009272217750549316,
+        "p95": 0.1022636890411377,
+        "strict_preference": 706,
+        "numeric_tie_eps_1e-6": 0,
+        "reversal": 14,
+        "near_tie_abs_le_0_005": 15
+      },
+      "inverse_query": {
+        "n": 720,
+        "mean": 0.05759412729077869,
+        "median": 0.054855555295944214,
+        "p05": 0.004388272762298584,
+        "p95": 0.12014150619506836,
+        "strict_preference": 695,
+        "numeric_tie_eps_1e-6": 0,
+        "reversal": 25,
+        "near_tie_abs_le_0_005": 26
+      },
+      "both_preferred": 681,
+      "same_top_card_under_inverse_query": 39,
+      "both_reversed": 0,
+      "exact_checks_both_queries": 1440,
+      "sample_reversed": [
+        {
+          "cid": "ctx0051",
+          "context": {
+            "cid": "ctx0051",
+            "theme": 3,
+            "domain": "support handoff tracker",
+            "positive": {
+              "source": "quantity",
+              "relation": "comparison reference",
+              "target": "pack_count",
+              "scope": "tenant_4752 support handoff tracker",
+              "condition_key": "document status",
+              "condition_value": "cancelled",
+              "state": "confirmed"
+            },
+            "different_relation": "calculation input",
+            "different_scope": "tenant_4382 support handoff tracker",
+            "different_condition": "active",
+            "query_style": 0
+          },
+          "evidence": {
+            "left": "denied",
+            "right": "unknown",
+            "scores": {
+              "left_query_left_card": 0.8079723119735718,
+              "left_query_right_card": 0.8215934038162231,
+              "right_query_left_card": 0.7573983669281006,
+              "right_query_right_card": 0.8515715599060059
+            },
+            "margins": {
+              "left_query": -0.013621091842651367,
+              "right_query": 0.09417319297790527
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "DENIED",
+              "left_query_right_card": "UNKNOWN",
+              "right_query_left_card": "DENIED",
+              "right_query_right_card": "UNKNOWN"
+            }
+          }
+        },
+        {
+          "cid": "ctx0213",
+          "context": {
+            "cid": "ctx0213",
+            "theme": 17,
+            "domain": "finance regional ledger",
+            "positive": {
+              "source": "revenue",
+              "relation": "reconciliation basis",
+              "target": "cash_receipt",
+              "scope": "tenant_3816 finance regional ledger",
+              "condition_key": "period",
+              "condition_value": "prior",
+              "state": "confirmed"
+            },
+            "different_relation": "calculation input",
+            "different_scope": "tenant_9158 finance regional ledger",
+            "different_condition": "current",
+            "query_style": 1
+          },
+          "evidence": {
+            "left": "denied",
+            "right": "unknown",
+            "scores": {
+              "left_query_left_card": 0.7740972638130188,
+              "left_query_right_card": 0.7891674041748047,
+              "right_query_left_card": 0.7039057612419128,
+              "right_query_right_card": 0.8036602735519409
+            },
+            "margins": {
+              "left_query": -0.015070140361785889,
+              "right_query": 0.09975451231002808
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "DENIED",
+              "left_query_right_card": "UNKNOWN",
+              "right_query_left_card": "DENIED",
+              "right_query_right_card": "UNKNOWN"
+            }
+          }
+        },
+        {
+          "cid": "ctx0227",
+          "context": {
+            "cid": "ctx0227",
+            "theme": 7,
+            "domain": "insurance settlement system",
+            "positive": {
+              "source": "tax",
+              "relation": "reconciliation basis",
+              "target": "fee",
+              "scope": "tenant_1754 insurance settlement system",
+              "condition_key": "payment status",
+              "condition_value": "unpaid",
+              "state": "confirmed"
+            },
+            "different_relation": "normalization reference",
+            "different_scope": "tenant_1518 insurance settlement system",
+            "different_condition": "paid",
+            "query_style": 0
+          },
+          "evidence": {
+            "left": "denied",
+            "right": "unknown",
+            "scores": {
+              "left_query_left_card": 0.7418990731239319,
+              "left_query_right_card": 0.7419453859329224,
+              "right_query_left_card": 0.7360461950302124,
+              "right_query_right_card": 0.7828094959259033
+            },
+            "margins": {
+              "left_query": -4.6312808990478516e-05,
+              "right_query": 0.04676330089569092
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "DENIED",
+              "left_query_right_card": "UNKNOWN",
+              "right_query_left_card": "DENIED",
+              "right_query_right_card": "UNKNOWN"
+            }
+          }
+        }
+      ]
+    },
+    "scope": {
+      "left_query": {
+        "n": 720,
+        "mean": 0.014772819313738082,
+        "median": 0.013325929641723633,
+        "p05": -0.011196672916412354,
+        "p95": 0.04762077331542969,
+        "strict_preference": 580,
+        "numeric_tie_eps_1e-6": 0,
+        "reversal": 140,
+        "near_tie_abs_le_0_005": 130
+      },
+      "inverse_query": {
+        "n": 720,
+        "mean": 0.013084615104728275,
+        "median": 0.011802881956100464,
+        "p05": -0.012744903564453125,
+        "p95": 0.04251796007156372,
+        "strict_preference": 561,
+        "numeric_tie_eps_1e-6": 0,
+        "reversal": 159,
+        "near_tie_abs_le_0_005": 140
+      },
+      "both_preferred": 421,
+      "same_top_card_under_inverse_query": 299,
+      "both_reversed": 0,
+      "exact_checks_both_queries": 1440,
+      "sample_reversed": [
+        {
+          "cid": "ctx0002",
+          "context": {
+            "cid": "ctx0002",
+            "theme": 17,
+            "domain": "retail operating record",
+            "positive": {
+              "source": "revenue",
+              "relation": "reconciliation basis",
+              "target": "cash_receipt",
+              "scope": "tenant_2669 retail operating record",
+              "condition_key": "review status",
+              "condition_value": "approved",
+              "state": "confirmed"
+            },
+            "different_relation": "comparison reference",
+            "different_scope": "tenant_3038 retail operating record",
+            "different_condition": "rejected",
+            "query_style": 2
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "scope",
+            "scores": {
+              "left_query_left_card": 0.7238821983337402,
+              "left_query_right_card": 0.7296112179756165,
+              "right_query_left_card": 0.7051955461502075,
+              "right_query_right_card": 0.7438405156135559
+            },
+            "margins": {
+              "left_query": -0.005729019641876221,
+              "right_query": 0.03864496946334839
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "NOT_APPLICABLE",
+              "right_query_left_card": "NOT_APPLICABLE",
+              "right_query_right_card": "CONFIRMED"
+            }
+          }
+        },
+        {
+          "cid": "ctx0019",
+          "context": {
+            "cid": "ctx0019",
+            "theme": 22,
+            "domain": "agriculture audit register",
+            "positive": {
+              "source": "status",
+              "relation": "normalization reference",
+              "target": "approval_code",
+              "scope": "tenant_2157 agriculture audit register",
+              "condition_key": "tax status",
+              "condition_value": "taxable",
+              "state": "confirmed"
+            },
+            "different_relation": "comparison reference",
+            "different_scope": "tenant_8776 agriculture audit register",
+            "different_condition": "exempt",
+            "query_style": 2
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "scope",
+            "scores": {
+              "left_query_left_card": 0.8715692758560181,
+              "left_query_right_card": 0.8736006021499634,
+              "right_query_left_card": 0.8676630258560181,
+              "right_query_right_card": 0.8699759244918823
+            },
+            "margins": {
+              "left_query": -0.0020313262939453125,
+              "right_query": 0.002312898635864258
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "NOT_APPLICABLE",
+              "right_query_left_card": "NOT_APPLICABLE",
+              "right_query_right_card": "CONFIRMED"
+            }
+          }
+        },
+        {
+          "cid": "ctx0022",
+          "context": {
+            "cid": "ctx0022",
+            "theme": 4,
+            "domain": "warehouse exception review",
+            "positive": {
+              "source": "load",
+              "relation": "normalization reference",
+              "target": "weight",
+              "scope": "tenant_9176 warehouse exception review",
+              "condition_key": "contract state",
+              "condition_value": "open",
+              "state": "confirmed"
+            },
+            "different_relation": "reconciliation basis",
+            "different_scope": "tenant_3501 warehouse exception review",
+            "different_condition": "closed",
+            "query_style": 1
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "scope",
+            "scores": {
+              "left_query_left_card": 0.8542340993881226,
+              "left_query_right_card": 0.8609020709991455,
+              "right_query_left_card": 0.8222026824951172,
+              "right_query_right_card": 0.8417702913284302
+            },
+            "margins": {
+              "left_query": -0.006667971611022949,
+              "right_query": 0.01956760883331299
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "NOT_APPLICABLE",
+              "right_query_left_card": "NOT_APPLICABLE",
+              "right_query_right_card": "CONFIRMED"
+            }
+          }
+        }
+      ]
+    },
+    "condition": {
+      "left_query": {
+        "n": 720,
+        "mean": 0.022282870693339243,
+        "median": 0.021643459796905518,
+        "p05": -0.005796492099761963,
+        "p95": 0.05661839246749878,
+        "strict_preference": 637,
+        "numeric_tie_eps_1e-6": 0,
+        "reversal": 83,
+        "near_tie_abs_le_0_005": 91
+      },
+      "inverse_query": {
+        "n": 720,
+        "mean": 0.021607159740395017,
+        "median": 0.020475149154663086,
+        "p05": -0.007513821125030518,
+        "p95": 0.05287766456604004,
+        "strict_preference": 631,
+        "numeric_tie_eps_1e-6": 0,
+        "reversal": 89,
+        "near_tie_abs_le_0_005": 110
+      },
+      "both_preferred": 548,
+      "same_top_card_under_inverse_query": 172,
+      "both_reversed": 0,
+      "exact_checks_both_queries": 1440,
+      "sample_reversed": [
+        {
+          "cid": "ctx0002",
+          "context": {
+            "cid": "ctx0002",
+            "theme": 17,
+            "domain": "retail operating record",
+            "positive": {
+              "source": "revenue",
+              "relation": "reconciliation basis",
+              "target": "cash_receipt",
+              "scope": "tenant_2669 retail operating record",
+              "condition_key": "review status",
+              "condition_value": "approved",
+              "state": "confirmed"
+            },
+            "different_relation": "comparison reference",
+            "different_scope": "tenant_3038 retail operating record",
+            "different_condition": "rejected",
+            "query_style": 2
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "condition",
+            "scores": {
+              "left_query_left_card": 0.7238821983337402,
+              "left_query_right_card": 0.7633078098297119,
+              "right_query_left_card": 0.7043474316596985,
+              "right_query_right_card": 0.782416820526123
+            },
+            "margins": {
+              "left_query": -0.03942561149597168,
+              "right_query": 0.07806938886642456
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "NOT_APPLICABLE",
+              "right_query_left_card": "NOT_APPLICABLE",
+              "right_query_right_card": "CONFIRMED"
+            }
+          }
+        },
+        {
+          "cid": "ctx0013",
+          "context": {
+            "cid": "ctx0013",
+            "theme": 20,
+            "domain": "procurement monthly reconciliation",
+            "positive": {
+              "source": "conversion_factor",
+              "relation": "calculation input",
+              "target": "rate",
+              "scope": "tenant_5703 procurement monthly reconciliation",
+              "condition_key": "delivery status",
+              "condition_value": "returned",
+              "state": "confirmed"
+            },
+            "different_relation": "normalization reference",
+            "different_scope": "tenant_2820 procurement monthly reconciliation",
+            "different_condition": "received",
+            "query_style": 0
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "condition",
+            "scores": {
+              "left_query_left_card": 0.7927374839782715,
+              "left_query_right_card": 0.7972082495689392,
+              "right_query_left_card": 0.7895721793174744,
+              "right_query_right_card": 0.8007713556289673
+            },
+            "margins": {
+              "left_query": -0.004470765590667725,
+              "right_query": 0.01119917631149292
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "NOT_APPLICABLE",
+              "right_query_left_card": "NOT_APPLICABLE",
+              "right_query_right_card": "CONFIRMED"
+            }
+          }
+        },
+        {
+          "cid": "ctx0022",
+          "context": {
+            "cid": "ctx0022",
+            "theme": 4,
+            "domain": "warehouse exception review",
+            "positive": {
+              "source": "load",
+              "relation": "normalization reference",
+              "target": "weight",
+              "scope": "tenant_9176 warehouse exception review",
+              "condition_key": "contract state",
+              "condition_value": "open",
+              "state": "confirmed"
+            },
+            "different_relation": "reconciliation basis",
+            "different_scope": "tenant_3501 warehouse exception review",
+            "different_condition": "closed",
+            "query_style": 1
+          },
+          "evidence": {
+            "left": "confirmed",
+            "right": "condition",
+            "scores": {
+              "left_query_left_card": 0.8542340993881226,
+              "left_query_right_card": 0.8612215518951416,
+              "right_query_left_card": 0.8216160535812378,
+              "right_query_right_card": 0.8659928441047668
+            },
+            "margins": {
+              "left_query": -0.006987452507019043,
+              "right_query": 0.04437679052352905
+            },
+            "preference": {
+              "left_query": "reversal",
+              "right_query": "preferred"
+            },
+            "actual": {
+              "left_query_left_card": "CONFIRMED",
+              "left_query_right_card": "NOT_APPLICABLE",
+              "right_query_left_card": "NOT_APPLICABLE",
+              "right_query_right_card": "CONFIRMED"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "net_amount_probe": {
+    "context": {
+      "cid": "literal_net_amount",
+      "theme": -1,
+      "domain": "finance ledger",
+      "positive": {
+        "source": "net",
+        "relation": "reconciliation basis",
+        "target": "amount",
+        "scope": "tenant_1234 finance ledger",
+        "condition_key": "document status",
+        "condition_value": "active",
+        "state": "confirmed"
+      },
+      "different_relation": "comparison reference",
+      "different_scope": "tenant_5678 finance ledger",
+      "different_condition": "cancelled",
+      "query_style": 0
+    },
+    "cards": {
+      "confirmed": "Source: net. Relation: reconciliation basis. Target: amount. Scope: tenant_1234 finance ledger. Condition: document status=active. State: confirmed.",
+      "reverse": "Source: amount. Relation: reconciliation basis. Target: net. Scope: tenant_1234 finance ledger. Condition: document status=active. State: confirmed.",
+      "type": "Source: net. Relation: comparison reference. Target: amount. Scope: tenant_1234 finance ledger. Condition: document status=active. State: confirmed.",
+      "denied": "Source: net. Relation: reconciliation basis. Target: amount. Scope: tenant_1234 finance ledger. Condition: document status=active. State: denied.",
+      "unknown": "Source: net. Relation: reconciliation basis. Target: amount. Scope: tenant_1234 finance ledger. Condition: document status=active. State: unknown.",
+      "scope": "Source: net. Relation: reconciliation basis. Target: amount. Scope: tenant_5678 finance ledger. Condition: document status=active. State: confirmed.",
+      "condition": "Source: net. Relation: reconciliation basis. Target: amount. Scope: tenant_1234 finance ledger. Condition: document status=cancelled. State: confirmed."
+    },
+    "queries": {
+      "confirmed": "Find the confirmed reconciliation basis from net to amount within tenant_1234 finance ledger when document status is active.",
+      "reverse": "Find the confirmed reconciliation basis from amount to net within tenant_1234 finance ledger when document status is active.",
+      "type": "Find the confirmed comparison reference from net to amount within tenant_1234 finance ledger when document status is active.",
+      "denied": "Find the denied reconciliation basis from net to amount within tenant_1234 finance ledger when document status is active.",
+      "unknown": "Find the unknown reconciliation basis from net to amount within tenant_1234 finance ledger when document status is active.",
+      "scope": "Find the confirmed reconciliation basis from net to amount within tenant_5678 finance ledger when document status is active.",
+      "condition": "Find the confirmed reconciliation basis from net to amount within tenant_1234 finance ledger when document status is cancelled."
+    },
+    "pairs": {
+      "direction": {
+        "left": "confirmed",
+        "right": "reverse",
+        "scores": {
+          "left_query_left_card": 0.7904630899429321,
+          "left_query_right_card": 0.7702537178993225,
+          "right_query_left_card": 0.7672486901283264,
+          "right_query_right_card": 0.7447704672813416
+        },
+        "margins": {
+          "left_query": 0.02020937204360962,
+          "right_query": -0.022478222846984863
+        },
+        "preference": {
+          "left_query": "preferred",
+          "right_query": "reversal"
+        },
+        "actual": {
+          "left_query_left_card": "CONFIRMED",
+          "left_query_right_card": "NOT_APPLICABLE",
+          "right_query_left_card": "NOT_APPLICABLE",
+          "right_query_right_card": "CONFIRMED"
+        }
+      },
+      "relation_type": {
+        "left": "confirmed",
+        "right": "type",
+        "scores": {
+          "left_query_left_card": 0.7904630899429321,
+          "left_query_right_card": 0.6872199773788452,
+          "right_query_left_card": 0.7263928651809692,
+          "right_query_right_card": 0.7792065143585205
+        },
+        "margins": {
+          "left_query": 0.10324311256408691,
+          "right_query": 0.05281364917755127
+        },
+        "preference": {
+          "left_query": "preferred",
+          "right_query": "preferred"
+        },
+        "actual": {
+          "left_query_left_card": "CONFIRMED",
+          "left_query_right_card": "NOT_APPLICABLE",
+          "right_query_left_card": "NOT_APPLICABLE",
+          "right_query_right_card": "CONFIRMED"
+        }
+      },
+      "confirmed_vs_denied": {
+        "left": "confirmed",
+        "right": "denied",
+        "scores": {
+          "left_query_left_card": 0.7904630899429321,
+          "left_query_right_card": 0.6584146618843079,
+          "right_query_left_card": 0.7519740462303162,
+          "right_query_right_card": 0.7847374677658081
+        },
+        "margins": {
+          "left_query": 0.13204842805862427,
+          "right_query": 0.03276342153549194
+        },
+        "preference": {
+          "left_query": "preferred",
+          "right_query": "preferred"
+        },
+        "actual": {
+          "left_query_left_card": "CONFIRMED",
+          "left_query_right_card": "DENIED",
+          "right_query_left_card": "CONFIRMED",
+          "right_query_right_card": "DENIED"
+        }
+      },
+      "confirmed_vs_unknown": {
+        "left": "confirmed",
+        "right": "unknown",
+        "scores": {
+          "left_query_left_card": 0.7904630899429321,
+          "left_query_right_card": 0.7629319429397583,
+          "right_query_left_card": 0.7619850635528564,
+          "right_query_right_card": 0.788861870765686
+        },
+        "margins": {
+          "left_query": 0.027531147003173828,
+          "right_query": 0.02687680721282959
+        },
+        "preference": {
+          "left_query": "preferred",
+          "right_query": "preferred"
+        },
+        "actual": {
+          "left_query_left_card": "CONFIRMED",
+          "left_query_right_card": "UNKNOWN",
+          "right_query_left_card": "CONFIRMED",
+          "right_query_right_card": "UNKNOWN"
+        }
+      },
+      "denied_vs_unknown": {
+        "left": "denied",
+        "right": "unknown",
+        "scores": {
+          "left_query_left_card": 0.7847374677658081,
+          "left_query_right_card": 0.7573891878128052,
+          "right_query_left_card": 0.6646596193313599,
+          "right_query_right_card": 0.788861870765686
+        },
+        "margins": {
+          "left_query": 0.02734827995300293,
+          "right_query": 0.12420225143432617
+        },
+        "preference": {
+          "left_query": "preferred",
+          "right_query": "preferred"
+        },
+        "actual": {
+          "left_query_left_card": "DENIED",
+          "left_query_right_card": "UNKNOWN",
+          "right_query_left_card": "DENIED",
+          "right_query_right_card": "UNKNOWN"
+        }
+      },
+      "scope": {
+        "left": "confirmed",
+        "right": "scope",
+        "scores": {
+          "left_query_left_card": 0.7904630899429321,
+          "left_query_right_card": 0.7471143007278442,
+          "right_query_left_card": 0.7709231972694397,
+          "right_query_right_card": 0.7652602791786194
+        },
+        "margins": {
+          "left_query": 0.04334878921508789,
+          "right_query": -0.0056629180908203125
+        },
+        "preference": {
+          "left_query": "preferred",
+          "right_query": "reversal"
+        },
+        "actual": {
+          "left_query_left_card": "CONFIRMED",
+          "left_query_right_card": "NOT_APPLICABLE",
+          "right_query_left_card": "NOT_APPLICABLE",
+          "right_query_right_card": "CONFIRMED"
+        }
+      },
+      "condition": {
+        "left": "confirmed",
+        "right": "condition",
+        "scores": {
+          "left_query_left_card": 0.7904630899429321,
+          "left_query_right_card": 0.7338951826095581,
+          "right_query_left_card": 0.7558335065841675,
+          "right_query_right_card": 0.7876217365264893
+        },
+        "margins": {
+          "left_query": 0.05656790733337402,
+          "right_query": 0.03178822994232178
+        },
+        "preference": {
+          "left_query": "preferred",
+          "right_query": "preferred"
+        },
+        "actual": {
+          "left_query_left_card": "CONFIRMED",
+          "left_query_right_card": "NOT_APPLICABLE",
+          "right_query_left_card": "NOT_APPLICABLE",
+          "right_query_right_card": "CONFIRMED"
+        }
+      }
+    }
+  },
+  "dense": {
+    "model_files_bytes": 23684031,
+    "unique_input_strings": 10094,
+    "max_tokens_no_truncation": 45,
+    "load_ms": 210.9623000724241,
+    "encode_ms": 20399.322999990545,
+    "cached_pair_scoring_ms": 84.7959000384435,
+    "vector_payload_bytes": 15504384,
+    "peak_rss_bytes": 258179072
+  },
+  "exact_controls": {
+    "state_and_applicability_checks": 20160,
+    "all_pass": true,
+    "note": "A simple exact predicate checks all named types/slots and separate states; no new Tool core or graph implementation."
+  },
+  "files": {
+    "dataset.jsonl": "b5c3e56cfeed8061deb17cdc268f99e3efeddb50db410240102c2d10c9c9e6fc",
+    "pair_scores.jsonl": "051ce28c24af5815b014feef5d7a4dd68b85c157adbfd72e63f6b775e89f6b3f"
+  },
+  "limitations": [
+    "synthetic controlled field facts, known explicit input slots and scope; actual pretrained model inference",
+    "all 7 contrast dimensions and inversions run on same 720 contexts; not 5,040 independent contexts",
+    "template families recur, so not a representative enterprise schema benchmark",
+    "card order and query wording fixed, no LLM generation, specialized relation extractor, reranker, or SQL execution",
+    "cosine similarity not a calibrated truth probability; these measures compare local minimal contrasts only",
+    "cached cosine scoring excludes online inference, policy publication and human review"
+  ]
+}

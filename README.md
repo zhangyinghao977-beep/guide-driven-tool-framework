@@ -8,9 +8,9 @@
 python3 -m unittest discover -s prototype -p "test_*.py"
 ```
 
-**205/205 tests passed** (5.355 s in a local UTF-8 run; timing varies) · **188 relative Markdown links, 0 missing paths** · **Python standard library only** (core; optional benchmarks add dependencies).
+**205/205 tests passed** (4.088 s in a local UTF-8 run; timing varies) · **232 relative Markdown links, 0 missing paths** · **Python standard library only** (core; optional benchmarks add dependencies).
 
-[Architecture and request lifecycle](docs/ARCHITECTURE_LAYERS.md) · [Architecture tour / 中文大资料片](docs/ARCHITECTURE_TOUR.zh.md) · [Flagship showcase / 旗舰资料片](docs/FLAGSHIP_SHOWCASE.zh.md) · [Reproducible evidence](benchmarks/EVIDENCE.md)
+[Architecture and request lifecycle](docs/ARCHITECTURE_LAYERS.md) · [Architecture tour / 中文大资料片](docs/ARCHITECTURE_TOUR.zh.md) · [Flagship showcase / 旗舰资料片](docs/FLAGSHIP_SHOWCASE.zh.md) · [Governed knowledge / 第三资料片](docs/EXPANSION_03_GOVERNED_KNOWLEDGE.zh.md) · [Bidirectional reconstruction / 第四资料片](docs/EXPANSION_04_BIDIRECTIONAL_KNOWLEDGE.zh.md) · [Two business expansions / 项目一与项目二](docs/BUSINESS_EXPANSIONS_20261230.md) · [Reproducible evidence](benchmarks/EVIDENCE.md)
 
 ![Client/server trust boundary and shared core, pluggable capabilities, business workflows](docs/architecture-overview.svg)
 

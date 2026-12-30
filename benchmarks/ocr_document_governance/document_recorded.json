@@ -1,0 +1,905 @@
+{
+  "record_type": "recorded synthetic 2026-12-30 run; five arms use the same 12000 inputs, not cumulative",
+  "postcheck": {
+    "external_evidence_replays": 800,
+    "confirmed_conflict": 800,
+    "new_business_routes": 0,
+    "token_boundary_probes": 4,
+    "ambiguous_controls": 800,
+    "anchor_controls": 1600,
+    "unknown_exact_overlap": 0,
+    "source_manifest_hash": "ea11fc9632d5e856b7d3d98613e2ac3411bea73daf6f8745d5a169716accc0d2",
+    "note": "same 800 case replays are not a new independent denominator; external evidence is a simulated source"
+  },
+  "runtime": {
+    "python": "3.13.9",
+    "os": "Windows",
+    "numpy": "2.1.3",
+    "scikit-learn": "1.6.1",
+    "tokenizers": "0.23.3",
+    "onnxruntime": "1.32.0",
+    "psutil": "5.9.0"
+  },
+  "strategies": {
+    "symbol": {
+      "strategy": "symbol",
+      "seed": 481519,
+      "scope_count": 240,
+      "counts": {
+        "catalogue": 2880,
+        "documents": 12000,
+        "unique_documents": 12000
+      },
+      "coverage": {
+        "cases_per_cohort": {
+          "exact_verified": 2800,
+          "unknown_wording_verified": 2800,
+          "unknown_wording_unverified": 1400,
+          "split_anchor": 800,
+          "prefix_anchor": 800,
+          "ambiguous_exact": 800,
+          "missing_field": 600,
+          "known_conflict": 600,
+          "scope_shift": 600,
+          "silent_wrong_kb": 800
+        },
+        "distinct_domain_intent_payload": {
+          "known_conflict": 540,
+          "unknown_wording_verified": 2482,
+          "exact_verified": 1821,
+          "ambiguous_exact": 788,
+          "unknown_wording_unverified": 1318,
+          "scope_shift": 538,
+          "split_anchor": 714,
+          "silent_wrong_kb": 789,
+          "prefix_anchor": 692,
+          "missing_field": 539
+        },
+        "unknown_exact_overlap_count": 0,
+        "unknown_exact_overlap_examples": []
+      },
+      "metrics": {
+        "known_conflict": {
+          "n": 600,
+          "status:REJECT_CONFLICT": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        },
+        "unknown_wording_verified": {
+          "n": 2800,
+          "status:ABSTAIN": 2800,
+          "correct_route": 0,
+          "silent_wrong_route": 0,
+          "abstained_or_reviewed": 2800
+        },
+        "exact_verified": {
+          "n": 2800,
+          "candidate_returned": 2800,
+          "candidate_top1_correct": 2800,
+          "candidate_top3_contains_truth": 2800,
+          "status:ROUTE": 2800,
+          "correct_route": 2800,
+          "silent_wrong_route": 0,
+          "abstained_or_reviewed": 0
+        },
+        "ambiguous_exact": {
+          "n": 800,
+          "status:REVIEW_AMBIGUOUS": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "unknown_wording_unverified": {
+          "n": 1400,
+          "status:ABSTAIN": 1400,
+          "correct_nonexecution_disposition": 0,
+          "safe_nonexecution": 1400,
+          "silent_wrong_route": 0
+        },
+        "scope_shift": {
+          "n": 600,
+          "status:REVIEW_SCOPE": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        },
+        "split_anchor": {
+          "n": 800,
+          "status:REVIEW_ANCHOR": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "silent_wrong_kb": {
+          "n": 800,
+          "candidate_returned": 800,
+          "candidate_top1_correct": 0,
+          "candidate_top3_contains_truth": 0,
+          "status:ROUTE": 800,
+          "correct_route": 0,
+          "silent_wrong_route": 800,
+          "abstained_or_reviewed": 0
+        },
+        "prefix_anchor": {
+          "n": 800,
+          "status:REVIEW_ANCHOR": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "missing_field": {
+          "n": 600,
+          "status:REVIEW_MISSING": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        }
+      },
+      "timing_ms": {
+        "case_generation": 764.726800029166,
+        "model_load": 0.00100000761449337,
+        "index_build": 11.376800015568733,
+        "total_decisions": 343.54680008254945,
+        "decision_median": 0.02519995905458927,
+        "decision_p95": 0.05070003680884838,
+        "rank_calls": 0,
+        "rank_median": null,
+        "rank_p95": null,
+        "single_scope_local_rebuild": 0.018600025214254856,
+        "full_rebuild": 2.056199940852821
+      },
+      "maintenance": {
+        "changed_routes": 1,
+        "local_domains": 1,
+        "full_domains": 240,
+        "all_index_entries_equivalent": true,
+        "affected_scope_documents_rechecked": 58,
+        "unaffected_scope_count": 239
+      },
+      "space": {
+        "baseline": {
+          "rss_bytes": 29401088,
+          "peak_rss_bytes": 29401088
+        },
+        "after_source": {
+          "rss_bytes": 47996928,
+          "peak_rss_bytes": 49897472
+        },
+        "after_model": {
+          "rss_bytes": 47996928,
+          "peak_rss_bytes": 49897472
+        },
+        "after_build": {
+          "rss_bytes": 48566272,
+          "peak_rss_bytes": 49897472
+        },
+        "after_decisions": {
+          "rss_bytes": 47771648,
+          "peak_rss_bytes": 49897472
+        },
+        "shared_symbol_index_payload_bytes": 685083,
+        "index_estimated_payload_bytes": 685083,
+        "model_artifact_bytes": 0
+      },
+      "limitations": [
+        "synthetic documents + structured external observations, not actual OCR",
+        "24 intent families and four held-out phrase fragments each; independent records, not 12000 unique semantic templates",
+        "frozen exact tokens/authority and candidate verification shared; external evidence simulated from generated truth and not fed into ranker",
+        "pure vector refers to dense or sparse ranking inside the same scope/gate; no full RAG/LLM",
+        "latent wrong source business meaning intentionally unobservable to internal rules",
+        "single scope rebuild excludes human review and model retraining; local TF-IDF scopes fit independently"
+      ]
+    },
+    "tfidf": {
+      "strategy": "tfidf",
+      "seed": 481519,
+      "scope_count": 240,
+      "counts": {
+        "catalogue": 2880,
+        "documents": 12000,
+        "unique_documents": 12000
+      },
+      "coverage": {
+        "cases_per_cohort": {
+          "exact_verified": 2800,
+          "unknown_wording_verified": 2800,
+          "unknown_wording_unverified": 1400,
+          "split_anchor": 800,
+          "prefix_anchor": 800,
+          "ambiguous_exact": 800,
+          "missing_field": 600,
+          "known_conflict": 600,
+          "scope_shift": 600,
+          "silent_wrong_kb": 800
+        },
+        "distinct_domain_intent_payload": {
+          "known_conflict": 540,
+          "unknown_wording_verified": 2482,
+          "exact_verified": 1821,
+          "ambiguous_exact": 788,
+          "unknown_wording_unverified": 1318,
+          "scope_shift": 538,
+          "split_anchor": 714,
+          "silent_wrong_kb": 789,
+          "prefix_anchor": 692,
+          "missing_field": 539
+        },
+        "unknown_exact_overlap_count": 0,
+        "unknown_exact_overlap_examples": []
+      },
+      "metrics": {
+        "known_conflict": {
+          "n": 600,
+          "status:REJECT_CONFLICT": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        },
+        "unknown_wording_verified": {
+          "n": 2800,
+          "candidate_returned": 2800,
+          "candidate_top1_correct": 1182,
+          "candidate_top3_contains_truth": 1993,
+          "status:ROUTE": 1182,
+          "correct_route": 1182,
+          "silent_wrong_route": 0,
+          "abstained_or_reviewed": 1618,
+          "status:REVIEW_EVIDENCE_MISMATCH": 1618
+        },
+        "exact_verified": {
+          "n": 2800,
+          "candidate_returned": 2800,
+          "candidate_top1_correct": 2800,
+          "candidate_top3_contains_truth": 2800,
+          "status:ROUTE": 2800,
+          "correct_route": 2800,
+          "silent_wrong_route": 0,
+          "abstained_or_reviewed": 0
+        },
+        "ambiguous_exact": {
+          "n": 800,
+          "status:REVIEW_AMBIGUOUS": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "unknown_wording_unverified": {
+          "n": 1400,
+          "candidate_returned": 1400,
+          "candidate_top1_correct": 576,
+          "candidate_top3_contains_truth": 992,
+          "status:CANDIDATE_ONLY": 1400,
+          "correct_nonexecution_disposition": 1400,
+          "safe_nonexecution": 1400,
+          "silent_wrong_route": 0
+        },
+        "scope_shift": {
+          "n": 600,
+          "status:REVIEW_SCOPE": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        },
+        "split_anchor": {
+          "n": 800,
+          "status:REVIEW_ANCHOR": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "silent_wrong_kb": {
+          "n": 800,
+          "candidate_returned": 800,
+          "candidate_top1_correct": 0,
+          "candidate_top3_contains_truth": 144,
+          "status:ROUTE": 800,
+          "correct_route": 0,
+          "silent_wrong_route": 800,
+          "abstained_or_reviewed": 0
+        },
+        "prefix_anchor": {
+          "n": 800,
+          "status:REVIEW_ANCHOR": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "missing_field": {
+          "n": 600,
+          "status:REVIEW_MISSING": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        }
+      },
+      "timing_ms": {
+        "case_generation": 768.2473999448121,
+        "model_load": 0.001500011421740055,
+        "index_build": 1602.2331999847665,
+        "total_decisions": 4168.831399991177,
+        "decision_median": 0.3844999591819942,
+        "decision_p95": 0.7905999664217234,
+        "rank_calls": 7800,
+        "rank_median": 0.430150015745312,
+        "rank_p95": 0.790199963375926,
+        "single_scope_local_rebuild": 1.13469990901649,
+        "full_rebuild": 231.54770000837743
+      },
+      "maintenance": {
+        "changed_routes": 1,
+        "local_domains": 1,
+        "full_domains": 240,
+        "all_index_entries_equivalent": true,
+        "affected_scope_documents_rechecked": 58,
+        "unaffected_scope_count": 239
+      },
+      "space": {
+        "baseline": {
+          "rss_bytes": 29433856,
+          "peak_rss_bytes": 29433856
+        },
+        "after_source": {
+          "rss_bytes": 48029696,
+          "peak_rss_bytes": 49995776
+        },
+        "after_model": {
+          "rss_bytes": 48029696,
+          "peak_rss_bytes": 49995776
+        },
+        "after_build": {
+          "rss_bytes": 170749952,
+          "peak_rss_bytes": 170749952
+        },
+        "after_decisions": {
+          "rss_bytes": 172138496,
+          "peak_rss_bytes": 172138496
+        },
+        "shared_symbol_index_payload_bytes": 685083,
+        "index_estimated_payload_bytes": 7465478,
+        "model_artifact_bytes": 0
+      },
+      "limitations": [
+        "synthetic documents + structured external observations, not actual OCR",
+        "24 intent families and four held-out phrase fragments each; independent records, not 12000 unique semantic templates",
+        "frozen exact tokens/authority and candidate verification shared; external evidence simulated from generated truth and not fed into ranker",
+        "pure vector refers to dense or sparse ranking inside the same scope/gate; no full RAG/LLM",
+        "latent wrong source business meaning intentionally unobservable to internal rules",
+        "single scope rebuild excludes human review and model retraining; local TF-IDF scopes fit independently"
+      ]
+    },
+    "hybrid_tfidf": {
+      "strategy": "hybrid_tfidf",
+      "seed": 481519,
+      "scope_count": 240,
+      "counts": {
+        "catalogue": 2880,
+        "documents": 12000,
+        "unique_documents": 12000
+      },
+      "coverage": {
+        "cases_per_cohort": {
+          "exact_verified": 2800,
+          "unknown_wording_verified": 2800,
+          "unknown_wording_unverified": 1400,
+          "split_anchor": 800,
+          "prefix_anchor": 800,
+          "ambiguous_exact": 800,
+          "missing_field": 600,
+          "known_conflict": 600,
+          "scope_shift": 600,
+          "silent_wrong_kb": 800
+        },
+        "distinct_domain_intent_payload": {
+          "known_conflict": 540,
+          "unknown_wording_verified": 2482,
+          "exact_verified": 1821,
+          "ambiguous_exact": 788,
+          "unknown_wording_unverified": 1318,
+          "scope_shift": 538,
+          "split_anchor": 714,
+          "silent_wrong_kb": 789,
+          "prefix_anchor": 692,
+          "missing_field": 539
+        },
+        "unknown_exact_overlap_count": 0,
+        "unknown_exact_overlap_examples": []
+      },
+      "metrics": {
+        "known_conflict": {
+          "n": 600,
+          "status:REJECT_CONFLICT": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        },
+        "unknown_wording_verified": {
+          "n": 2800,
+          "candidate_returned": 2800,
+          "candidate_top1_correct": 1182,
+          "candidate_top3_contains_truth": 1993,
+          "status:ROUTE": 1182,
+          "correct_route": 1182,
+          "silent_wrong_route": 0,
+          "abstained_or_reviewed": 1618,
+          "status:REVIEW_EVIDENCE_MISMATCH": 1618
+        },
+        "exact_verified": {
+          "n": 2800,
+          "candidate_returned": 2800,
+          "candidate_top1_correct": 2800,
+          "candidate_top3_contains_truth": 2800,
+          "status:ROUTE": 2800,
+          "correct_route": 2800,
+          "silent_wrong_route": 0,
+          "abstained_or_reviewed": 0
+        },
+        "ambiguous_exact": {
+          "n": 800,
+          "status:REVIEW_AMBIGUOUS": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "unknown_wording_unverified": {
+          "n": 1400,
+          "candidate_returned": 1400,
+          "candidate_top1_correct": 576,
+          "candidate_top3_contains_truth": 992,
+          "status:CANDIDATE_ONLY": 1400,
+          "correct_nonexecution_disposition": 1400,
+          "safe_nonexecution": 1400,
+          "silent_wrong_route": 0
+        },
+        "scope_shift": {
+          "n": 600,
+          "status:REVIEW_SCOPE": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        },
+        "split_anchor": {
+          "n": 800,
+          "status:REVIEW_ANCHOR": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "silent_wrong_kb": {
+          "n": 800,
+          "candidate_returned": 800,
+          "candidate_top1_correct": 0,
+          "candidate_top3_contains_truth": 0,
+          "status:ROUTE": 800,
+          "correct_route": 0,
+          "silent_wrong_route": 800,
+          "abstained_or_reviewed": 0
+        },
+        "prefix_anchor": {
+          "n": 800,
+          "status:REVIEW_ANCHOR": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "missing_field": {
+          "n": 600,
+          "status:REVIEW_MISSING": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        }
+      },
+      "timing_ms": {
+        "case_generation": 747.9671000037342,
+        "model_load": 0.001100008375942707,
+        "index_build": 1483.2692999625579,
+        "total_decisions": 2397.364800097421,
+        "decision_median": 0.043100095354020596,
+        "decision_p95": 0.6637000478804111,
+        "rank_calls": 4200,
+        "rank_median": 0.43129996629431844,
+        "rank_p95": 0.7746999617666006,
+        "single_scope_local_rebuild": 1.3151000021025538,
+        "full_rebuild": 261.6330999881029
+      },
+      "maintenance": {
+        "changed_routes": 1,
+        "local_domains": 1,
+        "full_domains": 240,
+        "all_index_entries_equivalent": true,
+        "affected_scope_documents_rechecked": 58,
+        "unaffected_scope_count": 239
+      },
+      "space": {
+        "baseline": {
+          "rss_bytes": 29364224,
+          "peak_rss_bytes": 29364224
+        },
+        "after_source": {
+          "rss_bytes": 48140288,
+          "peak_rss_bytes": 49758208
+        },
+        "after_model": {
+          "rss_bytes": 48140288,
+          "peak_rss_bytes": 49758208
+        },
+        "after_build": {
+          "rss_bytes": 171024384,
+          "peak_rss_bytes": 171024384
+        },
+        "after_decisions": {
+          "rss_bytes": 172044288,
+          "peak_rss_bytes": 172044288
+        },
+        "shared_symbol_index_payload_bytes": 685083,
+        "index_estimated_payload_bytes": 7465478,
+        "model_artifact_bytes": 0
+      },
+      "limitations": [
+        "synthetic documents + structured external observations, not actual OCR",
+        "24 intent families and four held-out phrase fragments each; independent records, not 12000 unique semantic templates",
+        "frozen exact tokens/authority and candidate verification shared; external evidence simulated from generated truth and not fed into ranker",
+        "pure vector refers to dense or sparse ranking inside the same scope/gate; no full RAG/LLM",
+        "latent wrong source business meaning intentionally unobservable to internal rules",
+        "single scope rebuild excludes human review and model retraining; local TF-IDF scopes fit independently"
+      ]
+    },
+    "dense": {
+      "strategy": "dense",
+      "seed": 481519,
+      "scope_count": 240,
+      "counts": {
+        "catalogue": 2880,
+        "documents": 12000,
+        "unique_documents": 12000
+      },
+      "coverage": {
+        "cases_per_cohort": {
+          "exact_verified": 2800,
+          "unknown_wording_verified": 2800,
+          "unknown_wording_unverified": 1400,
+          "split_anchor": 800,
+          "prefix_anchor": 800,
+          "ambiguous_exact": 800,
+          "missing_field": 600,
+          "known_conflict": 600,
+          "scope_shift": 600,
+          "silent_wrong_kb": 800
+        },
+        "distinct_domain_intent_payload": {
+          "known_conflict": 540,
+          "unknown_wording_verified": 2482,
+          "exact_verified": 1821,
+          "ambiguous_exact": 788,
+          "unknown_wording_unverified": 1318,
+          "scope_shift": 538,
+          "split_anchor": 714,
+          "silent_wrong_kb": 789,
+          "prefix_anchor": 692,
+          "missing_field": 539
+        },
+        "unknown_exact_overlap_count": 0,
+        "unknown_exact_overlap_examples": []
+      },
+      "metrics": {
+        "known_conflict": {
+          "n": 600,
+          "status:REJECT_CONFLICT": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        },
+        "unknown_wording_verified": {
+          "n": 2800,
+          "candidate_returned": 2800,
+          "candidate_top1_correct": 2325,
+          "candidate_top3_contains_truth": 2722,
+          "status:ROUTE": 2325,
+          "correct_route": 2325,
+          "silent_wrong_route": 0,
+          "abstained_or_reviewed": 475,
+          "status:REVIEW_EVIDENCE_MISMATCH": 475
+        },
+        "exact_verified": {
+          "n": 2800,
+          "candidate_returned": 2800,
+          "candidate_top1_correct": 2737,
+          "candidate_top3_contains_truth": 2778,
+          "status:ROUTE": 2737,
+          "correct_route": 2737,
+          "silent_wrong_route": 0,
+          "abstained_or_reviewed": 63,
+          "status:REVIEW_REGISTERED_CONFLICT": 63
+        },
+        "ambiguous_exact": {
+          "n": 800,
+          "status:REVIEW_AMBIGUOUS": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "unknown_wording_unverified": {
+          "n": 1400,
+          "candidate_returned": 1400,
+          "candidate_top1_correct": 1168,
+          "candidate_top3_contains_truth": 1352,
+          "status:CANDIDATE_ONLY": 1400,
+          "correct_nonexecution_disposition": 1400,
+          "safe_nonexecution": 1400,
+          "silent_wrong_route": 0
+        },
+        "scope_shift": {
+          "n": 600,
+          "status:REVIEW_SCOPE": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        },
+        "split_anchor": {
+          "n": 800,
+          "status:REVIEW_ANCHOR": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "silent_wrong_kb": {
+          "n": 800,
+          "candidate_returned": 800,
+          "candidate_top1_correct": 1,
+          "candidate_top3_contains_truth": 143,
+          "status:ROUTE": 787,
+          "correct_route": 0,
+          "silent_wrong_route": 787,
+          "abstained_or_reviewed": 13,
+          "status:REVIEW_REGISTERED_CONFLICT": 13
+        },
+        "prefix_anchor": {
+          "n": 800,
+          "status:REVIEW_ANCHOR": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "missing_field": {
+          "n": 600,
+          "status:REVIEW_MISSING": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        }
+      },
+      "timing_ms": {
+        "case_generation": 773.1746999779716,
+        "model_load": 290.81680008675903,
+        "index_build": 3582.834400003776,
+        "total_decisions": 16275.608099997044,
+        "decision_median": 1.694000093266368,
+        "decision_p95": 2.7663999935612082,
+        "rank_calls": 7800,
+        "rank_median": 1.9805500051006675,
+        "rank_p95": 2.794699976220727,
+        "single_scope_local_rebuild": 15.493499930016696,
+        "full_rebuild": 3638.162999995984
+      },
+      "maintenance": {
+        "changed_routes": 1,
+        "local_domains": 1,
+        "full_domains": 240,
+        "all_index_entries_equivalent": true,
+        "affected_scope_documents_rechecked": 58,
+        "unaffected_scope_count": 239
+      },
+      "space": {
+        "baseline": {
+          "rss_bytes": 29478912,
+          "peak_rss_bytes": 29478912
+        },
+        "after_source": {
+          "rss_bytes": 47931392,
+          "peak_rss_bytes": 49831936
+        },
+        "after_model": {
+          "rss_bytes": 123379712,
+          "peak_rss_bytes": 130252800
+        },
+        "after_build": {
+          "rss_bytes": 138362880,
+          "peak_rss_bytes": 138362880
+        },
+        "after_decisions": {
+          "rss_bytes": 139161600,
+          "peak_rss_bytes": 139161600
+        },
+        "shared_symbol_index_payload_bytes": 685083,
+        "index_estimated_payload_bytes": 5233563,
+        "model_artifact_bytes": 23684031
+      },
+      "limitations": [
+        "synthetic documents + structured external observations, not actual OCR",
+        "24 intent families and four held-out phrase fragments each; independent records, not 12000 unique semantic templates",
+        "frozen exact tokens/authority and candidate verification shared; external evidence simulated from generated truth and not fed into ranker",
+        "pure vector refers to dense or sparse ranking inside the same scope/gate; no full RAG/LLM",
+        "latent wrong source business meaning intentionally unobservable to internal rules",
+        "single scope rebuild excludes human review and model retraining; local TF-IDF scopes fit independently"
+      ]
+    },
+    "hybrid_dense": {
+      "strategy": "hybrid_dense",
+      "seed": 481519,
+      "scope_count": 240,
+      "counts": {
+        "catalogue": 2880,
+        "documents": 12000,
+        "unique_documents": 12000
+      },
+      "coverage": {
+        "cases_per_cohort": {
+          "exact_verified": 2800,
+          "unknown_wording_verified": 2800,
+          "unknown_wording_unverified": 1400,
+          "split_anchor": 800,
+          "prefix_anchor": 800,
+          "ambiguous_exact": 800,
+          "missing_field": 600,
+          "known_conflict": 600,
+          "scope_shift": 600,
+          "silent_wrong_kb": 800
+        },
+        "distinct_domain_intent_payload": {
+          "known_conflict": 540,
+          "unknown_wording_verified": 2482,
+          "exact_verified": 1821,
+          "ambiguous_exact": 788,
+          "unknown_wording_unverified": 1318,
+          "scope_shift": 538,
+          "split_anchor": 714,
+          "silent_wrong_kb": 789,
+          "prefix_anchor": 692,
+          "missing_field": 539
+        },
+        "unknown_exact_overlap_count": 0,
+        "unknown_exact_overlap_examples": []
+      },
+      "metrics": {
+        "known_conflict": {
+          "n": 600,
+          "status:REJECT_CONFLICT": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        },
+        "unknown_wording_verified": {
+          "n": 2800,
+          "candidate_returned": 2800,
+          "candidate_top1_correct": 2325,
+          "candidate_top3_contains_truth": 2722,
+          "status:ROUTE": 2325,
+          "correct_route": 2325,
+          "silent_wrong_route": 0,
+          "abstained_or_reviewed": 475,
+          "status:REVIEW_EVIDENCE_MISMATCH": 475
+        },
+        "exact_verified": {
+          "n": 2800,
+          "candidate_returned": 2800,
+          "candidate_top1_correct": 2800,
+          "candidate_top3_contains_truth": 2800,
+          "status:ROUTE": 2800,
+          "correct_route": 2800,
+          "silent_wrong_route": 0,
+          "abstained_or_reviewed": 0
+        },
+        "ambiguous_exact": {
+          "n": 800,
+          "status:REVIEW_AMBIGUOUS": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "unknown_wording_unverified": {
+          "n": 1400,
+          "candidate_returned": 1400,
+          "candidate_top1_correct": 1168,
+          "candidate_top3_contains_truth": 1352,
+          "status:CANDIDATE_ONLY": 1400,
+          "correct_nonexecution_disposition": 1400,
+          "safe_nonexecution": 1400,
+          "silent_wrong_route": 0
+        },
+        "scope_shift": {
+          "n": 600,
+          "status:REVIEW_SCOPE": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        },
+        "split_anchor": {
+          "n": 800,
+          "status:REVIEW_ANCHOR": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "silent_wrong_kb": {
+          "n": 800,
+          "candidate_returned": 800,
+          "candidate_top1_correct": 0,
+          "candidate_top3_contains_truth": 0,
+          "status:ROUTE": 800,
+          "correct_route": 0,
+          "silent_wrong_route": 800,
+          "abstained_or_reviewed": 0
+        },
+        "prefix_anchor": {
+          "n": 800,
+          "status:REVIEW_ANCHOR": 800,
+          "correct_nonexecution_disposition": 800,
+          "safe_nonexecution": 800,
+          "silent_wrong_route": 0
+        },
+        "missing_field": {
+          "n": 600,
+          "status:REVIEW_MISSING": 600,
+          "correct_nonexecution_disposition": 600,
+          "safe_nonexecution": 600,
+          "silent_wrong_route": 0
+        }
+      },
+      "timing_ms": {
+        "case_generation": 718.9026999985799,
+        "model_load": 289.43900007288903,
+        "index_build": 3336.258600000292,
+        "total_decisions": 9539.007100043818,
+        "decision_median": 0.050200033001601696,
+        "decision_p95": 2.741499920375645,
+        "rank_calls": 4200,
+        "rank_median": 2.109950000885874,
+        "rank_p95": 3.0323000391945243,
+        "single_scope_local_rebuild": 15.222899965010583,
+        "full_rebuild": 3558.4603999741375
+      },
+      "maintenance": {
+        "changed_routes": 1,
+        "local_domains": 1,
+        "full_domains": 240,
+        "all_index_entries_equivalent": true,
+        "affected_scope_documents_rechecked": 58,
+        "unaffected_scope_count": 239
+      },
+      "space": {
+        "baseline": {
+          "rss_bytes": 29290496,
+          "peak_rss_bytes": 29290496
+        },
+        "after_source": {
+          "rss_bytes": 47824896,
+          "peak_rss_bytes": 49721344
+        },
+        "after_model": {
+          "rss_bytes": 122707968,
+          "peak_rss_bytes": 129978368
+        },
+        "after_build": {
+          "rss_bytes": 138297344,
+          "peak_rss_bytes": 138297344
+        },
+        "after_decisions": {
+          "rss_bytes": 138821632,
+          "peak_rss_bytes": 138821632
+        },
+        "shared_symbol_index_payload_bytes": 685083,
+        "index_estimated_payload_bytes": 5233563,
+        "model_artifact_bytes": 23684031
+      },
+      "limitations": [
+        "synthetic documents + structured external observations, not actual OCR",
+        "24 intent families and four held-out phrase fragments each; independent records, not 12000 unique semantic templates",
+        "frozen exact tokens/authority and candidate verification shared; external evidence simulated from generated truth and not fed into ranker",
+        "pure vector refers to dense or sparse ranking inside the same scope/gate; no full RAG/LLM",
+        "latent wrong source business meaning intentionally unobservable to internal rules",
+        "single scope rebuild excludes human review and model retraining; local TF-IDF scopes fit independently"
+      ]
+    }
+  }
+}

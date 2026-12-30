@@ -1,0 +1,27 @@
+{
+  "layout_only": {
+    "before_parent": "asset",
+    "after_parent": "action",
+    "stable_id": "rule.business.X",
+    "rule_content_sha256": "ca866512cc8747a94043263e09bed26166c326e9fe18c2bc4ba17ca5a401ce7c",
+    "business_result_unchanged": true,
+    "semantic_edges_unchanged": true
+  },
+  "actual_revision": {
+    "stable_id": "rule.business.X",
+    "old_sha256": "ca866512cc8747a94043263e09bed26166c326e9fe18c2bc4ba17ca5a401ce7c",
+    "new_sha256": "654190353f92d7129763787b3d47a4ef6a459414c6b4789a2912d47430b8b713",
+    "historical_source_retained": true,
+    "impact": [
+      "class.X",
+      "delivery",
+      "groups",
+      "map.X",
+      "rule.business.X"
+    ],
+    "before_category": "A",
+    "new_category": "New",
+    "new_code": "104",
+    "source_selects": 0
+  }
+}

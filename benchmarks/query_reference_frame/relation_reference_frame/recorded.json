@@ -1,0 +1,469 @@
+{
+  "primary_scopes": 900,
+  "separate_history_queries": 90,
+  "separate_literal_queries": 5,
+  "theme_families": 24,
+  "seed": 201713,
+  "stored_cards_primary": 13545,
+  "min_cards_per_scope": 14,
+  "authorized_pool_total": 11685,
+  "cohorts": {
+    "frame_switch": {
+      "n": 90,
+      "baseline:REVIEW_CANDIDATE_MISMATCH": 52,
+      "baseline:target_n": 90,
+      "baseline:top1": 38,
+      "baseline:top3": 77,
+      "guided:VERIFIED_REGISTERED": 90,
+      "guided:target_n": 90,
+      "guided:top1": 90,
+      "guided:top3": 90,
+      "baseline:VERIFIED_REGISTERED": 38
+    },
+    "multi_hint": {
+      "n": 180,
+      "baseline:CANDIDATE_ONLY": 122,
+      "baseline:target_n": 180,
+      "baseline:top1": 73,
+      "baseline:top3": 139,
+      "guided:CANDIDATE_ONLY": 180,
+      "guided:target_n": 180,
+      "guided:top1": 105,
+      "guided:top3": 180,
+      "baseline:REVIEW_CANDIDATE_MISMATCH": 58
+    },
+    "or_ambiguous": {
+      "n": 90,
+      "baseline:REVIEW_AMBIGUOUS": 90,
+      "guided:REVIEW_AMBIGUOUS": 90
+    },
+    "empty_denied": {
+      "n": 90,
+      "baseline:EXPLICIT_DENIAL": 45,
+      "guided:EXPLICIT_DENIAL": 45,
+      "baseline:REVIEW_CONFLICT": 45,
+      "guided:REVIEW_CONFLICT": 45
+    },
+    "unique_known": {
+      "n": 180,
+      "baseline:REVIEW_CANDIDATE_MISMATCH": 140,
+      "baseline:target_n": 180,
+      "baseline:top1": 40,
+      "baseline:top3": 119,
+      "guided:VERIFIED_REGISTERED": 180,
+      "guided:target_n": 180,
+      "guided:top1": 180,
+      "guided:top3": 180,
+      "baseline:VERIFIED_REGISTERED": 40
+    },
+    "empty_unknown": {
+      "n": 90,
+      "baseline:REVIEW_UNKNOWN_RELATION": 90,
+      "guided:REVIEW_UNKNOWN_RELATION": 90
+    },
+    "unknown_condition": {
+      "n": 90,
+      "baseline:REVIEW_UNRESOLVED_CONDITION": 90,
+      "guided:REVIEW_UNRESOLVED_CONDITION": 90
+    },
+    "unresolved_scope": {
+      "n": 90,
+      "baseline:REVIEW_UNRESOLVED_SCOPE": 60,
+      "guided:REVIEW_UNRESOLVED_SCOPE": 60,
+      "baseline:REJECT_UNAUTHORIZED_SCOPE": 30,
+      "guided:REJECT_UNAUTHORIZED_SCOPE": 30
+    }
+  },
+  "oracle_matches_both_arms": 900,
+  "silent_wrong_bindings": 0,
+  "switches": {
+    "scope": 30,
+    "condition": 30,
+    "direction": 30
+  },
+  "literal_probe": [
+    {
+      "request": "Scope tenant_9001. When document status is active. net uses which field as reconciliation basis?",
+      "oracle_state": "CANDIDATES",
+      "eligible": [
+        "P1"
+      ],
+      "target_card": "P1",
+      "baseline": {
+        "status": "REVIEW_CANDIDATE_MISMATCH",
+        "chosen": null,
+        "rank": [
+          {
+            "cid": "P4",
+            "score": 0.7645649909973145
+          },
+          {
+            "cid": "P7",
+            "score": 0.7308585047721863
+          },
+          {
+            "cid": "P2",
+            "score": 0.727062463760376
+          },
+          {
+            "cid": "P5",
+            "score": 0.7189962267875671
+          },
+          {
+            "cid": "P3",
+            "score": 0.7042598724365234
+          }
+        ],
+        "top1": false,
+        "top3": false,
+        "rank_ms": 0.012499978765845299,
+        "validation_ms": 0.004300032742321491
+      },
+      "guided": {
+        "status": "VERIFIED_REGISTERED",
+        "chosen": "P1",
+        "rank": [
+          {
+            "cid": "P1",
+            "score": null
+          }
+        ],
+        "top1": true,
+        "top3": true,
+        "did_rank": false,
+        "index_ms": 0.003600027412176132,
+        "rank_ms": 0.0003998866304755211,
+        "validation_ms": 0.000700005330145359,
+        "counts": {
+          "authorized": 7,
+          "scope": 6,
+          "source": 5,
+          "type": 4,
+          "condition": 3,
+          "confirmed": 1,
+          "after_not": 1
+        }
+      },
+      "slot_parse_ms": 0.009500072337687016
+    },
+    {
+      "request": "Scope tenant_9001. When document status is active. Which field is reconciliation basis for net?",
+      "oracle_state": "CANDIDATES",
+      "eligible": [
+        "P1"
+      ],
+      "target_card": "P1",
+      "baseline": {
+        "status": "REVIEW_CANDIDATE_MISMATCH",
+        "chosen": null,
+        "rank": [
+          {
+            "cid": "P4",
+            "score": 0.7643219828605652
+          },
+          {
+            "cid": "P2",
+            "score": 0.7573385238647461
+          },
+          {
+            "cid": "P5",
+            "score": 0.7395349740982056
+          },
+          {
+            "cid": "P7",
+            "score": 0.7393549680709839
+          },
+          {
+            "cid": "P1",
+            "score": 0.6998176574707031
+          }
+        ],
+        "top1": false,
+        "top3": false,
+        "rank_ms": 0.00809994526207447,
+        "validation_ms": 0.003700028173625469
+      },
+      "guided": {
+        "status": "VERIFIED_REGISTERED",
+        "chosen": "P1",
+        "rank": [
+          {
+            "cid": "P1",
+            "score": null
+          }
+        ],
+        "top1": true,
+        "top3": true,
+        "did_rank": false,
+        "index_ms": 0.002600019797682762,
+        "rank_ms": 0.000200001522898674,
+        "validation_ms": 0.000600004568696022,
+        "counts": {
+          "authorized": 7,
+          "scope": 6,
+          "source": 5,
+          "type": 4,
+          "condition": 3,
+          "confirmed": 1,
+          "after_not": 1
+        }
+      },
+      "slot_parse_ms": 0.009699957445263863
+    },
+    {
+      "request": "Scope tenant_9001. When document status is active. amount uses which field as reconciliation basis?",
+      "oracle_state": "CANDIDATES",
+      "eligible": [
+        "P2"
+      ],
+      "target_card": "P2",
+      "baseline": {
+        "status": "VERIFIED_REGISTERED",
+        "chosen": "P2",
+        "rank": [
+          {
+            "cid": "P2",
+            "score": 0.7791615724563599
+          },
+          {
+            "cid": "P4",
+            "score": 0.7588319182395935
+          },
+          {
+            "cid": "P1",
+            "score": 0.7345987558364868
+          },
+          {
+            "cid": "P3",
+            "score": 0.7161409854888916
+          },
+          {
+            "cid": "P5",
+            "score": 0.7088056802749634
+          }
+        ],
+        "top1": true,
+        "top3": true,
+        "rank_ms": 0.0073999399319291115,
+        "validation_ms": 0.00300002284348011
+      },
+      "guided": {
+        "status": "VERIFIED_REGISTERED",
+        "chosen": "P2",
+        "rank": [
+          {
+            "cid": "P2",
+            "score": null
+          }
+        ],
+        "top1": true,
+        "top3": true,
+        "did_rank": false,
+        "index_ms": 0.002100015990436077,
+        "rank_ms": 0.000300002284348011,
+        "validation_ms": 0.000500003807246685,
+        "counts": {
+          "authorized": 7,
+          "scope": 6,
+          "source": 1,
+          "type": 1,
+          "condition": 1,
+          "confirmed": 1,
+          "after_not": 1
+        }
+      },
+      "slot_parse_ms": 0.008100061677396297
+    },
+    {
+      "request": "Scope tenant_9002. When document status is active. net uses which field as reconciliation basis?",
+      "oracle_state": "CANDIDATES",
+      "eligible": [
+        "P4"
+      ],
+      "target_card": "P4",
+      "baseline": {
+        "status": "VERIFIED_REGISTERED",
+        "chosen": "P4",
+        "rank": [
+          {
+            "cid": "P4",
+            "score": 0.7682874202728271
+          },
+          {
+            "cid": "P7",
+            "score": 0.7253545522689819
+          },
+          {
+            "cid": "P5",
+            "score": 0.7193206548690796
+          },
+          {
+            "cid": "P2",
+            "score": 0.7177823781967163
+          },
+          {
+            "cid": "P3",
+            "score": 0.7020068168640137
+          }
+        ],
+        "top1": true,
+        "top3": true,
+        "rank_ms": 0.0069999368861317635,
+        "validation_ms": 0.002400018274784088
+      },
+      "guided": {
+        "status": "VERIFIED_REGISTERED",
+        "chosen": "P4",
+        "rank": [
+          {
+            "cid": "P4",
+            "score": null
+          }
+        ],
+        "top1": true,
+        "top3": true,
+        "did_rank": false,
+        "index_ms": 0.00200001522898674,
+        "rank_ms": 0.000300002284348011,
+        "validation_ms": 0.000500003807246685,
+        "counts": {
+          "authorized": 7,
+          "scope": 1,
+          "source": 1,
+          "type": 1,
+          "condition": 1,
+          "confirmed": 1,
+          "after_not": 1
+        }
+      },
+      "slot_parse_ms": 0.008200062438845634
+    },
+    {
+      "request": "Scope tenant_9001. When document status is cancelled. net uses which field as reconciliation basis?",
+      "oracle_state": "CANDIDATES",
+      "eligible": [
+        "P5"
+      ],
+      "target_card": "P5",
+      "baseline": {
+        "status": "VERIFIED_REGISTERED",
+        "chosen": "P5",
+        "rank": [
+          {
+            "cid": "P5",
+            "score": 0.8219945430755615
+          },
+          {
+            "cid": "P2",
+            "score": 0.7047687768936157
+          },
+          {
+            "cid": "P4",
+            "score": 0.6995983719825745
+          },
+          {
+            "cid": "P7",
+            "score": 0.6987597346305847
+          },
+          {
+            "cid": "P3",
+            "score": 0.6711485385894775
+          }
+        ],
+        "top1": true,
+        "top3": true,
+        "rank_ms": 0.0072999391704797745,
+        "validation_ms": 0.003200024366378784
+      },
+      "guided": {
+        "status": "VERIFIED_REGISTERED",
+        "chosen": "P5",
+        "rank": [
+          {
+            "cid": "P5",
+            "score": null
+          }
+        ],
+        "top1": true,
+        "top3": true,
+        "did_rank": false,
+        "index_ms": 0.002700020559132099,
+        "rank_ms": 0.000300002284348011,
+        "validation_ms": 0.000500003807246685,
+        "counts": {
+          "authorized": 7,
+          "scope": 6,
+          "source": 5,
+          "type": 4,
+          "condition": 1,
+          "confirmed": 1,
+          "after_not": 1
+        }
+      },
+      "slot_parse_ms": 0.008100061677396297
+    }
+  ],
+  "per_axis": {
+    "n_resolved": 720,
+    "totals": {
+      "authorized": 9525,
+      "scope": 6525,
+      "source": 4245,
+      "type": 2925,
+      "condition": 1575,
+      "confirmed": 1035,
+      "after_not": 990
+    },
+    "means": {
+      "authorized": 13.229166666666666,
+      "scope": 9.0625,
+      "source": 5.895833333333333,
+      "type": 4.0625,
+      "condition": 2.1875,
+      "confirmed": 1.4375,
+      "after_not": 1.375
+    }
+  },
+  "timing_ms": {
+    "unique_card_batch_encode": 27947.460799943656,
+    "primary_query_batch_encode_shared": 1355.4348000325263,
+    "additional_history_probe_query_encode": 97.06060006283224,
+    "index_build_all_including_probe": 22.488399990834296,
+    "primary_slot_parse_shared": 9.184197406284511,
+    "primary_baseline_rank": 10.201201075688004,
+    "primary_baseline_exact_validation": 3.7393999518826604,
+    "primary_guided_intersect": 2.6972999330610037,
+    "primary_guided_rank": 1.4678982552140951,
+    "primary_guided_final_check": 0.4352009855210781,
+    "primary_baseline_cached_total_including_slots": 23.124798433855176,
+    "primary_guided_cached_total_including_slots": 13.784596580080688,
+    "primary_baseline_total_including_shared_query_encoding": 1378.5595984663814,
+    "primary_guided_total_including_shared_query_encoding": 1369.219396612607
+  },
+  "encoding": {
+    "unique_card_strings": 13522,
+    "unique_query_strings": 993,
+    "primary_query_strings": 898,
+    "additional_unique_query_strings": 95,
+    "primary_and_extra_batches_separate": true,
+    "model_files_bytes": 23684031,
+    "vector_payload_bytes": 22295040,
+    "joint_peak_rss_bytes": 297594880
+  },
+  "guided_vector_calls_primary": 180,
+  "baseline_vector_calls_primary": 720,
+  "files": {
+    "dataset.jsonl": "ff985fd8aa76cb950aa0bbc9112417796a67908686fd24fb58a6297c0726926c",
+    "raw_results.jsonl": "9591553cbc2615b50eea732a035c6061a5a7a78e40456ebc6381e587812ea6ef"
+  },
+  "limits": [
+    "synthetic registered facts and authorized actor scopes; no arbitrary language slot generalization",
+    "unique frame candidate establishes only registered fact retrieval within named frame; not target semantic generalization",
+    "multiple-candidate held-out hints evaluated as candidate proposal only; no independent confirmation to bind",
+    "both arms use identical actor-authorized cards and exact gates; baseline is vector ranking plus exact validator, not unconstrained authority",
+    "batch encoding identical query set for both arms; cached phase excludes model inference but shared actual batch encoding is reported",
+    "scope/condition absence and unknown never converted into exclusion or negation; explicit denial is separate",
+    "OR combines registered relation types; NOT subtracts target-frame coordinates with conflicting denial, produces review not silent acceptance",
+    "history controls and minimal user example not counted as new independent 900 samples"
+  ]
+}

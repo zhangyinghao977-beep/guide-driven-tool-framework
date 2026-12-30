@@ -1,0 +1,174 @@
+{
+  "local": {
+    "domains": 3000,
+    "physical_tables": 2,
+    "source_rows": 12000,
+    "index_objects": 6001,
+    "index_edges": 6000,
+    "affected_scopes": 1,
+    "unchanged_scopes": 2999,
+    "exact_match": 3000,
+    "rules_changed": 1,
+    "local_work": {
+      "nodes": 5,
+      "source_selects": 0
+    },
+    "full_work": {
+      "nodes": 60000,
+      "source_selects": 12000
+    },
+    "baseline_seconds": 1.0520138000138104,
+    "index_full_build_both_seconds": 0.03145810007117689,
+    "impact_seconds": 0.027028499986045063,
+    "activate_rule_and_impact_seconds": 0.0008941000560298562,
+    "derived_local_seconds": 0.0005347999976947904,
+    "derived_full_seconds": 1.064348499989137,
+    "sample_scope": 1500,
+    "sample_new": {
+      "lines": [
+        {
+          "sku": "X",
+          "amount": 1540,
+          "department": "D",
+          "lot": null,
+          "line": "X",
+          "category": "New",
+          "classification": "confirmed",
+          "code": "104",
+          "mapping": "confirmed"
+        },
+        {
+          "sku": "Y",
+          "amount": 1560,
+          "department": "E",
+          "lot": null,
+          "line": "Y",
+          "category": "B",
+          "classification": "confirmed",
+          "code": "102",
+          "mapping": "confirmed"
+        },
+        {
+          "sku": "S",
+          "amount": 1520,
+          "department": "D",
+          "lot": null,
+          "line": "S",
+          "category": "Freight",
+          "classification": "confirmed",
+          "code": "103",
+          "mapping": "confirmed"
+        }
+      ],
+      "totals": [
+        [
+          [
+            "B"
+          ],
+          1560
+        ],
+        [
+          [
+            "Freight"
+          ],
+          1520
+        ],
+        [
+          [
+            "New"
+          ],
+          1540
+        ]
+      ],
+      "total": 4620,
+      "due": 2530,
+      "status": "complete"
+    }
+  },
+  "shared": {
+    "domains": 3000,
+    "physical_tables": 2,
+    "source_rows": 12000,
+    "index_objects": 6001,
+    "index_edges": 6000,
+    "affected_scopes": 3000,
+    "unchanged_scopes": 0,
+    "exact_match": 3000,
+    "rules_changed": 1,
+    "local_work": {
+      "nodes": 18000,
+      "source_selects": 0
+    },
+    "full_work": {
+      "nodes": 60000,
+      "source_selects": 12000
+    },
+    "baseline_seconds": 1.0797910999972373,
+    "index_full_build_both_seconds": 0.03243259992450476,
+    "impact_seconds": 0.03476629999931902,
+    "activate_rule_and_impact_seconds": 0.0008581000147387385,
+    "derived_local_seconds": 1.8548313999781385,
+    "derived_full_seconds": 1.1013616001000628,
+    "sample_scope": 1500,
+    "sample_new": {
+      "lines": [
+        {
+          "sku": "X",
+          "amount": 1540,
+          "department": "D",
+          "lot": null,
+          "line": "X",
+          "category": "A",
+          "classification": "confirmed",
+          "code": "201",
+          "mapping": "confirmed"
+        },
+        {
+          "sku": "Y",
+          "amount": 1560,
+          "department": "E",
+          "lot": null,
+          "line": "Y",
+          "category": "B",
+          "classification": "confirmed",
+          "code": "102",
+          "mapping": "confirmed"
+        },
+        {
+          "sku": "S",
+          "amount": 1520,
+          "department": "D",
+          "lot": null,
+          "line": "S",
+          "category": "Freight",
+          "classification": "confirmed",
+          "code": "103",
+          "mapping": "confirmed"
+        }
+      ],
+      "totals": [
+        [
+          [
+            "A"
+          ],
+          1540
+        ],
+        [
+          [
+            "B"
+          ],
+          1560
+        ],
+        [
+          [
+            "Freight"
+          ],
+          1520
+        ]
+      ],
+      "total": 4620,
+      "due": 2530,
+      "status": "complete"
+    }
+  }
+}

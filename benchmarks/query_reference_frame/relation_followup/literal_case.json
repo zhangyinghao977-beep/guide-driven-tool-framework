@@ -1,0 +1,276 @@
+{
+  "literal_net_to_amount": {
+    "name_similarity": [
+      {
+        "field": "gross",
+        "score": 0.277946
+      },
+      {
+        "field": "amount",
+        "score": 0.230268
+      },
+      {
+        "field": "reference_code",
+        "score": 0.149258
+      },
+      {
+        "field": "review_state",
+        "score": 0.079772
+      },
+      {
+        "field": "document_date",
+        "score": -0.031775
+      }
+    ],
+    "name_relation": [
+      {
+        "field": "reference_code",
+        "score": 0.11846
+      },
+      {
+        "field": "amount",
+        "score": 0.05206
+      },
+      {
+        "field": "review_state",
+        "score": 0.024537
+      },
+      {
+        "field": "gross",
+        "score": -0.001436
+      },
+      {
+        "field": "document_date",
+        "score": -0.006999
+      }
+    ],
+    "descriptions": [
+      {
+        "field": "gross",
+        "score": 0.367486
+      },
+      {
+        "field": "amount",
+        "score": 0.316704
+      },
+      {
+        "field": "reference_code",
+        "score": 0.287101
+      },
+      {
+        "field": "review_state",
+        "score": 0.16938
+      },
+      {
+        "field": "document_date",
+        "score": 0.140179
+      }
+    ],
+    "relation_evidence": [
+      {
+        "fact": {
+          "source": "net",
+          "relation": "reconciliation_basis",
+          "target": "document_date",
+          "status": "UNKNOWN"
+        },
+        "score": 0.668345
+      },
+      {
+        "fact": {
+          "source": "net",
+          "relation": "comparison_reference",
+          "target": "reference_code",
+          "status": "CONFIRMED"
+        },
+        "score": 0.612132
+      },
+      {
+        "fact": {
+          "source": "net",
+          "relation": "reconciliation_basis",
+          "target": "reference_code",
+          "status": "DENIED"
+        },
+        "score": 0.604074
+      },
+      {
+        "fact": {
+          "source": "net",
+          "relation": "reconciliation_basis",
+          "target": "amount",
+          "status": "CONFIRMED"
+        },
+        "score": 0.603582
+      },
+      {
+        "fact": {
+          "source": "review_state",
+          "relation": "reconciliation_basis",
+          "target": "net",
+          "status": "CONFIRMED"
+        },
+        "score": 0.546619
+      },
+      {
+        "fact": {
+          "source": "net",
+          "relation": "reconciliation_basis",
+          "target": "gross",
+          "status": "DENIED"
+        },
+        "score": 0.523251
+      },
+      {
+        "fact": {
+          "source": "net",
+          "relation": "reconciliation_basis",
+          "target": "review_state",
+          "status": "DENIED"
+        },
+        "score": 0.513937
+      }
+    ],
+    "graph": [
+      "CONFIRMED",
+      "amount"
+    ]
+  },
+  "flipped_net_to_gross": {
+    "name_similarity": [
+      {
+        "field": "gross",
+        "score": 0.277946
+      },
+      {
+        "field": "amount",
+        "score": 0.230268
+      },
+      {
+        "field": "reference_code",
+        "score": 0.149258
+      },
+      {
+        "field": "review_state",
+        "score": 0.079772
+      },
+      {
+        "field": "document_date",
+        "score": -0.031775
+      }
+    ],
+    "name_relation": [
+      {
+        "field": "reference_code",
+        "score": 0.11846
+      },
+      {
+        "field": "amount",
+        "score": 0.05206
+      },
+      {
+        "field": "review_state",
+        "score": 0.024537
+      },
+      {
+        "field": "gross",
+        "score": -0.001436
+      },
+      {
+        "field": "document_date",
+        "score": -0.006999
+      }
+    ],
+    "descriptions": [
+      {
+        "field": "gross",
+        "score": 0.367486
+      },
+      {
+        "field": "amount",
+        "score": 0.316704
+      },
+      {
+        "field": "reference_code",
+        "score": 0.287101
+      },
+      {
+        "field": "review_state",
+        "score": 0.16938
+      },
+      {
+        "field": "document_date",
+        "score": 0.140179
+      }
+    ],
+    "relation_evidence": [
+      {
+        "fact": {
+          "source": "net",
+          "relation": "reconciliation_basis",
+          "target": "document_date",
+          "status": "UNKNOWN"
+        },
+        "score": 0.668345
+      },
+      {
+        "fact": {
+          "source": "net",
+          "relation": "comparison_reference",
+          "target": "reference_code",
+          "status": "CONFIRMED"
+        },
+        "score": 0.612132
+      },
+      {
+        "fact": {
+          "source": "net",
+          "relation": "reconciliation_basis",
+          "target": "reference_code",
+          "status": "DENIED"
+        },
+        "score": 0.604074
+      },
+      {
+        "fact": {
+          "source": "net",
+          "relation": "reconciliation_basis",
+          "target": "gross",
+          "status": "CONFIRMED"
+        },
+        "score": 0.588928
+      },
+      {
+        "fact": {
+          "source": "review_state",
+          "relation": "reconciliation_basis",
+          "target": "net",
+          "status": "CONFIRMED"
+        },
+        "score": 0.546619
+      },
+      {
+        "fact": {
+          "source": "net",
+          "relation": "reconciliation_basis",
+          "target": "amount",
+          "status": "DENIED"
+        },
+        "score": 0.517812
+      },
+      {
+        "fact": {
+          "source": "net",
+          "relation": "reconciliation_basis",
+          "target": "review_state",
+          "status": "DENIED"
+        },
+        "score": 0.513937
+      }
+    ],
+    "graph": [
+      "CONFIRMED",
+      "gross"
+    ]
+  }
+}

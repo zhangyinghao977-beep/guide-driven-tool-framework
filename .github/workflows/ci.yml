@@ -28,3 +28,5 @@ jobs:
         run: python benchmarks/run.py client_contract
       - name: Independent policy and recovery controls
         run: python benchmarks/run.py new_directions
+      - name: Query expansion execution smoke
+        run: python benchmarks/query_reference_frame/execution_followup/reproduce.py --domains 10

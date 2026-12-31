@@ -4,6 +4,8 @@
 
 **English summary.** This synthetic research expansion studies reference-frame filtering, explicit relationship validation, stable index maintenance and raw-request slot checks. It preserves executable source and small recorded summaries; raw generated data can be regenerated. It is not production evidence, a general natural-language benchmark, a full RAG pipeline or a guarantee of truthful knowledge. Unknown and conflicting cases require review; vector similarity only proposes candidates. Existing Tool core is reused, unchanged.
 
+**2026-12-31 follow-up / 执行补充：** [Nested SQL, delivery limits, cache scope and fresh-read template reuse](execution_followup/README.md). Four independent standard-library experiments; core unchanged.
+
 ## 最短入口
 
 从仓库根目录，安装研究所需可选依赖到独立 Python 环境（本体零第三方依赖不变）：

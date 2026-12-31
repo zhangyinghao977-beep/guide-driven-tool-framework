@@ -1,0 +1,660 @@
+{
+  "domains_per_cohort": 3000,
+  "physical_tables": 3000,
+  "rows_initial": 84000,
+  "rows_final": 84000,
+  "actual_source_mutations_each": 3000,
+  "cohorts": {
+    "no_data_change": {
+      "fresh": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "construct": 3000
+      },
+      "template": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "reuse": 3000
+      },
+      "historical_result": {
+        "numeric_equal": 3000,
+        "no_current_read_evidence": 3000
+      }
+    },
+    "insert_current": {
+      "fresh": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "construct": 3000
+      },
+      "template": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "reuse": 3000
+      },
+      "historical_result": {
+        "numeric_wrong": 3000,
+        "no_current_read_evidence": 3000
+      }
+    },
+    "update_current": {
+      "fresh": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "construct": 3000
+      },
+      "template": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "reuse": 3000
+      },
+      "historical_result": {
+        "numeric_wrong": 3000,
+        "no_current_read_evidence": 3000
+      }
+    },
+    "delete_current": {
+      "fresh": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "construct": 3000
+      },
+      "template": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "reuse": 3000
+      },
+      "historical_result": {
+        "numeric_wrong": 3000,
+        "no_current_read_evidence": 3000
+      }
+    },
+    "new_month_same_structure": {
+      "fresh": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "construct": 3000
+      },
+      "template": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "reuse": 3000
+      }
+    },
+    "new_company_authorized": {
+      "fresh": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "construct": 3000
+      },
+      "template": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "reuse": 3000
+      }
+    },
+    "kb_version_unrelated_change": {
+      "fresh": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "construct": 3000
+      },
+      "template": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "reuse": 3000
+      }
+    },
+    "changed_metric": {
+      "fresh": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "construct": 3000
+      },
+      "template": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "miss_construct": 3000
+      },
+      "unchecked_template": {
+        "numeric_wrong": 3000,
+        "would_be_blocked": 3000
+      }
+    },
+    "changed_date_role": {
+      "fresh": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "construct": 3000
+      },
+      "template": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "miss_construct": 3000
+      },
+      "unchecked_template": {
+        "numeric_wrong": 3000,
+        "would_be_blocked": 3000
+      }
+    },
+    "changed_refund_policy": {
+      "fresh": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "construct": 3000
+      },
+      "template": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "miss_construct": 3000
+      },
+      "unchecked_template": {
+        "numeric_wrong": 3000,
+        "would_be_blocked": 3000
+      }
+    },
+    "revoked_before_execution": {
+      "fresh": {
+        "correct": 3000,
+        "denied": 3000
+      },
+      "template": {
+        "correct": 3000,
+        "denied": 3000
+      }
+    },
+    "misindexed_history": {
+      "fresh": {
+        "source_queries": 3000,
+        "correct": 3000,
+        "construct": 3000
+      },
+      "template": {
+        "rejected_templates": 3000,
+        "source_queries": 3000,
+        "correct": 3000,
+        "rejected_construct": 3000
+      },
+      "unchecked_template": {
+        "numeric_wrong": 3000,
+        "would_be_blocked": 3000
+      }
+    }
+  },
+  "median_total_us": {
+    "no_data_change": {
+      "fresh": 111.8,
+      "template": 112.6
+    },
+    "insert_current": {
+      "fresh": 100.0,
+      "template": 99.7
+    },
+    "update_current": {
+      "fresh": 98.95,
+      "template": 99.2
+    },
+    "delete_current": {
+      "fresh": 98.3,
+      "template": 96.45
+    },
+    "new_month_same_structure": {
+      "fresh": 97.1,
+      "template": 97.05
+    },
+    "new_company_authorized": {
+      "fresh": 97.0,
+      "template": 96.45
+    },
+    "kb_version_unrelated_change": {
+      "fresh": 98.55,
+      "template": 97.3
+    },
+    "changed_metric": {
+      "fresh": 96.3,
+      "template": 96.75
+    },
+    "changed_date_role": {
+      "fresh": 98.9,
+      "template": 100.4
+    },
+    "changed_refund_policy": {
+      "fresh": 89.3,
+      "template": 89.55
+    },
+    "revoked_before_execution": {
+      "fresh": 16.9,
+      "template": 16.8
+    },
+    "misindexed_history": {
+      "fresh": 98.8,
+      "template": 133.15
+    }
+  },
+  "median_stage_us": {
+    "no_data_change": {
+      "fresh": {
+        "proposal_ns": 1.0,
+        "verify_ns": 33.3,
+        "sql_ns": 16.9
+      },
+      "template": {
+        "proposal_ns": 1.0,
+        "verify_ns": 33.3,
+        "sql_ns": 17.0
+      }
+    },
+    "insert_current": {
+      "fresh": {
+        "proposal_ns": 1.0,
+        "verify_ns": 32.8,
+        "sql_ns": 16.1
+      },
+      "template": {
+        "proposal_ns": 1.0,
+        "verify_ns": 32.8,
+        "sql_ns": 16.1
+      }
+    },
+    "update_current": {
+      "fresh": {
+        "proposal_ns": 1.0,
+        "verify_ns": 32.8,
+        "sql_ns": 16.2
+      },
+      "template": {
+        "proposal_ns": 0.9,
+        "verify_ns": 32.9,
+        "sql_ns": 16.1
+      }
+    },
+    "delete_current": {
+      "fresh": {
+        "proposal_ns": 1.0,
+        "verify_ns": 32.6,
+        "sql_ns": 15.7
+      },
+      "template": {
+        "proposal_ns": 0.9,
+        "verify_ns": 32.5,
+        "sql_ns": 15.4
+      }
+    },
+    "new_month_same_structure": {
+      "fresh": {
+        "proposal_ns": 1.0,
+        "verify_ns": 32.45,
+        "sql_ns": 15.4
+      },
+      "template": {
+        "proposal_ns": 0.9,
+        "verify_ns": 32.5,
+        "sql_ns": 15.3
+      }
+    },
+    "new_company_authorized": {
+      "fresh": {
+        "proposal_ns": 1.0,
+        "verify_ns": 32.6,
+        "sql_ns": 15.2
+      },
+      "template": {
+        "proposal_ns": 0.9,
+        "verify_ns": 32.4,
+        "sql_ns": 15.1
+      }
+    },
+    "kb_version_unrelated_change": {
+      "fresh": {
+        "proposal_ns": 1.0,
+        "verify_ns": 32.5,
+        "sql_ns": 15.7
+      },
+      "template": {
+        "proposal_ns": 0.9,
+        "verify_ns": 32.5,
+        "sql_ns": 15.8
+      }
+    },
+    "changed_metric": {
+      "fresh": {
+        "proposal_ns": 1.0,
+        "verify_ns": 32.4,
+        "sql_ns": 15.7
+      },
+      "template": {
+        "proposal_ns": 1.4,
+        "verify_ns": 32.4,
+        "sql_ns": 15.7
+      }
+    },
+    "changed_date_role": {
+      "fresh": {
+        "proposal_ns": 1.0,
+        "verify_ns": 32.0,
+        "sql_ns": 15.95
+      },
+      "template": {
+        "proposal_ns": 1.4,
+        "verify_ns": 32.1,
+        "sql_ns": 16.1
+      }
+    },
+    "changed_refund_policy": {
+      "fresh": {
+        "proposal_ns": 0.9,
+        "verify_ns": 25.9,
+        "sql_ns": 15.0
+      },
+      "template": {
+        "proposal_ns": 1.3,
+        "verify_ns": 26.0,
+        "sql_ns": 14.9
+      }
+    },
+    "misindexed_history": {
+      "fresh": {
+        "proposal_ns": 1.0,
+        "verify_ns": 32.6,
+        "sql_ns": 16.7
+      },
+      "template": {
+        "proposal_ns": 1.0,
+        "verify_ns": 63.8,
+        "sql_ns": 17.5
+      }
+    }
+  },
+  "median_history_sql_text_bytes_per_domain": 256.0,
+  "sample_first_domain": {
+    "no_data_change": {
+      "fresh": {
+        "status": "DELIVERED",
+        "value": 2040,
+        "mode": "construct",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      },
+      "template": {
+        "status": "DELIVERED",
+        "value": 2040,
+        "mode": "reuse",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      },
+      "historical_result": {
+        "value": 2040,
+        "actual": 2040
+      }
+    },
+    "insert_current": {
+      "fresh": {
+        "status": "DELIVERED",
+        "value": 3040,
+        "mode": "construct",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      },
+      "template": {
+        "status": "DELIVERED",
+        "value": 3040,
+        "mode": "reuse",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      },
+      "historical_result": {
+        "value": 2040,
+        "actual": 3040
+      }
+    },
+    "update_current": {
+      "fresh": {
+        "status": "DELIVERED",
+        "value": 3941,
+        "mode": "construct",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      },
+      "template": {
+        "status": "DELIVERED",
+        "value": 3941,
+        "mode": "reuse",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      },
+      "historical_result": {
+        "value": 2040,
+        "actual": 3941
+      }
+    },
+    "delete_current": {
+      "fresh": {
+        "status": "DELIVERED",
+        "value": 3827,
+        "mode": "construct",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      },
+      "template": {
+        "status": "DELIVERED",
+        "value": 3827,
+        "mode": "reuse",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      },
+      "historical_result": {
+        "value": 2040,
+        "actual": 3827
+      }
+    },
+    "new_month_same_structure": {
+      "fresh": {
+        "status": "DELIVERED",
+        "value": 680,
+        "mode": "construct",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202611",
+          0
+        ]
+      },
+      "template": {
+        "status": "DELIVERED",
+        "value": 680,
+        "mode": "reuse",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202611",
+          0
+        ]
+      }
+    },
+    "new_company_authorized": {
+      "fresh": {
+        "status": "DELIVERED",
+        "value": 1333,
+        "mode": "construct",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          2,
+          "202612",
+          0
+        ]
+      },
+      "template": {
+        "status": "DELIVERED",
+        "value": 1333,
+        "mode": "reuse",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          2,
+          "202612",
+          0
+        ]
+      }
+    },
+    "kb_version_unrelated_change": {
+      "fresh": {
+        "status": "DELIVERED",
+        "value": 3827,
+        "mode": "construct",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      },
+      "template": {
+        "status": "DELIVERED",
+        "value": 3827,
+        "mode": "reuse",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      }
+    },
+    "changed_metric": {
+      "fresh": {
+        "status": "DELIVERED",
+        "value": 4114,
+        "mode": "construct",
+        "sql": "SELECT SUM(\"i\".\"gross\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      },
+      "template": {
+        "status": "DELIVERED",
+        "value": 4114,
+        "mode": "miss_construct",
+        "sql": "SELECT SUM(\"i\".\"gross\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      }
+    },
+    "changed_date_role": {
+      "fresh": {
+        "status": "DELIVERED",
+        "value": 3671,
+        "mode": "construct",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"posted_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      },
+      "template": {
+        "status": "DELIVERED",
+        "value": 3671,
+        "mode": "miss_construct",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"posted_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      }
+    },
+    "changed_refund_policy": {
+      "fresh": {
+        "status": "DELIVERED",
+        "value": 4337,
+        "mode": "construct",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ?",
+        "params": [
+          1,
+          "202612"
+        ]
+      },
+      "template": {
+        "status": "DELIVERED",
+        "value": 4337,
+        "mode": "miss_construct",
+        "sql": "SELECT SUM(\"i\".\"net\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ?",
+        "params": [
+          1,
+          "202612"
+        ]
+      }
+    },
+    "revoked_before_execution": {
+      "fresh": {
+        "status": "DENIED"
+      },
+      "template": {
+        "status": "DENIED"
+      }
+    },
+    "misindexed_history": {
+      "fresh": {
+        "status": "DELIVERED",
+        "value": 4114,
+        "mode": "construct",
+        "sql": "SELECT SUM(\"i\".\"gross\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      },
+      "template": {
+        "status": "DELIVERED",
+        "value": 4114,
+        "mode": "rejected_construct",
+        "sql": "SELECT SUM(\"i\".\"gross\") AS value FROM \"invoice_0\" \"i\" WHERE \"i\".\"company\" = ? AND \"i\".\"document_month\" = ? AND \"i\".\"refund\" = ?",
+        "params": [
+          1,
+          "202612",
+          0
+        ]
+      }
+    }
+  },
+  "runtime_s": 12.056,
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+  "sqlite": "3.53.2"
+}

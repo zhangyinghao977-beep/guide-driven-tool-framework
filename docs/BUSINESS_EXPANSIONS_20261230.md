@@ -8,6 +8,8 @@ This collection is an executable research portfolio, not a production service. I
 | **Project 1 — authorized data query and reference frames** | Physical SQL schema scale, registered JOIN semantics, fixed-index stability, typed relation dimensions, reference-frame intersections, independent raw-request checks and measured conditional encoding | [Query expansion and reproduction](../benchmarks/query_reference_frame/README.md) |
 | **Project 2 — document extraction, routing and business acceptance** | Synthetic document routing with scoped semantic candidates; four separate evidence gates for source extraction, mapping, calculation/receipt, and historical evaluation; no scoring-to-booking backflow | [Document expansion and reproduction](../benchmarks/ocr_document_governance/README.md) |
 
+**2026-12-31 Project 1 follow-up:** [Execution and historical SQL reuse](../benchmarks/query_reference_frame/execution_followup/README.md) explores nested quantifiers, delivery boundaries, configurable cache coverage and fresh reads. It reuses the same core and leaves Project 2 unchanged.
+
 ## Shared design, not another runtime
 
 - [Expansion 03: governed knowledge evolution](EXPANSION_03_GOVERNED_KNOWLEDGE.zh.md): scoped rules, independent role boundaries, candidate release/activation, impact-indexed recomputation. The read-only fictional invoice experiment is a supporting governance scenario, not a second implementation of OCR.

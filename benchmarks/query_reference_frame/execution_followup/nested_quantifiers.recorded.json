@@ -1,0 +1,268 @@
+{
+  "domains": 3000,
+  "tables": 9000,
+  "rows": 501000,
+  "setup_seconds": 5.393,
+  "old_flat_reader_rejects_NB": 3000,
+  "cohorts": {
+    "NB": {
+      "constructor": 3000,
+      "template": 3000
+    },
+    "NG": {
+      "template": 3000,
+      "constructor": 3000
+    },
+    "NH": {
+      "constructor": 3000,
+      "template": 3000
+    },
+    "OB": {
+      "template": 3000,
+      "constructor": 3000
+    },
+    "OG": {
+      "constructor": 3000,
+      "template": 3000
+    },
+    "OH": {
+      "template": 3000,
+      "constructor": 3000
+    }
+  },
+  "scope_negative_controls": {
+    "outer_flip": 18000,
+    "inner_flip": 18000,
+    "drop_composite": 18000,
+    "null_scope": 18000,
+    "wrong_branch": 18000,
+    "stale_order": 18000,
+    "denied_field": 18000
+  },
+  "shared_bad_registration": {
+    "accepted": 3000,
+    "wrong_amount": 3000
+  },
+  "unguarded_fault_controls": {
+    "outer_flip": {
+      "count": 18000,
+      "wrong_amount": 18000
+    },
+    "inner_flip": {
+      "count": 18000,
+      "wrong_amount": 18000
+    },
+    "drop_composite": {
+      "count": 18000,
+      "wrong_amount": 12000
+    },
+    "null_scope": {
+      "count": 18000,
+      "wrong_amount": 18000
+    }
+  },
+  "timings": {
+    "constructor": {
+      "gate": {
+        "median_us": 17.9,
+        "p95_us": 24.3,
+        "total_s": 0.339
+      },
+      "construct": {
+        "median_us": 106.4,
+        "p95_us": 124.7,
+        "total_s": 1.977
+      },
+      "verify_with_gate": {
+        "median_us": 214.1,
+        "p95_us": 262.6,
+        "total_s": 3.96
+      },
+      "sql_execute": {
+        "median_us": 125.2,
+        "p95_us": 162.6,
+        "total_s": 2.313
+      },
+      "local_total": {
+        "median_us": 464.0,
+        "p95_us": 581.4,
+        "total_s": 8.589
+      }
+    },
+    "template": {
+      "gate": {
+        "median_us": 17.9,
+        "p95_us": 23.9,
+        "total_s": 0.337
+      },
+      "construct": {
+        "median_us": 14.2,
+        "p95_us": 18.2,
+        "total_s": 0.269
+      },
+      "verify_with_gate": {
+        "median_us": 214.0,
+        "p95_us": 262.0,
+        "total_s": 3.953
+      },
+      "sql_execute": {
+        "median_us": 124.7,
+        "p95_us": 160.8,
+        "total_s": 2.302
+      },
+      "local_total": {
+        "median_us": 370.6,
+        "p95_us": 466.7,
+        "total_s": 6.86
+      }
+    }
+  },
+  "samples": [
+    {
+      "domain": 0,
+      "mode": "NB",
+      "amount": 164508,
+      "sql": "SELECT SUM(\"h\".\"amount\") AS value FROM \"h_00000\" \"h\" WHERE \"h\".\"branch\" = ? AND \"h\".\"status\" = ? AND EXISTS (SELECT 1 FROM \"l_00000\" \"l\" WHERE \"h\".\"id\" = \"l\".\"hid\" AND \"h\".\"org\" = \"l\".\"org\" AND \"l\".\"state\" = ? AND EXISTS (SELECT 1 FROM \"m_00000\" \"m\" WHERE \"l\".\"id\" = \"m\".\"lid\" AND \"l\".\"org\" = \"m\".\"org\" AND \"m\".\"posted\" = ?))",
+      "params": [
+        "North",
+        "active",
+        "eligible",
+        1
+      ]
+    },
+    {
+      "domain": 0,
+      "mode": "NG",
+      "amount": 27395,
+      "sql": "SELECT SUM(\"h\".\"amount\") AS value FROM \"h_00000\" \"h\" WHERE \"h\".\"branch\" = ? AND \"h\".\"status\" = ? AND NOT EXISTS (SELECT 1 FROM \"l_00000\" \"l\" WHERE \"h\".\"id\" = \"l\".\"hid\" AND \"h\".\"org\" = \"l\".\"org\" AND \"l\".\"state\" = ? AND EXISTS (SELECT 1 FROM \"m_00000\" \"m\" WHERE \"l\".\"id\" = \"m\".\"lid\" AND \"l\".\"org\" = \"m\".\"org\" AND \"m\".\"posted\" = ?))",
+      "params": [
+        "North",
+        "active",
+        "eligible",
+        1
+      ]
+    },
+    {
+      "domain": 0,
+      "mode": "NH",
+      "amount": 119840,
+      "sql": "SELECT SUM(\"h\".\"amount\") AS value FROM \"h_00000\" \"h\" WHERE \"h\".\"branch\" = ? AND \"h\".\"status\" = ? AND EXISTS (SELECT 1 FROM \"l_00000\" \"l\" WHERE \"h\".\"id\" = \"l\".\"hid\" AND \"h\".\"org\" = \"l\".\"org\" AND \"l\".\"state\" = ? AND NOT EXISTS (SELECT 1 FROM \"m_00000\" \"m\" WHERE \"l\".\"id\" = \"m\".\"lid\" AND \"l\".\"org\" = \"m\".\"org\" AND \"m\".\"posted\" = ?))",
+      "params": [
+        "North",
+        "active",
+        "eligible",
+        1
+      ]
+    },
+    {
+      "domain": 0,
+      "mode": "OB",
+      "amount": 134141,
+      "sql": "SELECT SUM(\"h\".\"amount\") AS value FROM \"h_00000\" \"h\" WHERE \"h\".\"branch\" = ? AND \"h\".\"status\" = ? AND EXISTS (SELECT 1 FROM \"l_00000\" \"l\" WHERE \"h\".\"id\" = \"l\".\"hid\" AND \"h\".\"org\" = \"l\".\"org\" AND \"l\".\"state\" = ? AND EXISTS (SELECT 1 FROM \"m_00000\" \"m\" WHERE \"l\".\"id\" = \"m\".\"lid\" AND \"l\".\"org\" = \"m\".\"org\" AND \"m\".\"posted\" = ? AND \"m\".\"code\" IS NOT NULL))",
+      "params": [
+        "North",
+        "active",
+        "eligible",
+        1
+      ]
+    },
+    {
+      "domain": 0,
+      "mode": "OG",
+      "amount": 57762,
+      "sql": "SELECT SUM(\"h\".\"amount\") AS value FROM \"h_00000\" \"h\" WHERE \"h\".\"branch\" = ? AND \"h\".\"status\" = ? AND NOT EXISTS (SELECT 1 FROM \"l_00000\" \"l\" WHERE \"h\".\"id\" = \"l\".\"hid\" AND \"h\".\"org\" = \"l\".\"org\" AND \"l\".\"state\" = ? AND EXISTS (SELECT 1 FROM \"m_00000\" \"m\" WHERE \"l\".\"id\" = \"m\".\"lid\" AND \"l\".\"org\" = \"m\".\"org\" AND \"m\".\"posted\" = ? AND \"m\".\"code\" IS NOT NULL))",
+      "params": [
+        "North",
+        "active",
+        "eligible",
+        1
+      ]
+    },
+    {
+      "domain": 0,
+      "mode": "OH",
+      "amount": 145597,
+      "sql": "SELECT SUM(\"h\".\"amount\") AS value FROM \"h_00000\" \"h\" WHERE \"h\".\"branch\" = ? AND \"h\".\"status\" = ? AND EXISTS (SELECT 1 FROM \"l_00000\" \"l\" WHERE \"h\".\"id\" = \"l\".\"hid\" AND \"h\".\"org\" = \"l\".\"org\" AND \"l\".\"state\" = ? AND NOT EXISTS (SELECT 1 FROM \"m_00000\" \"m\" WHERE \"l\".\"id\" = \"m\".\"lid\" AND \"l\".\"org\" = \"m\".\"org\" AND \"m\".\"posted\" = ? AND \"m\".\"code\" IS NOT NULL))",
+      "params": [
+        "North",
+        "active",
+        "eligible",
+        1
+      ]
+    },
+    {
+      "domain": 1,
+      "mode": "NB",
+      "amount": 162735,
+      "sql": "SELECT SUM(\"h\".\"amount\") AS value FROM \"h_00001\" \"h\" WHERE \"h\".\"branch\" = ? AND \"h\".\"status\" = ? AND EXISTS (SELECT 1 FROM \"l_00001\" \"l\" WHERE \"h\".\"id\" = \"l\".\"hid\" AND \"h\".\"org\" = \"l\".\"org\" AND \"l\".\"state\" = ? AND EXISTS (SELECT 1 FROM \"m_00001\" \"m\" WHERE \"l\".\"id\" = \"m\".\"lid\" AND \"l\".\"org\" = \"m\".\"org\" AND \"m\".\"posted\" = ?))",
+      "params": [
+        "North",
+        "active",
+        "eligible",
+        1
+      ]
+    },
+    {
+      "domain": 1,
+      "mode": "NG",
+      "amount": 39916,
+      "sql": "SELECT SUM(\"h\".\"amount\") AS value FROM \"h_00001\" \"h\" WHERE \"h\".\"branch\" = ? AND \"h\".\"status\" = ? AND NOT EXISTS (SELECT 1 FROM \"l_00001\" \"l\" WHERE \"h\".\"id\" = \"l\".\"hid\" AND \"h\".\"org\" = \"l\".\"org\" AND \"l\".\"state\" = ? AND EXISTS (SELECT 1 FROM \"m_00001\" \"m\" WHERE \"l\".\"id\" = \"m\".\"lid\" AND \"l\".\"org\" = \"m\".\"org\" AND \"m\".\"posted\" = ?))",
+      "params": [
+        "North",
+        "active",
+        "eligible",
+        1
+      ]
+    },
+    {
+      "domain": 1,
+      "mode": "NH",
+      "amount": 107713,
+      "sql": "SELECT SUM(\"h\".\"amount\") AS value FROM \"h_00001\" \"h\" WHERE \"h\".\"branch\" = ? AND \"h\".\"status\" = ? AND EXISTS (SELECT 1 FROM \"l_00001\" \"l\" WHERE \"h\".\"id\" = \"l\".\"hid\" AND \"h\".\"org\" = \"l\".\"org\" AND \"l\".\"state\" = ? AND NOT EXISTS (SELECT 1 FROM \"m_00001\" \"m\" WHERE \"l\".\"id\" = \"m\".\"lid\" AND \"l\".\"org\" = \"m\".\"org\" AND \"m\".\"posted\" = ?))",
+      "params": [
+        "North",
+        "active",
+        "eligible",
+        1
+      ]
+    },
+    {
+      "domain": 1,
+      "mode": "OB",
+      "amount": 138112,
+      "sql": "SELECT SUM(\"h\".\"amount\") AS value FROM \"h_00001\" \"h\" WHERE \"h\".\"branch\" = ? AND \"h\".\"status\" = ? AND EXISTS (SELECT 1 FROM \"l_00001\" \"l\" WHERE \"h\".\"id\" = \"l\".\"hid\" AND \"h\".\"org\" = \"l\".\"org\" AND \"l\".\"state\" = ? AND EXISTS (SELECT 1 FROM \"m_00001\" \"m\" WHERE \"l\".\"id\" = \"m\".\"lid\" AND \"l\".\"org\" = \"m\".\"org\" AND \"m\".\"posted\" = ? AND \"m\".\"code\" IS NOT NULL))",
+      "params": [
+        "North",
+        "active",
+        "eligible",
+        1
+      ]
+    },
+    {
+      "domain": 1,
+      "mode": "OG",
+      "amount": 64539,
+      "sql": "SELECT SUM(\"h\".\"amount\") AS value FROM \"h_00001\" \"h\" WHERE \"h\".\"branch\" = ? AND \"h\".\"status\" = ? AND NOT EXISTS (SELECT 1 FROM \"l_00001\" \"l\" WHERE \"h\".\"id\" = \"l\".\"hid\" AND \"h\".\"org\" = \"l\".\"org\" AND \"l\".\"state\" = ? AND EXISTS (SELECT 1 FROM \"m_00001\" \"m\" WHERE \"l\".\"id\" = \"m\".\"lid\" AND \"l\".\"org\" = \"m\".\"org\" AND \"m\".\"posted\" = ? AND \"m\".\"code\" IS NOT NULL))",
+      "params": [
+        "North",
+        "active",
+        "eligible",
+        1
+      ]
+    },
+    {
+      "domain": 1,
+      "mode": "OH",
+      "amount": 128568,
+      "sql": "SELECT SUM(\"h\".\"amount\") AS value FROM \"h_00001\" \"h\" WHERE \"h\".\"branch\" = ? AND \"h\".\"status\" = ? AND EXISTS (SELECT 1 FROM \"l_00001\" \"l\" WHERE \"h\".\"id\" = \"l\".\"hid\" AND \"h\".\"org\" = \"l\".\"org\" AND \"l\".\"state\" = ? AND NOT EXISTS (SELECT 1 FROM \"m_00001\" \"m\" WHERE \"l\".\"id\" = \"m\".\"lid\" AND \"l\".\"org\" = \"m\".\"org\" AND \"m\".\"posted\" = ? AND \"m\".\"code\" IS NOT NULL))",
+      "params": [
+        "North",
+        "active",
+        "eligible",
+        1
+      ]
+    }
+  ],
+  "sqlite_version": "3.53.2",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]"
+}

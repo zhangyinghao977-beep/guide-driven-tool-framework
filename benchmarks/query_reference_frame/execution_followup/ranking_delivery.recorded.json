@@ -1,0 +1,156 @@
+{
+  "domains": 3000,
+  "physical_tables_scale": 3000,
+  "physical_rows_scale": 79200,
+  "fields_per_table": 6,
+  "admissions": 3000,
+  "revisions": 3000,
+  "counters": {
+    "revision": {
+      "old_draft_blocked": 3000,
+      "direct_equals_revised": 3000
+    },
+    "legacy_fresh": {
+      "correct": 3000,
+      "over_return": 0,
+      "probe_over": 0
+    },
+    "guard_fresh": {
+      "correct": 3000,
+      "over_return": 0,
+      "probe_over": 0
+    },
+    "legacy_template": {
+      "correct": 1800,
+      "over_return": 1200,
+      "probe_over": 600,
+      "wrong": 1200
+    },
+    "guard_template": {
+      "correct": 3000,
+      "over_return": 0,
+      "probe_over": 0
+    },
+    "legacy_recompute": {
+      "correct": 1800,
+      "over_return": 1200,
+      "probe_over": 0,
+      "wrong": 1200
+    },
+    "guard_recompute": {
+      "correct": 3000,
+      "over_return": 0,
+      "probe_over": 0
+    },
+    "guard_hit": {
+      "correct": 3000
+    },
+    "old_revision": {
+      "blocked": 3000
+    },
+    "other_actor": {
+      "blocked": 3000
+    },
+    "other_company": {
+      "blocked": 3000
+    },
+    "changed_epoch": {
+      "blocked": 3000
+    },
+    "changed_limit": {
+      "blocked": 3000
+    },
+    "changed_date": {
+      "blocked": 3000
+    },
+    "unknown_cache_cap": {
+      "blocked": 3000
+    },
+    "probe_as_cap": {
+      "blocked": 3000
+    },
+    "oversized_cache": {
+      "blocked": 3000
+    },
+    "wrong_sql_date": {
+      "blocked": 3000
+    },
+    "wrong_sql_cap": {
+      "blocked": 3000
+    },
+    "wrong_sql_company": {
+      "blocked": 3000
+    },
+    "boundary_groups": {
+      "empty": 600,
+      "below": 600,
+      "exact": 600,
+      "one_extra": 600,
+      "many_extra": 600
+    }
+  },
+  "samples": {
+    "0": {
+      "n": 1,
+      "oracle_rows": 0,
+      "has_more": false
+    },
+    "1": {
+      "n": 2,
+      "oracle_rows": 1,
+      "has_more": false
+    },
+    "2": {
+      "n": 3,
+      "oracle_rows": 3,
+      "has_more": false
+    },
+    "3": {
+      "n": 4,
+      "oracle_rows": 4,
+      "has_more": true
+    },
+    "4": {
+      "n": 5,
+      "oracle_rows": 5,
+      "has_more": true
+    }
+  },
+  "separate_boundary_controls": {
+    "same_key_wrong_amount_cache_accepted": true,
+    "note": "Cache content/provenance is trusted in this fixture; shape check is not independent evidence of numeric correctness.",
+    "invalid_limits_blocked": 5
+  },
+  "seven_rows": {
+    "fresh": {
+      "legacy_read": 5,
+      "legacy_return": 4,
+      "guard_read": 5,
+      "guard_return": 4
+    },
+    "template": {
+      "legacy_read": 6,
+      "legacy_return": 5,
+      "guard_read": 5,
+      "guard_return": 4
+    },
+    "recompute": {
+      "legacy_read": 5,
+      "legacy_return": 5,
+      "guard_read": 5,
+      "guard_return": 4
+    }
+  },
+  "median_us": {
+    "legacy_fresh": 60.95,
+    "guard_fresh": 105.3,
+    "legacy_template": 34.3,
+    "guard_template": 91.7,
+    "legacy_recompute": 31.85,
+    "guard_recompute": 87.9,
+    "guard_hit": 52.1
+  },
+  "duration_seconds": 3.308,
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+  "sqlite": "3.53.2"
+}

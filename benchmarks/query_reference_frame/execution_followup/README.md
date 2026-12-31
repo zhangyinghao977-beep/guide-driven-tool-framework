@@ -5,6 +5,36 @@ Four independent, reproducible synthetic experiments using the existing Tool cor
 
 **Design principle:** preserve the original request and current approved interpretation; separately verify actual SQL and parameters, then deliver within that request's scope. Internal redundancy is allowed when authorized and useful. A historical SQL draft is not historical truth or authorization. Current source data, knowledge and permissions remain distinct inputs.
 
+## Responsibility boundaries / 职责与复用边界
+
+**Ordered growth (有序熵增):** new evidence should refine the contract of the responsible component. It should not automatically create another component or duplicate an existing runtime. Separate source-data changes, source-contract changes, published knowledge, historical SQL templates, cached snapshots and current access grants.
+
+**有序熵增：** 新经验首先用于修正对应职责的规则，而不是遇到一个问题就增加一个模块。数据库数据、字段业务含义及结构、已发布知识、历史 SQL 模板、结果快照和当前权限，分别属于不同的状态与版本边界。
+
+| Boundary / 边界 | Contract (English) | 职责（中文） |
+|---|---|---|
+| Source–knowledge version compatibility / 数据库与知识库版本对齐 | Compare the authoritative source contract with the published knowledge for the objects used by the request. A schema or meaning change invalidates affected dependencies; ordinary row updates need not invalidate a compatible SQL template. If compatibility cannot be established, pause the affected path. | 数据库结构或业务口径发生变更时，核对本次请求所依赖的知识版本是否仍适用。普通数据增删改不必废弃兼容的 SQL 模板；无法确认兼容时暂停受影响的路径。 |
+| Local rebuild / 局部重建 | Preserve stable knowledge IDs, unaffected relationships and compatible templates. Update the impacted knowledge/index dependencies and revalidate the actual SQL before reuse. Broader changes may require broader rebuilds. | 保留未变更知识、关系和兼容模板；按影响范围修订知识及索引，再核验实际 SQL。若核心定义改变，重建范围可以扩大。 |
+| Request freshness / 查询时效 | Expose a configurable request preference, for example `allow_cache` or `force_fresh`. A cache hit requires compatible semantics, sufficient authorized coverage, acceptable snapshot age and current authorization. The server enforces its maximum age and access policy; report the actual snapshot or current read. | 预留客户端查询参数，例如允许缓存或强制实时取数。缓存复用须满足口径、获准覆盖范围、有效期及当前权限；服务器仍执行权限与时效上限，并注明返回的是哪个快照或本次实时查询。 |
+| Template versus result / 模板与结果 | A historical SQL statement is reusable procedural knowledge, not a current value or authorization. On changed query conditions or a fresh-read request, rebuild or rebind as needed, verify current meaning and access scope, then read the appropriate source. Authorized spare rows remain optional; deliver only the requested scope. | 历史 SQL 是可复用的查询经验，并非当前结果或授权。查询条件改变或要求实时取数时，按需重新绑定或生成 SQL，校验当前口径与范围后重新查询。可保留获准且有用的冗余，但交付仍遵守请求范围。 |
+
+Example / 示例：a duration column changes from minutes to hours while retaining its name and integer type. A physical column fingerprint alone does not expose that semantic change. If the authoritative source contract is updated but the published knowledge is still old, this is a **cross-system version synchronization issue**, not necessarily an error in the knowledge that was valid for the old version. Reconcile the affected field and its dependent templates; do not silently label a cached result as live. If the source never announces or exposes the meaning change, independent external evidence is still required.
+
+若一个时长字段由分钟改为小时，却保留列名和整数类型，单纯检查物理字段结构不够。如果数据库契约已经更新而知识库尚未同步，这是**系统间的版本差**，不等于旧版知识原本就错了。应校正受影响字段及依赖模板；若外部变化未被登记、暴露或观察到，内部校验无法保证自动发现。
+
+These are design contracts and illustrative parameter names, not a claim that automatic database–knowledge synchronization or a deployed API with these names has been implemented. The four existing synthetic tests below retain their original evidence and denominators.
+
+以上是架构职责与可配置参数的示意，并非已实现自动版本同步或已上线同名 API 的声明。下方四项实测均保留原实验条件与分母，不将新设计说明冒充新增实测。
+
+## 中文实验导读 / Chinese evidence overview
+
+以下是四份独立研究的中文导读；详细对照、耗时和原始记录入口见后面的英文实测章节。
+
+- **两层量词与关联：** 3,000 域、9,000 张实际 SQLite 表、501,000 行。六种已登记关系与过滤形态中，两种构造方式分别在每种形态下 3,000/3,000 与独立行级真值一致。七类错误合同各拦截 18,000 次；绕过组合键校验时 12,000/18,000 金额错误。共同使用错误知识仍可能产生静默错误。
+- **排名交付与旧稿修订：** 3,000 表、79,200 行。旧故障模型中模板复用和缺缓存重算分别有 1,200 次超量交付；修正后三条路径各 3,000/3,000 正确。N+1 是实验策略，不是读取上限；可保留合规有效的冗余，交付则严格满足请求。
+- **缓存时效与覆盖：** 3,000 源表、240,000 旧行与 243,000 当前行，另有 3,000 缓存表。16 组各 3,000；仅凭有效期的负对照有七组出错，三个正确策略在每组均 3,000/3,000 符合获准快照及权限。覆盖充分的已保存 Top10 可提供 Top4；不足则重查。缓存命中不一定比实时取数更快。
+- **历史 SQL 与实时查询：** 3,000 表、84,000 行，12 个独立场景各 3,000。三种实际数据变更各 3,000 次，旧值全错，重用已核验模板再查询与重新构造 SQL 均全部正确。当前实验只使用确认槽位和模拟授权，不等于语义历史检索、真实生产权限或任意 SQL 的证明。
+
 **复现 / Reproduce from repository root (Python 3.10+, standard library only):**
 
 ```sh
